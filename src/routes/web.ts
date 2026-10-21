@@ -25,8 +25,8 @@ const webRoutes = (app: Express) => {
     });
     router.post("/admin/manga", createManga);
     router.get("/admin/manga/:malId/edit", showMangaForm);
-    router.post("/admin//manga/:malId", updateManga);
-    router.delete("admin/manga/:malId", deleteManga);
+    router.post("/admin/manga/:malId", updateManga);
+    router.delete("/admin/manga/:malId", deleteManga);
 
     app.use("/", router);
 };
