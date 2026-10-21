@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manga Hub — Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- sidebar -->
+        <%- include('../layout/sidenav.ejs') %>
+
+            <main class="main-area">
+                <!-- header -->
+                <%- include('../layout/header.ejs') %>
+
+                    <!-- content -->
+                    <div class="content">
+                        <section class="welcome-row">
+                            <div>
+                                <p class="eyebrow" id="currentDate"></p>
+                                <h1>Chào buổi tối, Hào <span>✦</span></h1>
+                                <p class="muted">Đây là tình hình hoạt động của Manga Hub hôm nay.</p>
+                            </div>
+                            <button class="primary-btn" id="exportBtn"><i class="fa-solid fa-download"></i> Xuất báo
+                                cáo</button>
+                        </section>
+
+                        <section class="stats-grid">
+                            <article class="stat-card">
+                                <div class="stat-top"><span class="stat-icon purple"><i
+                                            class="fa-solid fa-book-open"></i></span><span class="trend positive"><i
+                                            class="fa-solid fa-arrow-trend-up"></i> 12.8%</span></div>
+                                <p>Tổng số truyện</p>
+                                <div class="stat-value">2,486</div><small>So với tháng trước</small>
+                                <div class="sparkline purple-line">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </article>
+                            <article class="stat-card">
+                                <div class="stat-top"><span class="stat-icon blue"><i
+                                            class="fa-solid fa-users"></i></span><span class="trend positive"><i
+                                            class="fa-solid fa-arrow-trend-up"></i> 8.4%</span></div>
+                                <p>Người dùng</p>
+                                <div class="stat-value">48,291</div><small>+1,284 trong tháng này</small>
+                                <div class="sparkline blue-line">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </article>
+                            <article class="stat-card">
+                                <div class="stat-top"><span class="stat-icon orange"><i
+                                            class="fa-solid fa-eye"></i></span><span class="trend positive"><i
+                                            class="fa-solid fa-arrow-trend-up"></i> 18.2%</span></div>
+                                <p>Lượt đọc hôm nay</p>
+                                <div class="stat-value">126,840</div><small>So với hôm qua</small>
+                                <div class="sparkline orange-line">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </article>
+                            <article class="stat-card">
+                                <div class="stat-top"><span class="stat-icon red"><i
+                                            class="fa-solid fa-clock"></i></span><span class="trend negative"><i
+                                            class="fa-solid fa-arrow-trend-down"></i> 2.1%</span></div>
+                                <p>Chương chờ duyệt</p>
+                                <div class="stat-value">34</div><small>8 chương cần xử lý gấp</small>
+                                <div class="sparkline red-line">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </article>
+                        </section>
+
+                        <section class="charts-grid">
+                            <article class="panel chart-panel wide-chart">
+                                <div class="panel-heading">
+                                    <div>
+                                        <h2>Lượt đọc theo thời gian</h2>
+                                        <p class="muted">Thống kê lượt đọc trong 7 ngày gần nhất</p>
+                                    </div><select id="chartPeriod" aria-label="Khoảng thời gian">
+                                        <option value="7">7 ngày</option>
+                                        <option value="30">30 ngày</option>
+                                    </select>
+                                </div>
+                                <div class="chart-wrap"><canvas id="readingChart"></canvas></div>
+                            </article>
+                            <article class="panel chart-panel">
+                                <div class="panel-heading">
+                                    <div>
+                                        <h2>Phân bố thể loại</h2>
+                                        <p class="muted">Theo số lượng truyện</p>
+                                    </div><button class="more-btn" aria-label="Thêm tùy chọn"><i
+                                            class="fa-solid fa-ellipsis"></i></button>
+                                </div>
+                                <div class="donut-wrap"><canvas id="genreChart"></canvas>
+                                    <div class="donut-center"><strong>2,486</strong><small>Tổng truyện</small></div>
+                                </div>
+                                <div class="legend-list"><span><i class="dot dot-purple"></i> Hành động
+                                        <b>32%</b></span><span><i class="dot dot-blue"></i> Phiêu lưu
+                                        <b>24%</b></span><span><i class="dot dot-orange"></i> Lãng mạn
+                                        <b>18%</b></span><span><i class="dot dot-gray"></i> Khác <b>26%</b></span></div>
+                            </article>
+                        </section>
+
+                        <section class="bottom-grid">
+                            <article class="panel activity-panel">
+                                <div class="panel-heading">
+                                    <div>
+                                        <h2>Hoạt động gần đây</h2>
+                                        <p class="muted">Những thay đổi mới nhất trên hệ thống</p>
+                                    </div><button class="text-btn">Xem tất cả <i
+                                            class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-symbol green"><i class="fa-solid fa-check"></i></div>
+                                        <div class="activity-copy">
+                                            <p><strong>Kiếm Sĩ Bình Minh</strong> đã được cập nhật chương mới</p>
+                                            <small>Nguyễn
+                                                Minh · 5 phút trước</small>
+                                        </div><span class="status-pill published">Đã duyệt</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-symbol blue-bg"><i class="fa-solid fa-user-plus"></i></div>
+                                        <div class="activity-copy">
+                                            <p>Người dùng mới <strong>mika_2004</strong> vừa đăng ký</p><small>Hệ thống
+                                                · 18
+                                                phút trước</small>
+                                        </div><span class="status-pill new">Mới</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-symbol orange-bg"><i class="fa-regular fa-comment"></i>
+                                        </div>
+                                        <div class="activity-copy">
+                                            <p>Bình luận mới tại <strong>Hành Trình Linh Giới</strong></p>
+                                            <small>otaku_vn ·
+                                                32
+                                                phút trước</small>
+                                        </div><span class="status-pill review">Kiểm tra</span>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-symbol red-bg"><i class="fa-solid fa-flag"></i></div>
+                                        <div class="activity-copy">
+                                            <p>Báo cáo nội dung cần được xử lý</p><small>Người dùng ẩn danh · 47 phút
+                                                trước</small>
+                                        </div><span class="status-pill urgent">Cần xử lý</span>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="panel manga-panel">
+                                <div class="panel-heading">
+                                    <div>
+                                        <h2>Truyện cập nhật gần đây</h2>
+                                        <p class="muted">Danh sách truyện mới hoạt động</p>
+                                    </div><button class="more-btn" aria-label="Thêm tùy chọn"><i
+                                            class="fa-solid fa-ellipsis"></i></button>
+                                </div>
+                                <div class="table-scroll">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>TRUYỆN</th>
+                                                <th>CHƯƠNG</th>
+                                                <th>TRẠNG THÁI</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="mangaTable">
+                                            <tr data-search="kiếm sĩ bình minh">
+                                                <td>
+                                                    <div class="manga-cell">
+                                                        <div class="cover cover-one">黎明</div>
+                                                        <div><strong>Kiếm Sĩ Bình Minh</strong><small>Hành động ·
+                                                                Fantasy</small></div>
+                                                    </div>
+                                                </td>
+                                                <td>Ch.128</td>
+                                                <td><span class="status-pill published">Đang ra</span></td>
+                                            </tr>
+                                            <tr data-search="hành trình linh giới">
+                                                <td>
+                                                    <div class="manga-cell">
+                                                        <div class="cover cover-two">灵界</div>
+                                                        <div><strong>Hành Trình Linh Giới</strong><small>Phiêu lưu ·
+                                                                Huyền
+                                                                huyễn</small></div>
+                                                    </div>
+                                                </td>
+                                                <td>Ch.064</td>
+                                                <td><span class="status-pill published">Đang ra</span></td>
+                                            </tr>
+                                            <tr data-search="thành phố bóng đêm">
+                                                <td>
+                                                    <div class="manga-cell">
+                                                        <div class="cover cover-three">夜城</div>
+                                                        <div><strong>Thành Phố Bóng Đêm</strong><small>Bí ẩn · Tâm
+                                                                lý</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Ch.042</td>
+                                                <td><span class="status-pill review">Chờ duyệt</span></td>
+                                            </tr>
+                                            <tr data-search="tiệm sách cuối phố">
+                                                <td>
+                                                    <div class="manga-cell">
+                                                        <div class="cover cover-four">书店</div>
+                                                        <div><strong>Tiệm Sách Cuối Phố</strong><small>Đời thường · Lãng
+                                                                mạn</small></div>
+                                                    </div>
+                                                </td>
+                                                <td>Ch.019</td>
+                                                <td><span class="status-pill published">Đang ra</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div><button class="view-all-btn" id="viewManga">Quản lý tất cả truyện <i
+                                        class="fa-solid fa-arrow-right"></i></button>
+                            </article>
+                        </section>
+                    </div>
+
+                    <!-- footer -->
+                    <div class="footer1">
+                        <%- include('../layout/footer.ejs') %>
+                    </div>
+            </main>
+    </div>
+    <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastText">Thao tác thành
+            công</span></div>
+    <script src="/admin/js/dashboard.js"></script>
+</body>
+
+</html>

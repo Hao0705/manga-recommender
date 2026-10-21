@@ -1,0 +1,21 @@
+<header class="topbar">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Mở menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="breadcrumb">
+        <span>Trang quản trị</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <strong id="currentPage"><%= locals.currentPage || 'Tổng quan' %></strong>
+    </div>
+    <div class="topbar-actions">
+        <label class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="globalSearch" type="search" placeholder="Tìm truyện, người dùng...">
+        </label>
+        <button class="icon-btn notification-btn" aria-label="Thông báo">
+            <i class="fa-regular fa-bell"></i>
+            <span></span>
+        </button>
+        <div class="top-avatar avatar avatar-purple">HA</div>
+    </div>
+</header>

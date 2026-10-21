@@ -1,0 +1,114 @@
+
+<!-- Card chỉnh sửa người dùng -->
+<div class="edit-user-overlay" id="editUserOverlay" hidden>
+    <section
+        class="edit-user-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editUserTitle"
+    >
+        <div class="edit-user-header">
+            <div>
+                <h2 id="editUserTitle">Chỉnh sửa người dùng</h2>
+                <p>Cập nhật thông tin tài khoản người dùng</p>
+            </div>
+
+            <button
+                type="button"
+                class="edit-user-close"
+                id="closeEditUser"
+                aria-label="Đóng"
+            >
+                &times;
+            </button>
+        </div>
+
+        <form id="editUserForm">
+            <div id="editUserMessage"
+                 class="edit-user-message"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <!-- ID chỉ dùng nội bộ, không cho sửa -->
+            <input type="hidden" id="editUserId" name="id">
+
+            <div class="edit-user-fields">
+                <div class="edit-user-field">
+                    <label for="editUsername">Tên đăng nhập</label>
+                    <input
+                        type="text"
+                        id="editUsername"
+                        name="username"
+                        maxlength="50"
+                        required
+                    >
+                </div>
+
+                <div class="edit-user-field">
+                    <label for="editEmail">Email</label>
+                    <input
+                        type="email"
+                        id="editEmail"
+                        name="email"
+                        maxlength="255"
+                        required
+                    >
+                </div>
+
+                <div class="edit-user-field">
+                    <label for="editDisplayName">Tên hiển thị</label>
+                    <input
+                        type="text"
+                        id="editDisplayName"
+                        name="displayName"
+                        maxlength="100"
+                    >
+                </div>
+
+                <div class="edit-user-field">
+                    <label for="editCreatedAt">Ngày tạo tài khoản</label>
+                    <input
+                        type="text"
+                        id="editCreatedAt"
+                        name="createdAt"
+                        readonly
+                    >
+                </div>
+
+                <div class="edit-user-field">
+                    <label for="editIsActive">Trạng thái</label>
+                    <select id="editIsActive" name="isActive" required>
+                        <option value="true">Đang hoạt động</option>
+                        <option value="false">Đã khóa</option>
+                    </select>
+                </div>
+
+                <div class="edit-user-field">
+                    <label for="editRole">Vai trò</label>
+                    <select id="editRole" name="role" required>
+                        <option value="1">USER - Người dùng thông thường</option>
+                        <option value="2">ADMIN - Quản trị viên</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="edit-user-actions">
+                <button
+                    type="button"
+                    id="cancelEditUser"
+                    class="edit-user-btn edit-user-btn-cancel"
+                >
+                    Hủy
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveEditUser"
+                    class="edit-user-btn edit-user-btn-save"
+                >
+                    <span>Lưu thay đổi</span>
+                </button>
+            </div>
+        </form>
+    </section>
+</div>

@@ -1,0 +1,87 @@
+<form action="/admin/manga"
+      method="GET"
+      class="manga-filter-panel">
+
+    <div class="manga-filter-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search"
+               name="search"
+               value="<%= filters.search %>"
+               placeholder="Tìm theo tên truyện hoặc MAL ID...">
+    </div>
+
+    <select name="status" aria-label="Lọc theo trạng thái">
+        <option value="">Tất cả trạng thái</option>
+        <% ['Finished', 'Publishing', 'On Hiatus',
+            'Discontinued', 'Not yet published'].forEach(item => { %>
+            <option value="<%= item %>"
+                <%= filters.status === item ? 'selected' : '' %>>
+                <%= ({
+                    'Finished': 'Đã hoàn thành',
+                    'Publishing': 'Đang phát hành',
+                    'On Hiatus': 'Tạm ngừng phát hành',
+                    'Discontinued': 'Đã ngừng phát hành',
+                    'Not yet published': 'Chưa phát hành'
+                })[item] %>
+            </option>
+        <% }) %>
+    </select>
+
+    <select name="type" aria-label="Lọc theo thể loại xuất bản">
+        <option value="">Tất cả loại truyện</option>
+        <% ['Manga', 'Manhwa', 'Manhua', 'Novel', 'One-shot']
+            .forEach(item => { %>
+            <option value="<%= item %>"
+                <%= filters.type === item ? 'selected' : '' %>>
+                <%= ({
+                    'Manga': 'Manga (Truyện Nhật Bản)',
+                    'Manhwa': 'Manhwa (Truyện Hàn Quốc)',
+                    'Manhua': 'Manhua (Truyện Trung Quốc)',
+                    'Novel': 'Tiểu thuyết',
+                    'One-shot': 'Truyện ngắn một chương'
+                })[item] %>
+            </option>
+        <% }) %>
+    </select>
+
+    <select name="sort" aria-label="Sắp xếp truyện">
+        <option value="popularity"
+            <%= filters.sort === 'popularity' ? 'selected' : '' %>>
+            Mức độ phổ biến
+        </option>
+        <option value="score"
+            <%= filters.sort === 'score' ? 'selected' : '' %>>
+            Điểm đánh giá cao nhất
+        </option>
+        <option value="title"
+            <%= filters.sort === 'title' ? 'selected' : '' %>>
+            Tên truyện A–Z
+        </option>
+        <option value="newest"
+            <%= filters.sort === 'newest' ? 'selected' : '' %>>
+            Mới xuất bản gần đây
+        </option>
+        <option value="rank"
+            <%= filters.sort === 'rank' ? 'selected' : '' %>>
+            Xếp hạng cao nhất
+        </option>
+    </select>
+
+    <select name="limit" aria-label="Số dòng mỗi trang">
+        <% [10, 20, 50, 100].forEach(n => { %>
+            <option value="<%= n %>"
+                <%= filters.limit === n ? 'selected' : '' %>>
+                <%= n %> truyện / trang
+            </option>
+        <% }) %>
+    </select>
+
+    <button type="submit" class="manga-btn manga-btn-primary">
+        Áp dụng
+    </button>
+
+    <a href="/admin/manga"
+       class="manga-btn manga-btn-secondary">
+        Đặt lại
+    </a>
+</form>

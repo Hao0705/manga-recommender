@@ -1,0 +1,300 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "mysql"
+}
+
+// =========================
+// 1. USERS
+// =========================
+
+model User {
+    id           Int      @id @default(autoincrement())
+    username     String   @db.VarChar(50)
+    email        String   @unique @db.VarChar(255)
+    passwordHash String   @map("password_hash") @db.Text
+    displayName  String?  @map("display_name") @db.VarChar(100)
+    createdAt    DateTime @default(now()) @map("created_at") @db.DateTime(3)
+    isActive     Boolean  @default(true) @map("is_active")
+
+    roleId             BigInt                 @default(1) @map("role_id")
+    role               Role                   @relation(fields: [roleId], references: [id], onDelete: Restrict)
+    sessions           UserSession[]
+    genrePreferences   UserGenrePreference[]
+    interactions       UserMangaInteraction[]
+    favorites          UserFavorite[]
+    ratings            MangaRating[]
+    comments           MangaComment[]
+    recommendationRuns RecommendationRun[]
+
+    @@map("users")
+}
+
+model Role {
+    id          BigInt  @id @default(autoincrement())
+    name        String  @unique @db.VarChar(50)
+    description String? @db.VarChar(255)
+
+    users User[]
+
+    @@map("roles")
+}
+
+// =========================
+// 2. USER SESSIONS
+// =========================
+
+model UserSession {
+    id             Int       @id @default(autoincrement())
+    userId         Int       @map("user_id")
+    startedAt      DateTime  @default(now()) @map("started_at") @db.DateTime(3)
+    endedAt        DateTime? @map("ended_at") @db.DateTime(3)
+    lastActivityAt DateTime  @default(now()) @map("last_activity_at") @db.DateTime(3)
+
+    user               User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    interactions       UserMangaInteraction[]
+    recommendationRuns RecommendationRun[]
+
+    @@index([userId])
+    @@map("user_sessions")
+}
+
+// =========================
+// 3. MANGA
+// =========================
+
+model Manga {
+    malId         BigInt    @id @map("mal_id")
+    title         String    @db.Text
+    titleJapanese String?   @map("title_japanese") @db.Text
+    type          String?   @db.VarChar(30)
+    chapters      Int?
+    status        String?   @db.VarChar(50)
+    publishedFrom DateTime? @map("published_from") @db.Date
+    publishedTo   DateTime? @map("published_to") @db.Date
+    score         Decimal?  @db.Decimal(4, 2)
+    scoredBy      BigInt?   @map("scored_by")
+    rank          Int?
+    popularity    Int?
+    members       BigInt?
+    favorites     BigInt?
+    demographics  String?   @db.Text
+    synopsis      String?   @db.Text
+    imageUrl      String    @map("image_url") @db.Text
+    authors       String    @db.Text
+
+    mangaGenres         MangaGenre[]
+    mangaThemes         MangaTheme[]
+    interactions        UserMangaInteraction[]
+    userFavorites       UserFavorite[]
+    ratings             MangaRating[]
+    comments            MangaComment[]
+    recommendationItems RecommendationItem[]
+
+    @@map("manga")
+}
+
+// =========================
+// 4. GENRES
+// =========================
+
+model Genre {
+    id   BigInt @id @default(autoincrement())
+    name String @unique @db.VarChar(100)
+
+    mangaGenres     MangaGenre[]
+    userPreferences UserGenrePreference[]
+
+    @@map("genres")
+}
+
+// =========================
+// 5. MANGA GENRES
+// =========================
+
+model MangaGenre {
+    mangaId BigInt @map("manga_id")
+    genreId BigInt @map("genre_id")
+
+    manga Manga @relation(fields: [mangaId], references: [malId], onDelete: Cascade)
+    genre Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+    @@id([mangaId, genreId])
+    @@index([genreId])
+    @@map("manga_genres")
+}
+
+// =========================
+// 6. THEMES
+// =========================
+
+model Theme {
+    id   BigInt @id @default(autoincrement())
+    name String @unique @db.VarChar(100)
+
+    mangaThemes MangaTheme[]
+
+    @@map("themes")
+}
+
+// =========================
+// 7. MANGA THEMES
+// =========================
+
+model MangaTheme {
+    mangaId BigInt @map("manga_id")
+    themeId BigInt @map("theme_id")
+
+    manga Manga @relation(fields: [mangaId], references: [malId], onDelete: Cascade)
+    theme Theme @relation(fields: [themeId], references: [id], onDelete: Cascade)
+
+    @@id([mangaId, themeId])
+    @@index([themeId])
+    @@map("manga_themes")
+}
+
+// =========================
+// 8. USER GENRE PREFERENCES
+// =========================
+
+model UserGenrePreference {
+    userId           Int      @map("user_id")
+    genreId          BigInt   @map("genre_id")
+    preferenceWeight Decimal  @default(1.000) @map("preference_weight") @db.Decimal(4, 3)
+    createdAt        DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+    user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+    genre Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+    @@id([userId, genreId])
+    @@index([genreId])
+    @@map("user_genre_preferences")
+}
+
+// =========================
+// 9. USER MANGA INTERACTIONS
+// =========================
+
+model UserMangaInteraction {
+    id        BigInt   @id @default(autoincrement())
+    userId    Int      @map("user_id")
+    mangaId   BigInt   @map("manga_id")
+    sessionId Int?     @map("session_id")
+    eventType String   @map("event_type") @db.VarChar(40)
+    createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+    metadata  Json?
+
+    user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+    manga   Manga        @relation(fields: [mangaId], references: [malId], onDelete: Cascade)
+    session UserSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+    @@index([userId])
+    @@index([mangaId])
+    @@index([sessionId])
+    @@index([userId, eventType, createdAt])
+    @@map("user_manga_interactions")
+}
+
+// =========================
+// 10. USER FAVORITES
+// =========================
+
+model UserFavorite {
+    userId    Int      @map("user_id")
+    mangaId   BigInt   @map("manga_id")
+    createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+    user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+    manga Manga @relation(fields: [mangaId], references: [malId], onDelete: Cascade)
+
+    @@id([userId, mangaId])
+    @@index([mangaId])
+    @@map("user_favorites")
+}
+
+// =========================
+// 11. MANGA RATINGS
+// =========================
+
+model MangaRating {
+    id        BigInt   @id @default(autoincrement())
+    userId    Int      @map("user_id")
+    mangaId   BigInt   @map("manga_id")
+    rating    Int      @db.SmallInt
+    createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+    updatedAt DateTime @default(now()) @map("updated_at") @db.DateTime(3)
+
+    user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+    manga Manga @relation(fields: [mangaId], references: [malId], onDelete: Cascade)
+
+    @@unique([userId, mangaId])
+    @@index([mangaId])
+    @@map("manga_ratings")
+}
+
+// =========================
+// 12. MANGA COMMENTS
+// =========================
+
+model MangaComment {
+    id        BigInt    @id @default(autoincrement())
+    userId    Int       @map("user_id")
+    mangaId   BigInt    @map("manga_id")
+    content   String    @db.Text
+    createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+    updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.DateTime(3)
+    deletedAt DateTime? @map("deleted_at") @db.DateTime(3)
+
+    user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+    manga Manga @relation(fields: [mangaId], references: [malId], onDelete: Cascade)
+
+    @@index([userId])
+    @@index([mangaId, createdAt])
+    @@map("manga_comments")
+}
+
+// =========================
+// 13. RECOMMENDATION RUNS
+// =========================
+
+model RecommendationRun {
+    id            Int      @id @default(autoincrement())
+    userId        Int      @map("user_id")
+    sessionId     Int?     @map("session_id")
+    triggerType   String   @map("trigger_type") @db.VarChar(40)
+    createdAt     DateTime @default(now()) @map("created_at") @db.DateTime(3)
+    inputSnapshot Json     @map("input_snapshot")
+
+    user    User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+    session UserSession?         @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+    items   RecommendationItem[]
+
+    @@index([userId, createdAt])
+    @@index([sessionId])
+    @@map("recommendation_runs")
+}
+
+// =========================
+// 14. RECOMMENDATION ITEMS
+// =========================
+
+model RecommendationItem {
+    id        BigInt   @id @default(autoincrement())
+    runId     Int      @map("run_id")
+    mangaId   BigInt   @map("manga_id")
+    position  Int
+    score     Decimal  @db.Decimal(10, 6)
+    reason    Json?
+    createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+    run   RecommendationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+    manga Manga             @relation(fields: [mangaId], references: [malId], onDelete: Cascade)
+
+    @@unique([runId, mangaId])
+    @@unique([runId, position])
+    @@index([mangaId])
+    @@map("recommendation_items")
+}

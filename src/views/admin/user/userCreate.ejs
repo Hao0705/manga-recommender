@@ -1,0 +1,119 @@
+<!-- Overlay thêm người dùng -->
+<div class="edit-user-overlay" id="addUserOverlay" hidden>
+    <section
+        class="edit-user-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="addUserTitle"
+    >
+        <header class="edit-user-header">
+            <div>
+                <h2 id="addUserTitle">Thêm người dùng mới</h2>
+                <p>Nhập thông tin tài khoản cần tạo.</p>
+            </div>
+
+            <button
+                type="button"
+                id="closeAddUser"
+                class="edit-user-close"
+                aria-label="Đóng"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+
+        <form id="addUserForm">
+            <div class="edit-user-message" id="addUserMessage" role="status"></div>
+
+            <div class="edit-user-field">
+                <label for="addUsername">
+                    Username <span aria-hidden="true">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="addUsername"
+                    name="username"
+                    maxlength="50"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="edit-user-field">
+                <label for="addEmail">
+                    Email <span aria-hidden="true">*</span>
+                </label>
+                <input
+                    type="email"
+                    id="addEmail"
+                    name="email"
+                    maxlength="255"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="edit-user-field">
+                <label for="addPassword">
+                    Mật khẩu <span aria-hidden="true">*</span>
+                </label>
+                <input
+                    type="password"
+                    id="addPassword"
+                    name="password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+                <small>Mật khẩu phải có ít nhất 8 ký tự.</small>
+            </div>
+
+            <div class="edit-user-field">
+                <label for="addDisplayName">Tên hiển thị</label>
+                <input
+                    type="text"
+                    id="addDisplayName"
+                    name="displayName"
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="Có thể để trống"
+                >
+            </div>
+
+            <div class="edit-user-field">
+                <label for="addRole">Vai trò</label>
+                <select id="addRole" name="roleId">
+                    <option value="1" selected>Độc giả</option>
+                    <option value="2">Quản trị viên</option>
+                </select>
+            </div>
+
+            <div class="edit-user-field">
+                <label for="addIsActive">Trạng thái tài khoản</label>
+                <select id="addIsActive" name="isActive">
+                    <option value="true" selected>Hoạt động</option>
+                    <option value="false">Đã khóa</option>
+                </select>
+            </div>
+
+            <footer class="edit-user-actions">
+                <button
+                    type="button"
+                    id="cancelAddUser"
+                    class="users-btn"
+                >
+                    Hủy
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveAddUser"
+                    class="users-btn users-btn-primary"
+                >
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Thêm người dùng</span>
+                </button>
+            </footer>
+        </form>
+    </section>
+</div>

@@ -1,0 +1,10 @@
+/node_modules
+/dist
+*.txt
+.env
+
+/src/generated/prisma
+/.agents
+/.claude
+/.windsurf
+package-lock.json

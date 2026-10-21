@@ -1,0 +1,51 @@
+<div class="user-info-overlay" id="userInfoOverlay" hidden>
+    <section class="user-info-card" role="dialog" aria-modal="true" aria-labelledby="userInfoTitle">
+        <div class="user-info-header">
+            <div>
+                <span class="user-info-eyebrow"></span>
+                <h2 id="userInfoTitle">Thông tin người dùng</h2>
+            </div>
+            <button class="user-info-close" id="closeUserInfo" type="button" aria-label="Đóng">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="user-info-profile">
+            <div class="user-info-avatar" id="userInfoAvatar">U</div>
+            <div class="user-info-profile-text">
+                <h3 id="userInfoDisplayName">Chưa đặt tên</h3>
+                <p id="userInfoUsername">@username</p>
+            </div>
+            <span class="user-info-status" id="userInfoStatus">Hoạt động</span>
+        </div>
+        <div class="user-info-divider"></div>
+        <div class="user-info-details">
+            <div class="user-info-item">
+                <span class="user-info-label">Username</span>
+                <strong id="userInfoUsernameValue">—</strong>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">Email</span>
+                <strong id="userInfoEmail">—</strong>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">Tên hiển thị</span>
+                <strong id="userInfoDisplayNameValue">—</strong>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">Ngày tham gia</span>
+                <strong id="userInfoCreatedAt">—</strong>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">Trạng thái</span>
+                <strong id="userInfoStatusValue">—</strong>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">Vai trò</span>
+                <strong id="userInfoRole">—</strong>
+            </div>
+        </div>
+        <div class="user-info-footer">
+            <button class="users-btn user-info-close-btn" id="closeUserInfoFooter" type="button">Đóng</button>
+        </div>
+    </section>
+</div>

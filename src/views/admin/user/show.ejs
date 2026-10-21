@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage User</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/admin/css/users.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- sidebar -->
+        <%- include('../layout/sidenav.ejs') %>
+
+            <main class="main-area">
+                <!-- header -->
+                <%- include('../layout/header.ejs') %>
+
+                    <!-- content -->
+                    <% const userList=Array.isArray(users) ? users : []; const totalUsers=userList.length; const
+                        activeUsers=userList.filter(user=> user.isActive === true || user.isActive === 1).length;
+                        const bannedUsers = totalUsers - activeUsers;
+                        %>
+
+                        <div class="content users-page">
+                            <section class="users-heading">
+                                <div>
+                                    <h1>Quản lý người dùng</h1>
+                                    <p>Quản lý tài khoản và hoạt động của độc giả trên Manga Hub.</p>
+                                </div>
+                                <button class="users-btn users-btn-primary" id="addUserBtn" type="button">
+                                    <i class="fa-solid fa-user-plus"></i>
+                                    <span>Thêm người dùng</span>
+                                </button>
+                            </section>
+                            <section class="users-overview">
+                                <div class="users-stat-card">
+                                    <div class="users-stat-icon users-stat-icon-blue">
+                                        <i class="fa-solid fa-users"></i>
+                                    </div>
+                                    <div>
+                                        <span class="users-stat-label">Tổng người dùng</span>
+                                        <strong>
+                                            <%= totalUsers %>
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div class="users-stat-card">
+                                    <div class="users-stat-icon users-stat-icon-green">
+                                        <i class="fa-solid fa-user-check"></i>
+                                    </div>
+                                    <div>
+                                        <span class="users-stat-label">Đang hoạt động</span>
+                                        <strong>
+                                            <%= activeUsers %>
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div class="users-stat-card">
+                                    <div class="users-stat-icon users-stat-icon-red">
+                                        <i class="fa-solid fa-user-lock"></i>
+                                    </div>
+                                    <div>
+                                        <span class="users-stat-label">Đã khóa</span>
+                                        <strong>
+                                            <%= bannedUsers %>
+                                        </strong>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="users-panel">
+                                <div class="users-tabs">
+                                    <button class="users-tab active" type="button" data-status="all">
+                                        Tất cả
+                                        <span>
+                                            <%= totalUsers %>
+                                        </span>
+                                    </button>
+                                    <button class="users-tab" type="button" data-status="active">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Hoạt động
+                                        <span>
+                                            <%= activeUsers %>
+                                        </span>
+                                    </button>
+                                    <button class="users-tab" type="button" data-status="banned">
+                                        <i class="fa-solid fa-ban"></i>
+                                        Bị khóa
+                                        <span>
+                                            <%= bannedUsers %>
+                                        </span>
+                                    </button>
+                                </div>
+                                <div class="users-toolbar">
+                                    <label class="users-search">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        <input id="userSearch" type="search" placeholder="Tìm theo tên, email..."
+                                            autocomplete="off">
+                                    </label>
+                                    <select id="roleFilter" class="users-filter" aria-label="Lọc theo vai trò">
+                                        <option value="all">Tất cả vai trò</option>
+                                        <option value="user">Độc giả</option>
+                                        <option value="admin">Quản trị viên</option>
+                                    </select>
+                                    <select id="pageSize" class="users-filter" aria-label="Số người dùng mỗi trang">
+                                        <option value="10">10 / trang</option>
+                                        <option value="20">20 / trang</option>
+                                        <option value="50">50 / trang</option>
+                                    </select>
+                                </div>
+                                <div class="users-table-wrapper">
+                                    <table class="users-table">
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Người dùng</th>
+                                                <th>Vai trò</th>
+                                                <th>Trạng thái</th>
+                                                <th>Ngày tham gia</th>
+                                                <th>Ngày đọc gần đây</th>
+                                                <th class="users-actions-column">Thao tác</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="usersTableBody">
+                                            <% userList.forEach(user=> { %>
+                                                <% const userStatus=user.isActive===true || user.isActive===1 ? "active"
+                                                    : "banned" ; const userRole=Number(user.roleId)===1 ? "user"
+                                                    : "admin" ; const displayName=user.displayName || user.username
+                                                    || "Chưa đặt tên" ; const
+                                                    initial=displayName.trim().charAt(0).toUpperCase(); const
+                                                    avatarUrl=user.avatarUrl || "" ; const lastReadAt=user.lastReadAt ||
+                                                    null; %>
+                                                    <tr class="users-row" data-status="<%= userStatus %>"
+                                                        data-role="<%= userRole %>">
+                                                        <td></td>
+                                                        <td>
+                                                            <div class="users-identity">
+                                                                <% if (avatarUrl) { %>
+                                                                    <img class="users-avatar" src="<%= avatarUrl %>"
+                                                                        alt="Ảnh đại diện của <%= displayName %>">
+                                                                    <% } else { %>
+                                                                        <div class="users-avatar users-avatar-fallback">
+                                                                            <%= initial %>
+                                                                        </div>
+                                                                        <% } %>
+                                                                            <div class="users-identity-info">
+                                                                                <strong>
+                                                                                    <%= displayName %>
+                                                                                </strong>
+                                                                                <span>
+                                                                                    <%= user.email %>
+                                                                                </span>
+                                                                            </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <span
+                                                                class="users-role <%= userRole === 'admin' ? 'users-role-admin' : 'users-role-user' %>">
+                                                                <%= userRole==='admin' ? 'Quản trị viên' : 'Độc giả' %>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span
+                                                                class="users-status <%= userStatus === 'active' ? 'users-status-active' : 'users-status-banned' %>">
+                                                                <span></span>
+                                                                <%= userStatus==='active' ? 'Hoạt động' : 'Đã khóa' %>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="users-date">
+                                                                <%= new Date(user.createdAt).toLocaleDateString("vi-VN")
+                                                                    %>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="users-last-read">
+                                                                <%= lastReadAt ? new
+                                                                    Date(lastReadAt).toLocaleDateString("vi-VN")
+                                                                    : "Chưa có" %>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <div class="users-row-actions">
+                                                                <button class="users-icon-action" type="button"
+                                                                    data-user-action="view"
+                                                                    data-user-id="<%= user.id %>"
+                                                                    data-username="<%= user.username %>"
+                                                                    data-email="<%= user.email %>"
+                                                                    data-display-name="<%= user.displayName || '' %>"
+                                                                    data-created-at="<%= user.createdAt ? new Date(user.createdAt).toISOString() : '' %>"
+                                                                    data-is-active="<%= userStatus %>"
+                                                                    data-role="<%= userRole %>" title="Xem chi tiết"
+                                                                    aria-label="Xem chi tiết người dùng">
+                                                                    <i class="fa-regular fa-eye"></i>
+                                                                </button>
+                                                                <button class="users-icon-action" type="button"
+                                                                    data-user-action="edit"
+                                                                    data-user-id="<%= user.id %>" title="Chỉnh sửa"
+                                                                    aria-label="Chỉnh sửa người dùng">
+                                                                    <i class="fa-regular fa-pen-to-square"></i>
+                                                                </button>
+                                                                <button class="users-icon-action users-icon-danger"
+                                                                    type="button" data-user-action="toggle-status"
+                                                                    data-user-id="<%= user.id %>"
+                                                                    data-current-status="<%= userStatus %>"
+                                                                    title="<%= userStatus === 'active' ? 'Khóa tài khoản' : 'Mở khóa tài khoản' %>"
+                                                                    aria-label="<%= userStatus === 'active' ? 'Khóa tài khoản' : 'Mở khóa tài khoản' %>">
+                                                                    <i
+                                                                        class="fa-solid <%= userStatus === 'active' ? 'fa-lock-open' : 'fa-lock'  %>"></i>
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="users-table-footer">
+                                    <span id="usersResultCount">Đang hiển thị 0 người dùng</span>
+                                    <div class="users-pagination" id="usersPagination">
+                                        <button type="button" id="usersPrevPage" aria-label="Trang trước" disabled>
+                                            <i class="fa-solid fa-chevron-left"></i>
+                                        </button>
+                                        <span id="usersPageInfo">Trang 1 / 1</span>
+                                        <button type="button" id="usersNextPage" aria-label="Trang sau" disabled>
+                                            <i class="fa-solid fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <!-- user detail -->
+                        <%- include('./userDetail.ejs') %>
+                            <!-- form update user -->
+                            <%- include('./userUpdate.ejs') %>
+                                <!-- form add user -->
+                                <%- include('./userCreate.ejs') %>
+                                    <!-- footer -->
+                                    <div class="footer1">
+                                        <%- include('../layout/footer.ejs') %>
+                                    </div>
+
+            </main>
+    </div>
+    <div id="toast" class="toast"><span id="toastText"></span>
+    </div>
+    <script type="module" src="/admin/js/user/users.js"></script>
+    <script src="/admin/js/dashboard.js"></script>
+</body>
+
+</html>

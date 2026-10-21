@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= isEdit ? 'Chỉnh sửa truyện tranh' : 'Thêm truyện tranh' %></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/admin/css/manga.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- Thanh điều hướng bên -->
+        <%- include('../layout/sidenav.ejs') %>
+
+        <main class="main-area">
+            <!-- Phần đầu trang -->
+            <%- include('../layout/header.ejs') %>
+
+            <!-- Nội dung -->
+            <section class="manga-content">
+                <h1><%= isEdit ? 'Chỉnh sửa truyện tranh' : 'Thêm truyện tranh mới' %></h1>
+
+                <% if (error) { %>
+                    <div role="alert" class="manga-form-error">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form
+                    action="<%= isEdit
+                        ? '/admin/manga/' + manga.malId
+                        : '/admin/manga' %>"
+                    method="POST"
+                    class="manga-table-panel"
+                    style="padding:24px">
+
+                    <div class="manga-form-grid">
+                        <label>
+                            Mã MAL *
+                            <input
+                                name="malId"
+                                type="number"
+                                min="1"
+                                required
+                                value="<%= manga?.malId ?? '' %>"
+                                <%= isEdit ? 'readonly' : '' %>>
+                        </label>
+
+                        <label>
+                            Tên truyện *
+                            <input
+                                name="title"
+                                type="text"
+                                required
+                                maxlength="500"
+                                value="<%= manga?.title ?? '' %>">
+                        </label>
+
+                        <label>
+                            Tên tiếng Nhật
+                            <input
+                                name="titleJapanese"
+                                type="text"
+                                value="<%= manga?.titleJapanese ?? '' %>">
+                        </label>
+
+                        <label>
+                            Loại truyện
+                            <input
+                                name="type"
+                                type="text"
+                                maxlength="30"
+                                value="<%= manga?.type ?? '' %>"
+                                placeholder="Ví dụ: Manga, Manhwa, Novel">
+                        </label>
+
+                        <label>
+                            Số chương
+                            <input
+                                name="chapters"
+                                type="number"
+                                min="0"
+                                value="<%= manga?.chapters ?? '' %>">
+                        </label>
+
+                        <label>
+                            Trạng thái
+                            <select name="status">
+                                <option value="">-- Chọn trạng thái --</option>
+                                <% [
+                                    { value: 'Finished', label: 'Đã hoàn thành' },
+                                    { value: 'Publishing', label: 'Đang phát hành' },
+                                    { value: 'On Hiatus', label: 'Tạm ngừng phát hành' },
+                                    { value: 'Discontinued', label: 'Đã ngừng phát hành' },
+                                    { value: 'Not yet published', label: 'Chưa phát hành' }
+                                ].forEach(item => { %>
+                                    <option
+                                        value="<%= item.value %>"
+                                        <%= manga?.status === item.value ? 'selected' : '' %>>
+                                        <%= item.label %>
+                                    </option>
+                                <% }) %>
+                            </select>
+                        </label>
+
+                        <label>
+                            Ngày bắt đầu xuất bản
+                            <input
+                                name="publishedFrom"
+                                type="date"
+                                value="<%= manga?.publishedFrom
+                                    ? new Date(manga.publishedFrom).toISOString().slice(0,10)
+                                    : '' %>">
+                        </label>
+
+                        <label>
+                            Ngày kết thúc xuất bản
+                            <input
+                                name="publishedTo"
+                                type="date"
+                                value="<%= manga?.publishedTo
+                                    ? new Date(manga.publishedTo).toISOString().slice(0,10)
+                                    : '' %>">
+                        </label>
+
+                        <label>
+                            Điểm đánh giá
+                            <input
+                                name="score"
+                                type="number"
+                                min="0"
+                                max="10"
+                                step="0.01"
+                                value="<%= manga?.score ?? '' %>">
+                        </label>
+
+                        <label>
+                            Thứ hạng
+                            <input
+                                name="rank"
+                                type="number"
+                                min="1"
+                                value="<%= manga?.rank ?? '' %>">
+                        </label>
+
+                        <label>
+                            Mức độ phổ biến
+                            <input
+                                name="popularity"
+                                type="number"
+                                min="1"
+                                value="<%= manga?.popularity ?? '' %>">
+                        </label>
+
+                        <label>
+                            Tác giả *
+                            <input
+                                name="authors"
+                                type="text"
+                                required
+                                value="<%= manga?.authors ?? '' %>">
+                        </label>
+
+                        <label class="manga-form-full">
+                            Đường dẫn ảnh bìa *
+                            <input
+                                name="imageUrl"
+                                type="url"
+                                required
+                                value="<%= manga?.imageUrl ?? '' %>">
+                        </label>
+
+                        <label class="manga-form-full">
+                            Tóm tắt nội dung
+                            <textarea name="synopsis" rows="6"><%= manga?.synopsis ?? '' %></textarea>
+                        </label>
+
+                        <label class="manga-form-full">
+                            Đối tượng độc giả
+                            <input
+                                name="demographics"
+                                type="text"
+                                value="<%= manga?.demographics ?? '' %>"
+                                placeholder="Ví dụ: Shounen, Seinen, Shoujo">
+                        </label>
+                    </div>
+
+                    <div class="manga-form-actions">
+                        <a
+                            href="/admin/manga"
+                            class="manga-btn manga-btn-secondary">
+                            Hủy
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="manga-btn manga-btn-primary">
+                            <%= isEdit ? 'Lưu thay đổi' : 'Thêm truyện' %>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Chân trang -->
+            <div class="footer1">
+                <%- include('../layout/footer.ejs') %>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastText">Thao tác thành công</span>
+    </div>
+
+    <script src="/admin/js/manga/manga.js"></script>
+    <script src="/admin/js/dashboard.js"></script>
+</body>
+
+</html>

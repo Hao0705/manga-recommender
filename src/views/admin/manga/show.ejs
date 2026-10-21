@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý truyện tranh</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/admin/css/manga.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- Thanh điều hướng bên -->
+        <%- include('../layout/sidenav.ejs') %>
+
+            <main class="main-area">
+                <!-- Phần đầu trang -->
+                <%- include('../layout/header.ejs') %>
+
+                    <!-- Nội dung -->
+                    <section class="manga-content">
+                        <div class="manga-page-heading">
+                            <div>
+                                <div class="breadcrumb">
+                                    Nội dung / Truyện tranh
+                                </div>
+
+                                <h1>Quản lý truyện tranh</h1>
+                                <p>Quản lý thông tin và dữ liệu truyện tranh.</p>
+                            </div>
+
+                            <a href="/admin/manga/new" class="manga-btn manga-btn-primary">
+                                <i class="fa-solid fa-plus"></i>
+                                Thêm truyện tranh
+                            </a>
+                        </div>
+
+                        <%- include('./mangaStats', { stats }) %>
+
+                            <%- include('./mangaFilters', { filters, pagination }) %>
+                                <div id="mangaResults">
+                                    <%- include('./mangaTable', { mangas, pagination, filters }) %>
+                                </div>
+                    </section>
+
+                    <!-- Chân trang -->
+                    <div class="footer1">
+                        <%- include('../layout/footer.ejs') %>
+                    </div>
+            </main>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastText">Thao tác thành công</span>
+    </div>
+
+    <script src="/admin/js/manga/manga.js"></script>
+    <script src="/admin/js/dashboard.js"></script>
+</body>
+
+</html>

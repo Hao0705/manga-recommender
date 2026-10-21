@@ -1,0 +1,41 @@
+<div class="manga-stats-grid">
+    <article class="manga-stat-card">
+        <div class="manga-stat-icon blue">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div>
+            <p>Tổng số truyện</p>
+            <h2><%= stats.totalMangas.toLocaleString('vi-VN') %></h2>
+        </div>
+    </article>
+
+    <article class="manga-stat-card">
+        <div class="manga-stat-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+            <p>Đã hoàn thành</p>
+            <h2><%= stats.completedMangas.toLocaleString('vi-VN') %></h2>
+        </div>
+    </article>
+
+    <article class="manga-stat-card">
+        <div class="manga-stat-icon orange">
+            <i class="fa-solid fa-spinner"></i>
+        </div>
+        <div>
+            <p>Đang phát hành</p>
+            <h2><%= stats.publishingMangas.toLocaleString('vi-VN') %></h2>
+        </div>
+    </article>
+
+    <article class="manga-stat-card">
+        <div class="manga-stat-icon red">
+            <i class="fa-solid fa-star-half-stroke"></i>
+        </div>
+        <div>
+            <p>Chưa có điểm đánh giá</p>
+            <h2><%= stats.unratedMangas.toLocaleString('vi-VN') %></h2>
+        </div>
+    </article>
+</div>
