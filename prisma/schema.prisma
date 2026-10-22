@@ -67,7 +67,7 @@ model UserSession {
 // =========================
 
 model Manga {
-    malId         BigInt    @id @map("mal_id")
+    malId         BigInt    @id @default(autoincrement()) @map("mal_id")
     title         String    @db.Text
     titleJapanese String?   @map("title_japanese") @db.Text
     type          String?   @db.VarChar(30)
