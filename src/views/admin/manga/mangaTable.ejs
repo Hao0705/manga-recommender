@@ -1,11 +1,10 @@
-
 <div class="manga-table-panel">
     <div class="manga-table-heading">
         <div>
-            <h2>Manga List</h2>
+            <h2>Danh sách truyện tranh</h2>
             <p>
-                Showing <%= mangas.length %> records
-                out of <%= pagination.total.toLocaleString('vi-VN') %>
+                Đang hiển thị <%= mangas.length %> bản ghi
+                    trên tổng số <%= pagination.total.toLocaleString('vi-VN') %> bản ghi
             </p>
         </div>
     </div>
@@ -14,132 +13,120 @@
         <table class="manga-table">
             <thead>
                 <tr>
-                    <th>Manga</th>
-                    <th>Type</th>
-                    <th>Chapters</th>
-                    <th>Status</th>
-                    <th>Score</th>
-                    <th>Popularity</th>
-                    <th>Actions</th>
+                    <th>Truyện tranh</th>
+                    <th>Loại truyện</th>
+                    <th>Số chương</th>
+                    <th>Trạng thái</th>
+                    <th>Điểm đánh giá</th>
+                    <th>Độ phổ biến</th>
+                    <th>Thao tác</th>
                 </tr>
             </thead>
 
             <tbody>
-                <% if (mangas.length === 0) { %>
+                <% if (mangas.length===0) { %>
                     <tr>
                         <td colspan="7" class="manga-empty">
                             <i class="fa-solid fa-book-open"></i>
-                            <p>No manga found.</p>
-                            <span>Try changing your search or filters.</span>
+                            <p>Không tìm thấy truyện tranh nào.</p>
+                            <span>Hãy thử thay đổi từ khóa tìm kiếm hoặc bộ lọc.</span>
                         </td>
                     </tr>
-                <% } %>
+                    <% } %>
 
-                <% mangas.forEach(manga => { %>
-                    <tr>
-                        <td>
-                            <div class="manga-title-cell">
-                                <img
-                                    src="<%= manga.imageUrl %>"
-                                    alt="Cover of <%= manga.title %>"
-                                    loading="lazy"
-                                    onerror="this.style.display='none'">
+                        <% mangas.forEach(manga=> { %>
+                            <tr>
+                                <td>
+                                    <div class="manga-title-cell">
+                                        <img src="<%= manga.imageUrl %>" alt="Ảnh bìa của <%= manga.title %>"
+                                            loading="lazy" onerror="this.style.display='none'">
 
-                                <div>
-                                    <a class="manga-title-link"
-                                       href="/admin/manga/<%= manga.malId %>">
-                                        <%= manga.title %>
-                                    </a>
-                                    <span class="manga-id">
-                                        MAL ID: <%= manga.malId %>
+                                        <div>
+                                            <a class="manga-title-link" href="/admin/manga/<%= manga.malId %>">
+                                                <%= manga.title %>
+                                            </a>
+                                            <span class="manga-id">
+                                                Mã MAL: <%= manga.malId %>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <%= manga.type || '—' %>
+                                </td>
+
+                                <td>
+                                    <%= manga.chapters ?? '—' %>
+                                </td>
+
+                                <td>
+                                    <span class="manga-status">
+                                        <%= ({ 'Finished' : 'Đã hoàn thành' , 'Publishing' : 'Đang phát hành'
+                                            , 'On Hiatus' : 'Tạm ngừng phát hành' , 'Discontinued'
+                                            : 'Đã ngừng phát hành' , 'Not yet published' : 'Chưa phát hành'
+                                            })[manga.status] || manga.status || 'Chưa xác định' %>
                                     </span>
-                                </div>
-                            </div>
-                        </td>
+                                </td>
 
-                        <td>
-                            <%= manga.type || '—' %>
-                        </td>
+                                <td>
+                                    <span class="manga-score">
+                                        <i class="fa-solid fa-star"></i>
+                                        <%= manga.score ?? '—' %>
+                                    </span>
+                                </td>
 
-                        <td>
-                            <%= manga.chapters ?? '—' %>
-                        </td>
+                                <td>
+                                    <%= manga.popularity?.toLocaleString('vi-VN') ?? '—' %>
+                                </td>
 
-                        <td>
-                            <span class="manga-status">
-                                <%= manga.status || 'Unknown' %>
-                            </span>
-                        </td>
+                                <td>
+                                    <div class="manga-row-actions">
+                                        <a href="/admin/manga/<%= manga.malId %>" title="Xem chi tiết"
+                                            aria-label="Xem chi tiết">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </a>
 
-                        <td>
-                            <span class="manga-score">
-                                <i class="fa-solid fa-star"></i>
-                                <%= manga.score ?? '—' %>
-                            </span>
-                        </td>
+                                        <a href="/admin/manga/<%= manga.malId %>/edit" title="Chỉnh sửa truyện"
+                                            aria-label="Chỉnh sửa truyện">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
 
-                        <td>
-                            <%= manga.popularity?.toLocaleString('vi-VN') ?? '—' %>
-                        </td>
-
-                        <td>
-                            <div class="manga-row-actions">
-                                <a href="/admin/manga/<%= manga.malId %>"
-                                   title="View details"
-                                   aria-label="View details">
-                                    <i class="fa-regular fa-eye"></i>
-                                </a>
-
-                                <a href="/admin/manga/<%= manga.malId %>/edit"
-                                   title="Edit manga"
-                                   aria-label="Edit manga">
-                                    <i class="fa-solid fa-pen"></i>
-                                </a>
-
-                                <button type="button"
-                                        class="manga-delete-btn"
-                                        data-id="<%= manga.malId %>"
-                                        data-title="<%= manga.title %>"
-                                        title="Delete manga"
-                                        aria-label="Delete manga">
-                                    <i class="fa-regular fa-trash-can"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                <% }) %>
+                                        <button type="button" class="manga-delete-btn" data-id="<%= manga.malId %>"
+                                            data-title="<%= manga.title %>" title="Xóa truyện" aria-label="Xóa truyện">
+                                            <i class="fa-regular fa-trash-can"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <% }) %>
             </tbody>
         </table>
     </div>
 
     <div class="manga-pagination">
         <span>
-            Page <%= pagination.page %> of
-            <%= Math.max(pagination.totalPages, 1) %>
+            Trang <%= pagination.page %> /
+                <%= Math.max(pagination.totalPages, 1) %>
         </span>
 
         <div class="manga-pagination-buttons">
-            <% const query = new URLSearchParams({
-                search: filters.search,
-                status: filters.status,
-                type: filters.type,
-                sort: filters.sort,
-                limit: String(filters.limit)
-            }); %>
+            <% const query=new URLSearchParams({ search: filters.search, status: filters.status, type: filters.type,
+                sort: filters.sort, limit: String(filters.limit) }); %>
 
-            <% if (pagination.page > 1) { %>
-                <% query.set('page', String(pagination.page - 1)); %>
-                <a href="/admin/manga?<%= query.toString() %>">
-                    Previous
-                </a>
-            <% } %>
+                <% if (pagination.page> 1) { %>
+                    <% query.set('page', String(pagination.page - 1)); %>
+                        <a href="/admin/manga?<%= query.toString() %>">
+                            Trang trước
+                        </a>
+                        <% } %>
 
-            <% if (pagination.page < pagination.totalPages) { %>
-                <% query.set('page', String(pagination.page + 1)); %>
-                <a href="/admin/manga?<%= query.toString() %>">
-                    Next
-                </a>
-            <% } %>
+                            <% if (pagination.page < pagination.totalPages) { %>
+                                <% query.set('page', String(pagination.page + 1)); %>
+                                    <a href="/admin/manga?<%= query.toString() %>">
+                                        Trang sau
+                                    </a>
+                                    <% } %>
         </div>
     </div>
 </div>

@@ -193,18 +193,25 @@
 }
 
 .manga-table-scroll {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
 }
 
-.manga-table {
-    width: 100%;
+.manga-table{
+    width: 90%;
+    min-width: 900px;
     border-collapse: collapse;
     text-align: left;
     white-space: nowrap;
+    margin: 0;
+    table-layout: auto;
+    margin-left: 15px;
+    margin-right: 15px;
 }
 
 .manga-table th {
-    padding: 13px 16px;
+    padding: 13px 12px;
     color: #778195;
     background: #f8f9fb;
     border-top: 1px solid #edf0f4;
@@ -215,9 +222,17 @@
 }
 
 .manga-table td {
-    padding: 14px 16px;
+    padding: 10px 12px;
     border-bottom: 1px solid #edf0f4;
     font-size: 12px;
+}
+
+.manga-table th:last-child,
+
+.manga-table td:last-child {
+    width: 120px;
+    min-width: 120px;
+    text-align: center;
 }
 
 .manga-table tbody tr:hover {
@@ -230,7 +245,6 @@
     gap: 12px;
     min-width: 220px;
     white-space: normal;
-    margin-left: 15px;
 }
 
 .manga-title-cell img {
@@ -277,18 +291,28 @@
 .manga-row-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
 }
+
 
 .manga-row-actions a,
 .manga-row-actions button {
-    padding: 5px;
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 30px;
+    padding: 0;
     color: #687487;
-    background: none;
+    background: transparent;
     border: 0;
     font-size: 14px;
     cursor: pointer;
 }
+
 
 .manga-row-actions a:hover {
     color: #3971d5;

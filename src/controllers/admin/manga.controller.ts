@@ -87,10 +87,7 @@ import { validateMangaInput } from "src/validators/manga.validator";
 
 // GET /admin/manga/:malId
 // Hiển thị chi tiết một manga.
-const showMangaDetail = async (
-    req: Request,
-    res: Response
-) => {
+const showMangaDetail = async (req: Request,res: Response) => {
     try {
         const malId = req.params.malId;
 

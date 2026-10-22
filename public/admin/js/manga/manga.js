@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const result = await Swal.fire({
                 title: "Xóa truyện tranh?",
-                text: `Bạn có chắc chắn muốn xóa truyện "${title}" (ID: ${malId}) không?`,
+                text: `Bạn có chắc chắn muốn xóa truyện "${title}" không?`,
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: "Xóa",
