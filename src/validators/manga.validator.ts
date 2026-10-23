@@ -71,6 +71,31 @@ export const optionalText = (
     return result === "" ? null : result;
 };
 
+const optionalIdArray = (
+    value: unknown,
+    fieldName: string
+): bigint[] => {
+    if (value == null || value === "") {
+        return [];
+    }
+
+    const values = Array.isArray(value) ? value : [value];
+
+    const ids = values.map((item) => {
+        const id = String(item);
+
+        if (!/^[1-9]\d*$/.test(id)) {
+            throw new Error(
+                `${fieldName} chứa ID không hợp lệ.`
+            );
+        }
+
+        return BigInt(id);
+    });
+
+    return [...new Set(ids.map(String))].map(BigInt);
+};
+
 export const validateMangaInput = (body: any) => {
     const {
         title,
@@ -90,6 +115,8 @@ export const validateMangaInput = (body: any) => {
         synopsis,
         imageUrl,
         authors,
+        genreIds,
+        themeIds,
     } = body;
 
     if (
@@ -147,5 +174,7 @@ export const validateMangaInput = (body: any) => {
         synopsis: optionalText(synopsis),
         imageUrl: cleanImageUrl,
         authors: authors.trim(),
+        genreIds: optionalIdArray(genreIds, "Genre"),
+        themeIds: optionalIdArray(themeIds, "Theme"),
     };
 };

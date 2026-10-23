@@ -97,33 +97,196 @@ export const getMangaList = async ({
     };
 };
 
+
 export const getMangaById = async (malId: bigint) => {
     return prisma.manga.findUnique({
         where: { malId },
         include: {
-            mangaGenres: true,
-            mangaThemes: true,
+            mangaGenres: {
+                include: {
+                    genre: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                },
+            },
+            mangaThemes: {
+                include: {
+                    theme: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                },
+            },
         },
     });
 };
 
+
+// Lấy thông tin manga và các Genre, Theme đang liên kết
 export const getMangaForEdit = async (malId: bigint) => {
     return prisma.manga.findUnique({
         where: { malId },
+        include: {
+            mangaGenres: {
+                include: {
+                    genre: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                },
+            },
+            mangaThemes: {
+                include: {
+                    theme: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                },
+            },
+        },
     });
 };
 
-export const createManga = async (data: any) => {
-    return prisma.manga.create({ data });
+// Lấy toàn bộ Genre để hiển thị trên form
+export const getAllGenres = async () => {
+    return prisma.genre.findMany({
+        select: {
+            id: true,
+            name: true,
+        },
+        orderBy: {
+            name: "asc",
+        },
+    });
+};
+
+// Lấy toàn bộ Theme để hiển thị trên form
+export const getAllThemes = async () => {
+    return prisma.theme.findMany({
+        select: {
+            id: true,
+            name: true,
+        },
+        orderBy: {
+            name: "asc",
+        },
+    });
+};
+
+export const createManga = async (data: UpdateMangaData) => {
+    const {
+        genreIds,
+        themeIds,
+        ...mangaData
+    } = data;
+
+    return prisma.$transaction(async (tx) => {
+        const manga = await tx.manga.create({
+            data: mangaData,
+        });
+
+        if (genreIds.length > 0) {
+            await tx.mangaGenre.createMany({
+                data: genreIds.map((genreId) => ({
+                    mangaId: manga.malId,
+                    genreId,
+                })),
+            });
+        }
+
+        if (themeIds.length > 0) {
+            await tx.mangaTheme.createMany({
+                data: themeIds.map((themeId) => ({
+                    mangaId: manga.malId,
+                    themeId,
+                })),
+            });
+        }
+
+        return manga;
+    });
+};
+
+type UpdateMangaData = {
+    title: string;
+    titleJapanese: string | null;
+    type: string | null;
+    chapters: number | null;
+    status: string | null;
+    publishedFrom: Date | null;
+    publishedTo: Date | null;
+    score: number | null;
+    rank: number | null;
+    popularity: number | null;
+    scoredBy: bigint | null;
+    members: bigint | null;
+    favorites: bigint | null;
+    demographics: string | null;
+    synopsis: string | null;
+    imageUrl: string;
+    authors: string;
+
+    genreIds: bigint[];
+    themeIds: bigint[];
 };
 
 export const updateManga = async (
     malId: bigint,
-    data: any
+    data: UpdateMangaData
 ) => {
-    return prisma.manga.update({
-        where: { malId },
-        data,
+    const {
+        genreIds,
+        themeIds,
+        ...mangaData
+    } = data;
+
+    return prisma.$transaction(async (tx) => {
+        // 1. Cập nhật các trường trong bảng manga.
+        const updatedManga = await tx.manga.update({
+            where: { malId },
+            data: mangaData,
+        });
+
+        // 2. Xóa các liên kết Genre cũ.
+        await tx.mangaGenre.deleteMany({
+            where: { mangaId: malId },
+        });
+
+        // 3. Tạo lại các liên kết Genre được chọn.
+        if (genreIds.length > 0) {
+            await tx.mangaGenre.createMany({
+                data: genreIds.map((genreId) => ({
+                    mangaId: malId,
+                    genreId,
+                })),
+            });
+        }
+
+        // 4. Xóa các liên kết Theme cũ.
+        await tx.mangaTheme.deleteMany({
+            where: { mangaId: malId },
+        });
+
+        // 5. Tạo lại các liên kết Theme được chọn.
+        if (themeIds.length > 0) {
+            await tx.mangaTheme.createMany({
+                data: themeIds.map((themeId) => ({
+                    mangaId: malId,
+                    themeId,
+                })),
+            });
+        }
+
+        return updatedManga;
     });
 };
 

@@ -4,128 +4,308 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Quản lý truyện tranh</title>
+    <title>Chi tiết truyện tranh</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="/admin/css/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="/admin/css/manga.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .manga-detail-section {
+            margin-top: 28px;
+        }
+
+        .manga-detail-section h2 {
+            margin-bottom: 14px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .manga-detail-section p {
+            line-height: 1.7;
+            color: #4b5563;
+        }
+
+        .manga-tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .manga-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 12px;
+            border: 1px solid #dbe3ef;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .manga-tag-genre {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1d4ed8;
+        }
+
+        .manga-tag-theme {
+            background: #f5f3ff;
+            border-color: #ddd6fe;
+            color: #6d28d9;
+        }
+
+        .manga-detail-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .manga-detail-stat {
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .manga-detail-stat-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .manga-detail-stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            overflow-wrap: anywhere;
+        }
+
+        .manga-detail-description {
+            white-space: pre-line;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .manga-detail-cover {
+            width: 120px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .manga-detail-cover {
+                width: 100px;
+                height: 145px;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <div class="app-shell">
 
-        <!-- Thanh điều hướng bên -->
         <%- include('../layout/sidenav.ejs') %>
 
-        <main class="main-area">
-            <!-- Phần đầu trang -->
-            <%- include('../layout/header.ejs') %>
+            <main class="main-area">
 
-            <!-- Nội dung -->
-            <section class="manga-content">
-                <a href="/admin/manga" class="manga-btn manga-btn-secondary">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    Quay lại danh sách truyện
-                </a>
+                <%- include('../layout/header.ejs') %>
 
-                <div class="manga-table-panel" style="margin-top:20px;padding:24px">
-                    <div class="manga-title-cell">
-                        <img
-                            src="<%= manga.imageUrl %>"
-                            alt="Ảnh bìa truyện"
-                            style="width:120px;height:170px">
+                    <section class="manga-content">
 
-                        <div>
-                            <h1>
-                                <%= manga.title %>
-                            </h1>
+                        <a href="/admin/manga" class="manga-btn manga-btn-secondary">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Quay lại danh sách truyện
+                        </a>
 
-                            <p>Mã MAL: <%= manga.malId %></p>
-                            <p>Loại truyện: <%= manga.type || '—' %></p>
-                            <p>Trạng thái: <%= manga.status || '—' %></p>
-                            <p>Điểm đánh giá: <%= manga.score ?? '—' %></p>
-                            <p>Số chương: <%= manga.chapters ?? '—' %></p>
+                        <div class="manga-table-panel" style="margin-top:20px;padding:24px">
 
-                            <a
-                                class="manga-btn manga-btn-primary"
-                                href="/admin/manga/<%= manga.malId %>/edit">
-                                <i class="fa-solid fa-pen"></i>
-                                Chỉnh sửa truyện
-                            </a>
+                            <!-- Thông tin tổng quan -->
+                            <div class="manga-title-cell">
+                                <img class="manga-detail-cover" src="<%= manga.imageUrl %>"
+                                    alt="Ảnh bìa <%= manga.title %>" onerror="this.style.display='none'">
+
+                                <div>
+                                    <h1>
+                                        <%= manga.title %>
+                                    </h1>
+
+                                    <p>Mã MAL: <%= manga.malId %>
+                                    </p>
+                                    <p>Loại truyện: <%= manga.type || '—' %>
+                                    </p>
+                                    <p>Trạng thái: <%= manga.status || '—' %>
+                                    </p>
+                                    <p>Điểm đánh giá: <%= manga.score ?? '—' %>
+                                    </p>
+                                    <p>Số chương: <%= manga.chapters ?? '—' %>
+                                    </p>
+
+                                    <a class="manga-btn manga-btn-primary" href="/admin/manga/<%= manga.malId %>/edit">
+                                        <i class="fa-solid fa-pen"></i>
+                                        Chỉnh sửa truyện
+                                    </a>
+                                </div>
+                            </div>
+
+                            <hr style="margin:24px 0">
+
+                            <!-- Genres -->
+                            <section class="manga-detail-section">
+                                <h2>
+                                    <i class="fa-solid fa-tags"></i>
+                                    Thể loại (Genres)
+                                </h2>
+
+                                <% if (manga.genres && manga.genres.length> 0) { %>
+                                    <div class="manga-tag-list">
+                                        <% manga.genres.forEach((genre)=> { %>
+                                            <span class="manga-tag manga-tag-genre">
+                                                <%= genre %>
+                                            </span>
+                                            <% }) %>
+                                    </div>
+                                    <% } else { %>
+                                        <p>Chưa có thông tin thể loại.</p>
+                                        <% } %>
+                            </section>
+
+                            <!-- Themes -->
+                            <section class="manga-detail-section">
+                                <h2>
+                                    <i class="fa-solid fa-layer-group"></i>
+                                    Chủ đề (Themes)
+                                </h2>
+
+                                <% if (manga.themes && manga.themes.length> 0) { %>
+                                    <div class="manga-tag-list">
+                                        <% manga.themes.forEach((theme)=> { %>
+                                            <span class="manga-tag manga-tag-theme">
+                                                <%= theme %>
+                                            </span>
+                                            <% }) %>
+                                    </div>
+                                    <% } else { %>
+                                        <p>Chưa có thông tin chủ đề.</p>
+                                        <% } %>
+                            </section>
+
+                            <hr style="margin:24px 0">
+
+                            <!-- Thông tin xuất bản -->
+                            <section class="manga-detail-section">
+                                <h2>Thông tin xuất bản</h2>
+
+                                <p>
+                                    Ngày bắt đầu xuất bản:
+                                    <%= manga.publishedFrom ? new Date(manga.publishedFrom).toLocaleDateString('vi-VN')
+                                        : '—' %>
+                                </p>
+
+                                <p>
+                                    Ngày kết thúc xuất bản:
+                                    <%= manga.publishedTo ? new Date(manga.publishedTo).toLocaleDateString('vi-VN')
+                                        : '—' %>
+                                </p>
+                            </section>
+
+                            <!-- Tác giả -->
+                            <section class="manga-detail-section">
+                                <h2>Tác giả</h2>
+                                <p>
+                                    <%= manga.authors || '—' %>
+                                </p>
+                            </section>
+
+                            <!-- Tóm tắt -->
+                            <section class="manga-detail-section">
+                                <h2>Tóm tắt nội dung</h2>
+                                <p class="manga-detail-description">
+                                    <%= manga.synopsis || 'Chưa có thông tin tóm tắt.' %>
+                                </p>
+                            </section>
+
+                            <!-- Đối tượng độc giả -->
+                            <section class="manga-detail-section">
+                                <h2>Đối tượng độc giả</h2>
+                                <p>
+                                    <%= manga.demographics || '—' %>
+                                </p>
+                            </section>
+
+                            <!-- Thống kê -->
+                            <section class="manga-detail-section">
+                                <h2>Thống kê</h2>
+
+                                <div class="manga-detail-stats">
+                                    <div class="manga-detail-stat">
+                                        <span class="manga-detail-stat-label">
+                                            <i class="fa-solid fa-star"></i>
+                                            Số lượt đánh giá
+                                        </span>
+                                        <span class="manga-detail-stat-value">
+                                            <%= manga.scoredBy ?? '—' %>
+                                        </span>
+                                    </div>
+
+                                    <div class="manga-detail-stat">
+                                        <span class="manga-detail-stat-label">
+                                            <i class="fa-solid fa-ranking-star"></i>
+                                            Thứ hạng
+                                        </span>
+                                        <span class="manga-detail-stat-value">
+                                            <%= manga.rank ?? '—' %>
+                                        </span>
+                                    </div>
+
+                                    <div class="manga-detail-stat">
+                                        <span class="manga-detail-stat-label">
+                                            <i class="fa-solid fa-chart-line"></i>
+                                            Mức độ phổ biến
+                                        </span>
+                                        <span class="manga-detail-stat-value">
+                                            <%= manga.popularity ?? '—' %>
+                                        </span>
+                                    </div>
+
+                                    <div class="manga-detail-stat">
+                                        <span class="manga-detail-stat-label">
+                                            <i class="fa-solid fa-users"></i>
+                                            Số người theo dõi
+                                        </span>
+                                        <span class="manga-detail-stat-value">
+                                            <%= manga.members ?? '—' %>
+                                        </span>
+                                    </div>
+
+                                    <div class="manga-detail-stat">
+                                        <span class="manga-detail-stat-label">
+                                            <i class="fa-solid fa-heart"></i>
+                                            Số lượt yêu thích
+                                        </span>
+                                        <span class="manga-detail-stat-value">
+                                            <%= manga.favorites ?? '—' %>
+                                        </span>
+                                    </div>
+                                </div>
+                            </section>
+
                         </div>
+                    </section>
+
+                    <div class="footer1">
+                        <%- include('../layout/footer.ejs') %>
                     </div>
 
-                    <hr style="margin:24px 0">
-
-                    <h2>Thông tin xuất bản</h2>
-
-                    <p>
-                        Ngày bắt đầu xuất bản:
-                        <%= manga.publishedFrom
-                            ? new Date(manga.publishedFrom).toLocaleDateString('vi-VN')
-                            : '—' %>
-                    </p>
-
-                    <p>
-                        Ngày kết thúc xuất bản:
-                        <%= manga.publishedTo
-                            ? new Date(manga.publishedTo).toLocaleDateString('vi-VN')
-                            : '—' %>
-                    </p>
-
-                    <h2>Tác giả</h2>
-                    <p>
-                        <%= manga.authors || '—' %>
-                    </p>
-
-                    <h2>Tóm tắt nội dung</h2>
-                    <p style="white-space:pre-line">
-                        <%= manga.synopsis || 'Chưa có thông tin tóm tắt.' %>
-                    </p>
-
-                    <h2>Đối tượng độc giả</h2>
-                    <p>
-                        <%= manga.demographics || '—' %>
-                    </p>
-
-                    <h2>Thống kê</h2>
-
-                    <p>
-                        Số lượt đánh giá:
-                        <%= manga.scoredBy ?? '—' %>
-                    </p>
-
-                    <p>
-                        Thứ hạng:
-                        <%= manga.rank ?? '—' %>
-                    </p>
-
-                    <p>
-                        Mức độ phổ biến:
-                        <%= manga.popularity ?? '—' %>
-                    </p>
-
-                    <p>
-                        Số người theo dõi:
-                        <%= manga.members ?? '—' %>
-                    </p>
-
-                    <p>
-                        Số lượt yêu thích:
-                        <%= manga.favorites ?? '—' %>
-                    </p>
-                </div>
-            </section>
-
-            <!-- Chân trang -->
-            <div class="footer1">
-                <%- include('../layout/footer.ejs') %>
-            </div>
-        </main>
+            </main>
     </div>
 
     <div class="toast" id="toast">

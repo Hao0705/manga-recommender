@@ -151,6 +151,60 @@
                                                         value="<%= manga?.demographics ?? '' %>"
                                                         placeholder="Ví dụ: Shounen, Seinen, Shoujo">
                                                 </label>
+                                                <div class="manga-form-full manga-relation-field">
+                                                    <span class="manga-form-label">Genres</span>
+
+                                                    <p class="manga-form-help">
+                                                        Chọn một hoặc nhiều thể loại cho truyện.
+                                                    </p>
+
+                                                    <div class="manga-checkbox-grid">
+                                                        <% if (genres && genres.length> 0) { %>
+                                                            <% genres.forEach((genre)=> { %>
+                                                                <label class="manga-checkbox-item">
+                                                                    <input type="checkbox" name="genreIds"
+                                                                        value="<%= genre.id %>"
+                                                                        <%=manga?.selectedGenreIds?.includes(genre.id)
+                                                                        ? 'checked' : '' %>
+                                                                    >
+
+                                                                    <span>
+                                                                        <%= genre.name %>
+                                                                    </span>
+                                                                </label>
+                                                                <% }) %>
+                                                                    <% } else { %>
+                                                                        <p>Chưa có Genre nào trong hệ thống.</p>
+                                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                                <div class="manga-form-full manga-relation-field">
+                                                    <span class="manga-form-label">Themes</span>
+
+                                                    <p class="manga-form-help">
+                                                        Chọn một hoặc nhiều chủ đề cho truyện.
+                                                    </p>
+
+                                                    <div class="manga-checkbox-grid">
+                                                        <% if (themes && themes.length> 0) { %>
+                                                            <% themes.forEach((theme)=> { %>
+                                                                <label class="manga-checkbox-item">
+                                                                    <input type="checkbox" name="themeIds"
+                                                                        value="<%= theme.id %>"
+                                                                        <%=manga?.selectedThemeIds?.includes(theme.id)
+                                                                        ? 'checked' : '' %>
+                                                                    >
+
+                                                                    <span>
+                                                                        <%= theme.name %>
+                                                                    </span>
+                                                                </label>
+                                                                <% }) %>
+                                                                    <% } else { %>
+                                                                        <p>Chưa có Theme nào trong hệ thống.</p>
+                                                                        <% } %>
+                                                    </div>
+                                                </div>
                                     </div>
 
                                     <div class="manga-form-actions">

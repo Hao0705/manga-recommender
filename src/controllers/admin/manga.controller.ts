@@ -5,7 +5,7 @@ import * as mangaService from "src/services/manga.service";
 import { validateMangaInput } from "src/validators/manga.validator";
 // GET /admin/manga
 // Hiển thị danh sách manga, tìm kiếm, lọc, phân trang và thống kê.
- const showMangaList = async (
+const showMangaList = async (
     req: Request,
     res: Response
 ) => {
@@ -87,7 +87,8 @@ import { validateMangaInput } from "src/validators/manga.validator";
 
 // GET /admin/manga/:malId
 // Hiển thị chi tiết một manga.
-const showMangaDetail = async (req: Request,res: Response) => {
+
+const showMangaDetail = async (req: Request, res: Response) => {
     try {
         const malId = req.params.malId;
 
@@ -110,15 +111,30 @@ const showMangaDetail = async (req: Request,res: Response) => {
                 .send("Không tìm thấy manga.");
         }
 
-        // Chuyển các kiểu dữ liệu đặc biệt sang string
-        // để sử dụng an toàn trong EJS.
+        // Chuyển dữ liệu manga sang dạng an toàn cho EJS.
         const serializedManga = {
             ...manga,
+
+            // Chuyển BigInt và Decimal sang string.
             malId: manga.malId.toString(),
             score: manga.score?.toString() ?? null,
             scoredBy: manga.scoredBy?.toString() ?? null,
             members: manga.members?.toString() ?? null,
             favorites: manga.favorites?.toString() ?? null,
+
+            // Lấy tên các genre từ bảng genres.
+            genres: manga.mangaGenres.map(
+                (item) => item.genre.name
+            ),
+
+            // Lấy tên các theme từ bảng themes.
+            themes: manga.mangaThemes.map(
+                (item) => item.theme.name
+            ),
+
+            // Không cần truyền các quan hệ thô sang view.
+            mangaGenres: undefined,
+            mangaThemes: undefined,
         };
 
         return res.render("admin/manga/mangaDetail.ejs", {
@@ -133,9 +149,10 @@ const showMangaDetail = async (req: Request,res: Response) => {
     }
 };
 
+
 // GET /admin/manga/:malId/edit
-// Hiển thị form chỉnh sửa manga.
- const showMangaForm = async (
+// Hiển thị form chỉnh sửa manga
+const showMangaForm = async (
     req: Request,
     res: Response
 ) => {
@@ -147,6 +164,12 @@ const showMangaDetail = async (req: Request,res: Response) => {
     let manga = null;
 
     try {
+        // Lấy toàn bộ lựa chọn Genre và Theme
+        const [genres, themes] = await Promise.all([
+            mangaService.getAllGenres(),
+            mangaService.getAllThemes(),
+        ]);
+
         if (isEdit) {
             if (!/^\d+$/.test(malId)) {
                 return res
@@ -167,6 +190,9 @@ const showMangaDetail = async (req: Request,res: Response) => {
 
             manga = {
                 ...existingManga,
+
+                // Chuyển BigInt và Decimal thành chuỗi
+                // để sử dụng an toàn trong EJS
                 malId: existingManga.malId.toString(),
                 score: existingManga.score?.toString() ?? "",
                 scoredBy:
@@ -175,12 +201,32 @@ const showMangaDetail = async (req: Request,res: Response) => {
                     existingManga.members?.toString() ?? "",
                 favorites:
                     existingManga.favorites?.toString() ?? "",
+
+                // Các ID Genre đang được chọn
+                selectedGenreIds:
+                    existingManga.mangaGenres.map(
+                        (item) => item.genreId.toString()
+                    ),
+
+                // Các ID Theme đang được chọn
+                selectedThemeIds:
+                    existingManga.mangaThemes.map(
+                        (item) => item.themeId.toString()
+                    ),
             };
         }
 
         return res.render("admin/manga/mangaForm.ejs", {
             manga,
             isEdit,
+            genres: genres.map((genre) => ({
+                id: genre.id.toString(),
+                name: genre.name,
+            })),
+            themes: themes.map((theme) => ({
+                id: theme.id.toString(),
+                name: theme.name,
+            })),
             error: null,
         });
     } catch (error) {
@@ -194,14 +240,30 @@ const showMangaDetail = async (req: Request,res: Response) => {
 
 // GET /admin/manga/create
 // Hiển thị form thêm manga mới.
- const showCreateMangaForm = async (
+const showCreateMangaForm = async (
     req: Request,
     res: Response
 ) => {
     try {
+        const [genres, themes] = await Promise.all([
+            mangaService.getAllGenres(),
+            mangaService.getAllThemes(),
+        ]);
+
         return res.render("admin/manga/mangaForm.ejs", {
             manga: null,
             isEdit: false,
+
+            genres: genres.map((genre) => ({
+                id: genre.id.toString(),
+                name: genre.name,
+            })),
+
+            themes: themes.map((theme) => ({
+                id: theme.id.toString(),
+                name: theme.name,
+            })),
+
             error:
                 typeof req.query.error === "string"
                     ? req.query.error
