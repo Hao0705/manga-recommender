@@ -13,7 +13,7 @@ datasource db {
 
 model User {
     id           Int      @id @default(autoincrement())
-    username     String   @db.VarChar(50)
+    username     String   @unique @db.VarChar(50) 
     email        String   @unique @db.VarChar(255)
     passwordHash String   @map("password_hash") @db.Text
     displayName  String?  @map("display_name") @db.VarChar(100)
@@ -297,4 +297,14 @@ model RecommendationItem {
     @@unique([runId, position])
     @@index([mangaId])
     @@map("recommendation_items")
+}
+
+
+model Session {
+    id        String   @id
+    sid       String   @unique
+    data      String   @db.MediumText
+    expiresAt DateTime @map("expires_at")
+
+    @@map("session")
 }

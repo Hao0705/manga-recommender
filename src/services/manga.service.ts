@@ -1,6 +1,6 @@
 import prisma from "src/config/prisma";
 
-export const getMangaList = async ({
+export const getMangaListAdmin = async ({
     search,
     status,
     type,
@@ -96,6 +96,153 @@ export const getMangaList = async ({
         },
     };
 };
+
+
+export const getMangaListUser = async ({
+    search = "",
+    status = "",
+    type = "",
+    sort = "popularity",
+    page = 1,
+    limit = 15,
+    chapters = "",
+    genres = [],
+}: {
+    search?: string;
+    status?: string;
+    type?: string;
+    sort?: string;
+    page?: number;
+    limit?: number;
+    chapters?: string;
+    genres?: string[];
+}) => {
+    const where: any = {};
+
+    // Search by manga title or MAL ID
+    if (search.trim()) {
+        const keyword = search.trim();
+
+        const conditions: any[] = [
+            { title: { contains: keyword } },
+        ];
+
+        if (/^\d+$/.test(keyword)) {
+            conditions.push({ malId: BigInt(keyword) });
+        }
+
+        where.OR = conditions;
+    }
+
+    // Filter by status and manga type
+    if (status) where.status = status;
+    if (type) where.type = type;
+
+    // Filter by chapter count
+    if (chapters === "1-50") {
+        where.chapters = { gte: 1, lte: 50 };
+    } else if (chapters === "51-100") {
+        where.chapters = { gte: 51, lte: 100 };
+    } else if (chapters === "101-200") {
+        where.chapters = { gte: 101, lte: 200 };
+    } else if (chapters === "200+") {
+        where.chapters = { gt: 200 };
+    }
+
+
+    // Filter by genres through the MangaGenre relation
+    const validGenres = [
+        "Action",
+        "Adventure",
+        "Avant Garde",
+        "Award Winning",
+        "Boys Love",
+        "Comedy",
+        "Drama",
+        "Ecchi",
+        "Erotica",
+        "Fantasy",
+        "Girls Love",
+        "Gourmet",
+        "Hentai",
+        "Horror",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Slice of Life",
+        "Sports",
+        "Supernatural",
+        "Suspense",
+    ];
+
+    const selectedGenres = [...new Set(
+        genres.filter((genre) => validGenres.includes(genre))
+    )];
+
+    if (selectedGenres.length > 0) {
+        where.AND = selectedGenres.map((genre) => ({
+            mangaGenres: {
+                some: {
+                    genre: {
+                        is: {
+                            name: genre,
+                        },
+                    },
+                },
+            },
+        }));
+    }
+
+
+    // Lower popularity rank means more popular on MyAnimeList
+    const sortOptions: Record<string, any> = {
+        popularity: { popularity: "asc" },
+        score: { score: "desc" },
+        title: { title: "asc" },
+        newest: { publishedFrom: "desc" },
+        rank: { rank: "asc" },
+    };
+
+    const orderBy = sortOptions[sort] ?? sortOptions.popularity;
+    const safePage = Math.max(1, page);
+    const safeLimit = Math.max(1, limit);
+    const skip = (safePage - 1) * safeLimit;
+
+    const [mangas, total] = await Promise.all([
+        prisma.manga.findMany({
+            where,
+            orderBy,
+            skip,
+            take: safeLimit,
+            select: {
+                malId: true,
+                title: true,
+                type: true,
+                chapters: true,
+                status: true,
+                score: true,
+                rank: true,
+                popularity: true,
+                imageUrl: true,
+                authors: true,
+            },
+        }),
+        prisma.manga.count({ where }),
+    ]);
+
+    return {
+        mangas: mangas.map((manga) => ({
+            ...manga,
+            malId: manga.malId.toString(),
+            score: manga.score?.toString() ?? null,
+        })),
+        total,
+        page: safePage,
+        limit: safeLimit,
+        totalPages: Math.ceil(total / safeLimit),
+    };
+};
+
 
 
 export const getMangaById = async (malId: bigint) => {

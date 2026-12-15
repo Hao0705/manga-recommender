@@ -1,0 +1,679 @@
+<%
+    const currentManga = typeof manga !== 'undefined' ? manga : null;
+
+    const mangaGenres = currentManga && Array.isArray(currentManga.genres)
+        ? currentManga.genres
+        : [];
+
+    const mangaThemes = currentManga && Array.isArray(currentManga.themes)
+        ? currentManga.themes
+        : [];
+
+    const formatNumber = (value) => {
+        if (value === null || value === undefined || value === '') {
+            return 'Chưa cập nhật';
+        }
+
+        const number = Number(value);
+
+        return Number.isFinite(number)
+            ? number.toLocaleString('vi-VN')
+            : value;
+    };
+
+    const formatDate = (value) => {
+        if (!value) return 'Chưa cập nhật';
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return 'Chưa cập nhật';
+        }
+
+        return date.toLocaleDateString('vi-VN');
+    };
+
+    const statusLabels = {
+        'Publishing': 'Đang phát hành',
+        'Finished': 'Đã hoàn thành',
+        'On Hiatus': 'Tạm ngừng phát hành',
+        'Discontinued': 'Đã ngừng phát hành',
+        'Not yet published': 'Chưa phát hành'
+    };
+
+    const displayStatus = currentManga
+        ? (statusLabels[currentManga.status] || currentManga.status || 'Chưa cập nhật')
+        : '';
+
+    const displayTitle = currentManga
+        ? (currentManga.title || 'Chưa có tên truyện')
+        : '';
+
+    const publishedDate = currentManga
+        ? formatDate(currentManga.publishedFrom)
+        : '';
+
+    const chapterCount = currentManga?.chapters;
+
+    const hasChapterCount = chapterCount !== null
+        && chapterCount !== undefined
+        && chapterCount !== '';
+
+    const chapterLabel = hasChapterCount
+        ? formatNumber(chapterCount)
+        : 'Chưa cập nhật';
+
+    const imageUrl = currentManga?.imageUrl
+        || '/client/images/manga-placeholder.png';
+%>
+
+    <% if (!currentManga) { %>
+        <section class="manga-detail-empty">
+            <i class="fa-solid fa-book-open"></i>
+            <h2>Không có dữ liệu truyện</h2>
+            <p>Không thể hiển thị thông tin của bộ truyện này.</p>
+            <a href="/client/explore">Quay lại khám phá</a>
+        </section>
+        <% } else { %>
+
+            <section class="manga-detail-page">
+
+                <!-- Breadcrumb -->
+                <nav class="manga-breadcrumb" aria-label="Điều hướng">
+                    <a href="/client">Trang chủ</a>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <a href="/client/explore">Khám phá</a>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span>
+                        <%= displayTitle %>
+                    </span>
+                </nav>
+
+                <!-- Main information and related manga -->
+                <div class="manga-detail-layout">
+
+                    <main class="manga-detail-main">
+
+                        <!-- Hero -->
+                        <section class="manga-detail-hero">
+
+                            <div class="manga-detail-cover">
+                                <img src="<%= imageUrl %>" alt="Bìa truyện <%= displayTitle %>"
+                                    onerror="this.onerror=null;this.src='/client/images/manga-placeholder.png';">
+                            </div>
+
+                            <div class="manga-detail-intro">
+
+                                <span class="manga-detail-eyebrow">
+                                    MANGA HUB / CHI TIẾT TRUYỆN
+                                </span>
+
+                                <h1>
+                                    <%= displayTitle %>
+                                </h1>
+
+                                <% if (currentManga.titleJapanese) { %>
+                                    <p class="manga-detail-original-title">
+                                        <%= currentManga.titleJapanese %>
+                                    </p>
+                                    <% } %>
+
+                                        <p class="manga-detail-author">
+                                            <i class="fa-solid fa-pen-nib"></i>
+                                            <span>Tác giả:</span>
+                                            <strong>
+                                                <%= currentManga.authors || 'Chưa cập nhật' %>
+                                            </strong>
+                                        </p>
+
+                                        <!-- Genre tags -->
+                                        <div class="manga-detail-tags">
+                                            <% if (mangaGenres.length> 0) { %>
+                                                <% mangaGenres.forEach((genre)=> { %>
+                                                    <a class="manga-detail-tag"
+                                                        href="/client/genres?genre=<%= encodeURIComponent(genre) %>">
+                                                        <%= genre %>
+                                                    </a>
+                                                    <% }); %>
+                                                        <% } else { %>
+                                                            <span class="manga-detail-tag">Chưa phân loại thể
+                                                                loại</span>
+                                                            <% } %>
+
+                                                                <% mangaThemes.forEach((theme)=> { %>
+                                                                    <span class="manga-detail-tag manga-detail-theme">
+                                                                        <%= theme %>
+                                                                    </span>
+                                                                    <% }); %>
+                                        </div>
+
+                                        <!-- Score and statistics -->
+                                        <div class="manga-detail-stats">
+
+                                            <div class="manga-detail-score">
+                                                <i class="fa-solid fa-star"></i>
+                                                <strong>
+                                                    <%= currentManga.score ?? 'N/A' %>
+                                                </strong>
+                                                <span>Điểm đánh giá</span>
+                                            </div>
+
+                                            <div class="manga-detail-stat">
+                                                <i class="fa-solid fa-users"></i>
+                                                <strong>
+                                                    <%= formatNumber(currentManga.members) %>
+                                                </strong>
+                                                <span>Người theo dõi</span>
+                                            </div>
+
+                                            <div class="manga-detail-stat">
+                                                <i class="fa-solid fa-heart"></i>
+                                                <strong>
+                                                    <%= formatNumber(currentManga.favorites) %>
+                                                </strong>
+                                                <span>Yêu thích</span>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Actions -->
+                                        <div class="manga-detail-actions">
+                                            <a class="manga-action-btn manga-action-primary" href="#manga-chapters">
+                                                <i class="fa-solid fa-book-open"></i>
+                                                Xem chương
+                                            </a>
+
+                                            <button type="button" class="manga-action-btn manga-action-secondary"
+                                                id="manga-favorite-btn" aria-pressed="false">
+                                                <i class="fa-regular fa-heart"></i>
+                                                <span>Yêu thích</span>
+                                            </button>
+
+                                            <button type="button" class="manga-action-btn manga-action-secondary"
+                                                id="manga-share-btn">
+                                                <i class="fa-solid fa-share-nodes"></i>
+                                                Chia sẻ
+                                            </button>
+                                        </div>
+
+                            </div>
+                        </section>
+
+                        <!-- Synopsis -->
+                        <section class="manga-detail-section" id="manga-synopsis">
+                            <div class="manga-section-heading">
+                                <span class="manga-section-icon">
+                                    <i class="fa-solid fa-align-left"></i>
+                                </span>
+                                <h2>Tóm tắt</h2>
+                            </div>
+
+                            <% if (currentManga.synopsis) { %>
+                                <p class="manga-synopsis-text">
+                                    <%= currentManga.synopsis %>
+                                </p>
+                                <% } else { %>
+                                    <p class="manga-muted">
+                                        Chưa có nội dung tóm tắt cho bộ truyện này.
+                                    </p>
+                                    <% } %>
+                        </section>
+
+                        <!-- Metadata -->
+                        <section class="manga-detail-section">
+                            <div class="manga-section-heading">
+                                <span class="manga-section-icon">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </span>
+                                <h2>Thông tin chi tiết</h2>
+                            </div>
+
+                            <div class="manga-metadata-grid">
+
+                                <div class="manga-metadata-item">
+                                    <span>Ngày phát hành</span>
+                                    <strong>
+                                        <%= publishedDate %>
+                                    </strong>
+                                </div>
+
+                                <div class="manga-metadata-item">
+                                    <span>Trạng thái</span>
+                                    <strong>
+                                        <span class="manga-status-badge">
+                                            <%= displayStatus %>
+                                        </span>
+                                    </strong>
+                                </div>
+
+                                <div class="manga-metadata-item">
+                                    <span>Loại truyện</span>
+                                    <strong>
+                                        <%= currentManga.type || 'Chưa cập nhật' %>
+                                    </strong>
+                                </div>
+
+                                <div class="manga-metadata-item">
+                                    <span>Số chương</span>
+                                    <strong>
+                                        <%= chapterLabel %>
+                                    </strong>
+                                </div>
+
+                                <div class="manga-metadata-item">
+                                    <span>Xếp hạng</span>
+                                    <strong>
+                                        <%= currentManga.rank ? '#' + formatNumber(currentManga.rank) : 'Chưa xếp hạng'
+                                            %>
+                                    </strong>
+                                </div>
+
+                                <div class="manga-metadata-item">
+                                    <span>Độ phổ biến</span>
+                                    <strong>
+                                        <%= currentManga.popularity ? '#' + formatNumber(currentManga.popularity)
+                                            : 'Chưa cập nhật' %>
+                                    </strong>
+                                </div>
+
+                                <div class="manga-metadata-item">
+                                    <span>Lượt đánh giá</span>
+                                    <strong>
+                                        <%= formatNumber(currentManga.scoredBy) %>
+                                    </strong>
+                                </div>
+
+                                <div class="manga-metadata-item">
+                                    <span>MAL ID</span>
+                                    <strong>
+                                        <%= currentManga.malId %>
+                                    </strong>
+                                </div>
+
+                                <% if (currentManga.publishedTo) { %>
+                                    <div class="manga-metadata-item">
+                                        <span>Ngày kết thúc</span>
+                                        <strong>
+                                            <%= formatDate(currentManga.publishedTo) %>
+                                        </strong>
+                                    </div>
+                                    <% } %>
+
+                                        <% if (currentManga.demographics) { %>
+                                            <div class="manga-metadata-item">
+                                                <span>Đối tượng độc giả</span>
+                                                <strong>
+                                                    <%= currentManga.demographics %>
+                                                </strong>
+                                            </div>
+                                            <% } %>
+
+                            </div>
+                        </section>
+
+                        <!-- Chapters -->
+<%
+    // Dữ liệu chương minh họa
+    const demoChapters = [
+        { number: 128, date: '12/05/2025' },
+        { number: 127, date: '06/05/2025' },
+        { number: 126, date: '29/04/2025' },
+        { number: 125, date: '22/04/2025' },
+        { number: 124, date: '15/04/2025' },
+        { number: 123, date: '08/04/2025' }
+    ];
+
+    // Dữ liệu bình luận minh họa
+    const demoComments = [
+        {
+            name: 'Nguyễn Minh Anh',
+            initial: 'A',
+            date: '2 giờ trước',
+            content: 'Cốt truyện rất cuốn hút, cách xây dựng nhân vật cũng rất tốt!',
+            likes: 12
+        },
+        {
+            name: 'Manga Lover',
+            initial: 'M',
+            date: '1 ngày trước',
+            content: 'Mình thích nhất phần phát triển tâm lý nhân vật. Mong chờ chương tiếp theo.',
+            likes: 8
+        },
+        {
+            name: 'Hana',
+            initial: 'H',
+            date: '3 ngày trước',
+            content: 'Nét vẽ đẹp, nội dung có chiều sâu. Rất đáng để đọc thử.',
+            likes: 5
+        }
+    ];
+
+    // Dữ liệu đánh giá minh họa
+    const demoReviews = [
+        {
+            name: 'Minh Anh',
+            initial: 'A',
+            stars: 5,
+            date: '2 ngày trước',
+            content: 'Một tác phẩm tuyệt vời, nội dung hấp dẫn và nhân vật được phát triển tốt.'
+        },
+        {
+            name: 'Kaito',
+            initial: 'K',
+            stars: 4,
+            date: '5 ngày trước',
+            content: 'Cốt truyện hay, đôi chỗ hơi chậm nhưng vẫn rất đáng đọc.'
+        },
+        {
+            name: 'Yuki',
+            initial: 'Y',
+            stars: 5,
+            date: '1 tuần trước',
+            content: 'Mình thực sự yêu thích bộ truyện này!'
+        }
+    ];
+%>
+
+                            <section class="manga-detail-section manga-community-section" id="manga-community">
+
+                                <!-- Tabs -->
+                                <div class="community-tabs" role="tablist" aria-label="Nội dung truyện">
+                                    <button type="button" class="community-tab active" id="tab-chapters" role="tab"
+                                        aria-selected="true" aria-controls="panel-chapters" data-tab="chapters">
+                                        <i class="fa-solid fa-list-ol"></i>
+                                        Chương
+                                        <span class="community-tab-count">
+                                            <%= hasChapterCount ? chapterLabel : '—' %>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="community-tab" id="tab-comments" role="tab"
+                                        aria-selected="false" aria-controls="panel-comments" data-tab="comments">
+                                        <i class="fa-regular fa-comments"></i>
+                                        Bình luận
+                                        <span class="community-tab-count" id="comment-count">
+                                            <%= demoComments.length %>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="community-tab" id="tab-reviews" role="tab"
+                                        aria-selected="false" aria-controls="panel-reviews" data-tab="reviews">
+                                        <i class="fa-solid fa-star"></i>
+                                        Đánh giá
+                                        <span class="community-tab-count" id="review-count">
+                                            <%= demoReviews.length %>
+                                        </span>
+                                    </button>
+                                </div>
+
+                                <!-- ==================== CHAPTERS ==================== -->
+                                <div class="community-panel active" id="panel-chapters" role="tabpanel"
+                                    aria-labelledby="tab-chapters">
+
+                                    <div class="community-panel-heading">
+                                        <div>
+                                            <h3>Danh sách chương</h3>
+                                            <p>Chọn chương bạn muốn đọc.</p>
+                                        </div>
+
+                                        <span class="community-total">
+                                            <i class="fa-solid fa-book-open"></i>
+                                            <%= hasChapterCount ? chapterLabel + ' chương' : 'Chưa cập nhật' %>
+                                        </span>
+                                    </div>
+
+                                    <div class="chapter-list">
+                                        <% demoChapters.forEach((chapter)=> { %>
+                                            <article class="chapter-item">
+                                                <div class="chapter-number">
+                                                    <span class="chapter-number-icon">
+                                                        <i class="fa-regular fa-file-lines"></i>
+                                                    </span>
+
+                                                    <div>
+                                                        <h4>Chương <%= chapter.number %>
+                                                        </h4>
+                                                        <span>
+                                                            <i class="fa-regular fa-clock"></i>
+                                                            <%= chapter.date %>
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <a class="chapter-read-btn" href="#"
+                                                    data-chapter="<%= chapter.number %>"
+                                                    aria-label="Đọc chương <%= chapter.number %>">
+                                                    Đọc
+                                                    <i class="fa-solid fa-chevron-right"></i>
+                                                </a>
+                                            </article>
+                                            <% }); %>
+                                    </div>
+
+                                    <p class="community-demo-note">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        Danh sách chương hiện là dữ liệu minh họa.
+                                    </p>
+                                </div>
+
+                                <!-- ==================== COMMENTS ==================== -->
+                                <div class="community-panel" id="panel-comments" role="tabpanel"
+                                    aria-labelledby="tab-comments" hidden>
+
+                                    <div class="community-panel-heading">
+                                        <div>
+                                            <h3>Bình luận cộng đồng</h3>
+                                            <p>Chia sẻ cảm nhận của bạn về bộ truyện.</p>
+                                        </div>
+                                    </div>
+
+                                    <form id="comment-form" class="community-compose">
+                                        <label for="comment-input">Viết bình luận</label>
+                                        <textarea id="comment-input" name="comment" rows="3" maxlength="1000"
+                                            placeholder="Bạn nghĩ gì về bộ truyện này?" required></textarea>
+
+                                        <div class="community-compose-footer">
+                                            <span>Tối đa 1000 ký tự</span>
+                                            <button type="submit" class="community-submit-btn">
+                                                <i class="fa-solid fa-paper-plane"></i>
+                                                Đăng bình luận
+                                            </button>
+                                        </div>
+                                    </form>
+
+                                    <div class="community-list-heading">
+                                        <h3>Bình luận gần đây</h3>
+                                        <span id="comment-list-count">
+                                            <%= demoComments.length %> bình luận
+                                        </span>
+                                    </div>
+
+                                    <div class="community-list" id="comment-list">
+                                        <% demoComments.forEach((comment)=> { %>
+                                            <article class="community-item">
+                                                <div class="community-avatar">
+                                                    <%= comment.initial %>
+                                                </div>
+
+                                                <div class="community-item-body">
+                                                    <div class="community-item-top">
+                                                        <strong class="community-user-name">
+                                                            <%= comment.name %>
+                                                        </strong>
+                                                        <span class="community-date">
+                                                            <%= comment.date %>
+                                                        </span>
+                                                    </div>
+
+                                                    <p class="community-item-content"><%= comment.content %></p>
+
+                                                    <button type="button" class="community-like-btn">
+                                                        <i class="fa-regular fa-heart"></i>
+                                                        <span>Thích</span>
+                                                        <span class="like-count">
+                                                            <%= comment.likes %>
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </article>
+                                            <% }); %>
+                                    </div>
+                                </div>
+
+                                <!-- ==================== REVIEWS ==================== -->
+                                <div class="community-panel" id="panel-reviews" role="tabpanel"
+                                    aria-labelledby="tab-reviews" hidden>
+
+                                    <div class="community-panel-heading">
+                                        <div>
+                                            <h3>Đánh giá truyện</h3>
+                                            <p>Chấm điểm và chia sẻ trải nghiệm đọc của bạn.</p>
+                                        </div>
+                                    </div>
+
+                                    <form id="review-form" class="community-compose review-compose">
+                                        <label>Đánh giá của bạn</label>
+
+                                        <div class="review-star-picker" role="radiogroup" aria-label="Chọn số sao">
+                                            <% for (let star=1; star <=5; star++) { %>
+                                                <button type="button" class="review-star-btn" data-star="<%= star %>"
+                                                    role="radio" aria-checked="false" aria-label="<%= star %> sao">
+                                                    <i class="fa-solid fa-star"></i>
+                                                </button>
+                                                <% } %>
+
+                                                    <span id="selected-rating-label">Chưa chọn sao</span>
+                                        </div>
+
+                                        <input type="hidden" id="review-rating" name="rating" value="">
+
+                                        <label for="review-input">Nhận xét của bạn</label>
+                                        <textarea id="review-input" name="review" rows="3" maxlength="1000"
+                                            placeholder="Hãy chia sẻ lý do bạn cho điểm này..." required></textarea>
+
+                                        <div class="community-compose-footer">
+                                            <span>Điểm đánh giá từ 1 đến 5 sao</span>
+                                            <button type="submit" class="community-submit-btn">
+                                                <i class="fa-solid fa-star"></i>
+                                                Gửi đánh giá
+                                            </button>
+                                        </div>
+                                    </form>
+
+                                    <div class="review-summary">
+                                        <div class="review-summary-score">
+                                            <strong id="average-rating">4.7</strong>
+                                            <div class="review-summary-stars" aria-label="Điểm trung bình minh họa">
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star-half-stroke"></i>
+                                            </div>
+                                            <span id="review-summary-count">
+                                                <%= demoReviews.length %> đánh giá mẫu
+                                            </span>
+                                        </div>
+
+                                        <div class="review-summary-note">
+                                            Điểm và số lượng đánh giá ở trên chỉ dùng để minh họa giao diện,
+                                            chưa phải dữ liệu thống kê từ cơ sở dữ liệu.
+                                        </div>
+                                    </div>
+
+                                    <div class="community-list-heading">
+                                        <h3>Nhận xét từ độc giả</h3>
+                                        <span id="review-list-count">
+                                            <%= demoReviews.length %> đánh giá
+                                        </span>
+                                    </div>
+
+                                    <div class="community-list" id="review-list">
+                                        <% demoReviews.forEach((review)=> { %>
+                                            <article class="community-item review-item">
+                                                <div class="community-avatar">
+                                                    <%= review.initial %>
+                                                </div>
+
+                                                <div class="community-item-body">
+                                                    <div class="community-item-top">
+                                                        <strong class="community-user-name">
+                                                            <%= review.name %>
+                                                        </strong>
+                                                        <span class="community-date">
+                                                            <%= review.date %>
+                                                        </span>
+                                                    </div>
+
+                                                    <div class="community-review-stars"
+                                                        aria-label="<%= review.stars %> trên 5 sao">
+                                                        <% for (let star=1; star <=5; star++) { %>
+                                                            <i
+                                                                class="fa-solid fa-star <%= star <= review.stars ? 'filled' : 'empty' %>"></i>
+                                                            <% } %>
+                                                                <strong>
+                                                                    <%= review.stars %>/5
+                                                                </strong>
+                                                    </div>
+
+                                                    <p class="community-item-content"><%= review.content %></p>
+                                                </div>
+                                            </article>
+                                            <% }); %>
+                                    </div>
+                                </div>
+                            </section>
+
+                    </main>
+
+                    <!-- Related manga sidebar -->
+                    <aside class="manga-detail-sidebar">
+                        <section class="manga-related-panel">
+                            <div class="manga-section-heading">
+                                <span class="manga-section-icon">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </span>
+                                <h2>Cùng thể loại</h2>
+                            </div>
+
+                            <% if (mangaGenres.length> 0) { %>
+                                <div class="manga-related-genre-list">
+                                    <% mangaGenres.forEach((genre)=> { %>
+                                        <a class="manga-related-genre"
+                                            href="/client/genres?genre=<%= encodeURIComponent(genre) %>">
+                                            <span>
+                                                <%= genre %>
+                                            </span>
+                                            <i class="fa-solid fa-chevron-right"></i>
+                                        </a>
+                                        <% }); %>
+                                </div>
+                                <% } else { %>
+                                    <p class="manga-muted">
+                                        Chưa có thể loại để tìm truyện tương tự.
+                                    </p>
+                                    <% } %>
+
+                                        <a class="manga-related-more" href="/client/explore">
+                                            Khám phá thêm
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                        </section>
+
+                        <section class="manga-related-note">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <h3>Gợi ý dành cho bạn</h3>
+                            <p>
+                                Khám phá thêm truyện theo thể loại yêu thích để tìm những
+                                câu chuyện phù hợp với bạn.
+                            </p>
+                            <a href="/client/recommendations">Xem gợi ý</a>
+                        </section>
+                    </aside>
+
+                </div>
+            </section>
+            <script src="/client/js/mangaDetail.js" defer></script>
+
+
+            <% } %>

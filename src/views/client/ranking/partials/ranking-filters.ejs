@@ -1,0 +1,38 @@
+<div class="ranking-toolbar">
+    <div class="ranking-toolbar-title">
+        <i class="fa-solid fa-fire"></i>
+        <h2>
+            <%= ranking==='rated' ? 'Đánh giá cao nhất' : 'Phổ biến nhất' %>
+        </h2>
+    </div>
+
+    <form method="GET" action="/client/ranking" class="ranking-filters">
+        <input type="hidden" name="ranking" value="<%= ranking %>">
+
+        <label class="ranking-filter">
+            <span>Thể loại</span>
+            <select name="genre" onchange="this.form.submit()">
+                <option value="">Tất cả</option>
+
+                <% genres.forEach((genreItem)=> { %>
+                    <option value="<%= genreItem.name %>" <%=selectedGenre===genreItem.name ? 'selected' : '' %>>
+                        <%= genreItem.name %>
+                    </option>
+                    <% }) %>
+            </select>
+        </label>
+
+        <label class="ranking-filter">
+            <span>Loại truyện</span>
+            <select name="type" onchange="this.form.submit()">
+                <option value="">Tất cả</option>
+
+                <% ['Manga', 'Manhwa' , 'Manhua' , 'Novel' , 'One-shot' ].forEach((item)=> { %>
+                    <option value="<%= item %>" <%=selectedType===item ? 'selected' : '' %>>
+                        <%= item %>
+                    </option>
+                    <% }) %>
+            </select>
+        </label>
+    </form>
+</div>

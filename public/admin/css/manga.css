@@ -1,4 +1,3 @@
-
 .manga-content {
     padding: 28px;
     color: #202939;
@@ -198,7 +197,7 @@
     overflow-x: auto;
 }
 
-.manga-table{
+.manga-table {
     width: 90%;
     min-width: 900px;
     border-collapse: collapse;

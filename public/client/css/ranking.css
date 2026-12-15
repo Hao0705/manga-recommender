@@ -1,0 +1,576 @@
+/* MANGA HUB — RANKING PAGE: optimized and consolidated */
+
+/* Page */
+.ranking-page {
+    padding: 28px 32px;
+    color: #152b57;
+}
+
+.ranking-heading {
+    margin-bottom: 22px;
+}
+
+.ranking-heading h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.ranking-heading p {
+    margin: 0;
+    color: #7183a5;
+    line-height: 1.6;
+}
+
+/* Statistics */
+.ranking-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.ranking-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e3eafb;
+    border-radius: 12px;
+}
+
+.ranking-stat-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+.icon-purple {
+    color: #6246ea;
+    background: #f0edff;
+}
+
+.icon-orange {
+    color: #f16a27;
+    background: #fff0e8;
+}
+
+.icon-yellow {
+    color: #efa900;
+    background: #fff7df;
+}
+
+.ranking-stat-card p {
+    margin: 0 0 6px;
+    color: #7183a5;
+    font-size: 13px;
+}
+
+.ranking-stat-card h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 750;
+}
+
+/* Tabs */
+.ranking-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 24px;
+}
+
+.ranking-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 20px;
+    border: 1px solid #dce5f6;
+    border-radius: 10px;
+    background: #fff;
+    color: #7183a5;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.ranking-tab:hover {
+    border-color: #7657f5;
+    color: #6246ea;
+}
+
+.ranking-tab.active {
+    border-color: #6246ea;
+    background: #6246ea;
+    color: #fff;
+}
+
+/* Featured manga */
+.ranking-featured {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.featured-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e3eafb;
+    border-radius: 12px;
+}
+
+.featured-first {
+    border-color: #f4cf68;
+    background: linear-gradient(120deg, #fffaf0, #fff);
+}
+
+.featured-position {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f2bd3c;
+    color: #fff;
+    font-weight: 800;
+}
+
+.featured-card img {
+    flex-shrink: 0;
+    width: 82px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.featured-info {
+    min-width: 0;
+}
+
+.featured-info h3 {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.featured-info p {
+    margin: 0 0 12px;
+    color: #7183a5;
+    font-size: 12px;
+}
+
+.featured-score {
+    margin-bottom: 8px;
+    color: #152b57;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.featured-score i {
+    margin-right: 4px;
+    color: #f5aa17;
+}
+
+.featured-members {
+    color: #7183a5;
+    font-size: 12px;
+}
+
+/* Main content */
+.ranking-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, .9fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.ranking-content {
+    min-width: 0;
+}
+
+.ranking-panel {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e3eafb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ranking-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ranking-panel-heading h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.ranking-panel-heading h2 i {
+    margin-right: 7px;
+    color: #f16a27;
+}
+
+/* Toolbar: title left, filters right */
+.ranking-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.ranking-toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 10px;
+}
+
+.ranking-toolbar-title h2 {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto;
+    min-height: 0;
+    line-height: 1.4;
+    background: transparent !important;
+    border: none;
+    box-sizing: border-box;
+}
+
+.ranking-toolbar-title i {
+    display: inline-flex;
+    color: #ff7043;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.ranking-filters {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+}
+
+.ranking-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 5px 9px;
+    border: 1px solid #dbe4f0;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.ranking-filter span {
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ranking-filter select {
+    width: auto;
+    max-width: 110px;
+    min-width: 0;
+    padding: 2px 16px 2px 2px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #334155;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Supports the older filter markup that uses direct select/button children */
+.ranking-filters>select {
+    max-width: 100%;
+    min-width: 70px;
+    padding: 9px 12px;
+    border: 1px solid #dce5f6;
+    border-radius: 8px;
+    background: #fff;
+    color: #536787;
+    font: inherit;
+}
+
+.ranking-filters button {
+    padding: 9px 14px;
+    border: 1px solid #6246ea;
+    border-radius: 8px;
+    background: #6246ea;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.ranking-filters button:hover {
+    background: #5135d4;
+}
+
+/* Table */
+.ranking-table-scroll {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.ranking-table th,
+.ranking-table td {
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1px solid #edf1f8;
+}
+
+.ranking-table th {
+    background: #f5f7fc;
+    color: #7183a5;
+    font-weight: 600;
+}
+
+.ranking-manga-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 170px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ranking-manga-cell:hover {
+    color: #6246ea;
+}
+
+.ranking-manga-cell img {
+    flex-shrink: 0;
+    width: 42px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.score-star {
+    color: #f5aa17;
+}
+
+.ranking-table tbody tr:hover {
+    background: #fafbff;
+}
+
+/* Top 5 popularity chart */
+.ranking-chart-panel {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    padding: 16px;
+    border: 1px solid #e5eaf5;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(30, 64, 175, .04);
+}
+
+.ranking-chart-title,
+.ranking-chart-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    color: #172554;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ranking-chart-title i,
+.ranking-chart-panel h2 i {
+    flex-shrink: 0;
+    color: #315ed4;
+    font-size: 16px;
+}
+
+.popularity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.popularity-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.popularity-cover {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #f1f5f9;
+}
+
+.popularity-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.popularity-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.popularity-name,
+.popularity-row>span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: #172554;
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.popularity-count {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+}
+
+.popularity-count strong,
+.popularity-row strong {
+    flex-shrink: 0;
+    color: #315ed4;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.popularity-count small {
+    color: #94a3b8;
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+.popularity-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #edf2fb;
+}
+
+.popularity-bar {
+    width: var(--bar-width, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ffb74d 0%, #ff9138 100%);
+    transition: width .3s ease;
+}
+
+.popularity-empty {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .ranking-featured {
+        grid-template-columns: 1fr;
+    }
+
+    .ranking-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .ranking-page {
+        padding: 22px 18px;
+    }
+
+    .ranking-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ranking-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ranking-filters {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .ranking-page {
+        padding: 18px 12px;
+    }
+
+    .ranking-heading h1 {
+        font-size: 23px;
+    }
+
+    .ranking-stat-card {
+        padding: 15px;
+    }
+
+    .ranking-chart-panel {
+        padding: 12px;
+    }
+
+    .popularity-list {
+        gap: 12px;
+    }
+
+    .ranking-filter {
+        max-width: 100%;
+    }
+}

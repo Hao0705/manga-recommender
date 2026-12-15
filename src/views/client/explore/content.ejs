@@ -1,0 +1,371 @@
+
+<%
+    const selectedSearch = typeof search !== 'undefined' ? search : '';
+    const statusValue = typeof selectedStatus !== 'undefined' ? selectedStatus : '';
+    const typeValue = typeof selectedType !== 'undefined' ? selectedType : '';
+    const sortValue = typeof selectedSort !== 'undefined' ? selectedSort : 'popularity';
+    const chaptersValue = typeof selectedChapters !== 'undefined' ? selectedChapters : '';
+
+    const genresValue = Array.isArray(selectedGenres) ? selectedGenres : [];
+    const mangaList = Array.isArray(mangas) ? mangas : [];
+
+    const resultTotal = Number(total) || 0;
+    const pageCount = Number(totalPages) || 0;
+    const activePage = Number(currentResultPage) || 1;
+
+    const genres = [
+        { value: 'Action', label: 'Hành động' },
+        { value: 'Adventure', label: 'Phiêu lưu' },
+        { value: 'Avant Garde', label: 'Tiên phong nghệ thuật' },
+        { value: 'Comedy', label: 'Hài hước' },
+        { value: 'Drama', label: 'Chính kịch' },
+        { value: 'Fantasy', label: 'Kỳ ảo' },
+        { value: 'Girls Love', label: 'Bách hợp' },
+        { value: 'Gourmet', label: 'Ẩm thực' },
+
+        { value: 'Horror', label: 'Kinh dị' },
+        { value: 'Mystery', label: 'Bí ẩn' },
+        { value: 'Romance', label: 'Lãng mạn' },
+        { value: 'Sci-Fi', label: 'Khoa học viễn tưởng' },
+        { value: 'Slice of Life', label: 'Đời thường' },
+        { value: 'Sports', label: 'Thể thao' },
+    ];
+
+    const statuses = [
+        { value: '', label: 'Tất cả' },
+        { value: 'Publishing', label: 'Đang phát hành' },
+        { value: 'Finished', label: 'Đã hoàn thành' },
+        { value: 'On Hiatus', label: 'Tạm ngừng' },
+        { value: 'Discontinued', label: 'Đã ngừng' }
+    ];
+
+    const types = ['Manga', 'Manhwa', 'Manhua', 'Novel', 'One-shot'];
+
+    const sortOptions = [
+        { value: 'popularity', label: 'Phổ biến nhất' },
+        { value: 'score', label: 'Điểm đánh giá cao' },
+        { value: 'title', label: 'Tên A-Z' },
+        { value: 'newest', label: 'Mới nhất' },
+        { value: 'rank', label: 'Xếp hạng cao' }
+    ];
+
+    const chapterOptions = [
+        { value: '', label: 'Tất cả' },
+        { value: '1-50', label: '1-50 chương' },
+        { value: '51-100', label: '51-100 chương' },
+        { value: '101-200', label: '101-200 chương' },
+        { value: '200+', label: 'Trên 200 chương' }
+    ];
+
+    const paginationUrl = (page) => {
+        const params = new URLSearchParams();
+
+        if (selectedSearch) params.set('search', selectedSearch);
+        if (statusValue) params.set('status', statusValue);
+        if (typeValue) params.set('type', typeValue);
+        if (sortValue) params.set('sort', sortValue);
+        if (chaptersValue) params.set('chapters', chaptersValue);
+
+        genresValue.forEach((genre) => {
+            params.append('genre', genre);
+        });
+
+        params.set('page', String(page));
+
+        return '/client/explore?' + params.toString();
+    };
+
+    const paginationPages = [];
+
+    if (pageCount > 0) {
+        paginationPages.push(1);
+
+        const startPage = Math.max(2, activePage - 2);
+        const endPage = Math.min(pageCount - 1, activePage + 2);
+
+        for (let page = startPage; page <= endPage; page++) {
+            paginationPages.push(page);
+        }
+
+        if (pageCount > 1) {
+            paginationPages.push(pageCount);
+        }
+    }
+
+    const uniquePages = [...new Set(paginationPages)];
+%>
+        <section class="explore-page">
+
+            <!-- Page heading -->
+            <div class="explore-heading">
+                <div>
+                    <span class="explore-eyebrow">MANGA HUB / EXPLORE</span>
+                    <h1>Tìm kiếm / Lọc truyện</h1>
+                    <p>Khám phá những câu chuyện phù hợp với sở thích của bạn.</p>
+                </div>
+            </div>
+
+            <!-- Search and filters -->
+            <form class="explore-form" action="/client/explore" method="GET">
+
+                <!-- Search bar -->
+                <div class="explore-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search" name="search" value="<%= selectedSearch %>"
+                        placeholder="Tìm kiếm tên truyện hoặc MAL ID...">
+
+                    <button type="submit">Tìm kiếm</button>
+                </div>
+
+                <!-- Filter panel -->
+                <div class="explore-filter-panel">
+
+                    <!-- Genres -->
+                    <div class="filter-group genre-filter">
+                        <h3>Thể loại</h3>
+
+                        <div class="genre-options">
+                            <% genres.forEach((genre)=> { %>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="genre" value="<%= genre.value %>"
+                                        <%=genresValue.includes(genre.value) ? 'checked' : '' %>
+                                    >
+                                    <span>
+                                        <%= genre.label %>
+                                    </span>
+                                </label>
+                                <% }); %>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="filter-group">
+                        <h3>Trạng thái</h3>
+
+                        <div class="filter-options">
+                            <% statuses.forEach((status)=> { %>
+                                <label class="filter-option">
+                                    <input type="radio" name="status" value="<%= status.value %>"
+                                        <%=statusValue===status.value ? 'checked' : '' %>
+                                    >
+                                    <span>
+                                        <%= status.label %>
+                                    </span>
+                                </label>
+                                <% }); %>
+                        </div>
+                    </div>
+
+                    <!-- Manga type -->
+                    <div class="filter-group">
+                        <h3>Loại truyện</h3>
+
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="radio" name="type" value="" <%=typeValue==='' ? 'checked' : '' %>
+                                >
+                                <span>Tất cả</span>
+                            </label>
+
+                            <% types.forEach((type)=> { %>
+                                <label class="filter-option">
+                                    <input type="radio" name="type" value="<%= type %>" <%=typeValue===type ? 'checked'
+                                        : '' %>
+                                    >
+                                    <span>
+                                        <%= type %>
+                                    </span>
+                                </label>
+                                <% }); %>
+                        </div>
+                    </div>
+
+                    <!-- Sorting and chapter count -->
+                    <div class="filter-group filter-settings">
+
+                        <div class="setting-field">
+                            <label for="explore-sort">Sắp xếp theo</label>
+
+                            <select name="sort" id="explore-sort">
+                                <% sortOptions.forEach((option)=> { %>
+                                    <option value="<%= option.value %>" <%=sortValue===option.value ? 'selected' : '' %>
+                                        >
+                                        <%= option.label %>
+                                    </option>
+                                    <% }); %>
+                            </select>
+                        </div>
+
+                        <div class="setting-field">
+                            <label for="explore-chapters">Số chương</label>
+
+                            <select name="chapters" id="explore-chapters">
+                                <% chapterOptions.forEach((option)=> { %>
+                                    <option value="<%= option.value %>" <%=chaptersValue===option.value ? 'selected'
+                                        : '' %>
+                                        >
+                                        <%= option.label %>
+                                    </option>
+                                    <% }); %>
+                            </select>
+                        </div>
+
+                        <button class="apply-filter-btn" type="submit">
+                            <i class="fa-solid fa-sliders"></i>
+                            Áp dụng
+                        </button>
+
+                        <a class="clear-filter-btn" href="/client/explore">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Xóa bộ lọc
+                        </a>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Search results -->
+            <section class="explore-results">
+
+                <div class="explore-results-heading">
+                    <div>
+                        <h2>Kết quả tìm kiếm</h2>
+                        <span class="results-count">
+                            <%= resultTotal.toLocaleString('vi-VN') %> truyện
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Manga cards -->
+                <div class="explore-manga-grid">
+
+                    <% if (mangaList.length===0) { %>
+                        <div class="explore-empty">
+                            <i class="fa-solid fa-book-open"></i>
+                            <h3>Không tìm thấy truyện</h3>
+                            <p>Hãy thử thay đổi từ khóa hoặc điều kiện lọc.</p>
+                            <a href="/client/explore">Xem tất cả truyện</a>
+                        </div>
+                        <% } else { %>
+
+                            <% mangaList.forEach((manga)=> { %>
+                                <article class="explore-manga-card">
+
+                                    <a href="/client/manga/<%= manga.malId %>" class="explore-cover">
+                                        <img src="<%= manga.imageUrl || '/client/images/manga-placeholder.png' %>"
+                                            alt="<%= manga.title %>" loading="lazy">
+
+                                        <span class="cover-type">
+                                            <%= manga.type || 'Manga' %>
+                                        </span>
+                                    </a>
+
+                                    <button type="button" class="explore-favorite" aria-label="Thêm vào yêu thích"
+                                        aria-pressed="false">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+
+                                    <div class="explore-card-info">
+                                        <a class="explore-manga-title" href="/client/manga/<%= manga.malId %>">
+                                            <%= manga.title %>
+                                        </a>
+
+                                        <p class="explore-manga-genres">
+                                            <%= manga.authors || 'Chưa cập nhật tác giả' %>
+                                        </p>
+
+                                        <div class="explore-card-meta">
+                                            <span class="explore-score">
+                                                <i class="fa-solid fa-star"></i>
+                                                <%= manga.score ?? 'N/A' %>
+                                            </span>
+
+                                            <span class="explore-votes">
+                                                <i class="fa-solid fa-ranking-star"></i>
+                                                <%= manga.popularity ?? 'N/A' %>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </article>
+                                <% }); %>
+
+                                    <% } %>
+                </div>
+
+                <!-- Pagination -->
+                <% if (pageCount> 1) { %>
+                    <nav class="explore-pagination" aria-label="Phân trang">
+
+                        <!-- Previous page -->
+                        <% if (activePage> 1) { %>
+                            <a href="<%= paginationUrl(activePage - 1) %>" aria-label="Trang trước">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </a>
+                            <% } else { %>
+                                <span class="disabled" aria-disabled="true">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </span>
+                                <% } %>
+
+                                    <!-- Page numbers -->
+                                    <% let previousPage=0; %>
+
+                                        <% uniquePages.forEach((page)=> { %>
+
+                                            <% if (previousPage> 0 && page - previousPage > 1) { %>
+                                                <span class="pagination-ellipsis" aria-hidden="true">...</span>
+                                                <% } %>
+
+                                                    <% if (page===activePage) { %>
+                                                        <a href="<%= paginationUrl(page) %>" class="active"
+                                                            aria-current="page">
+                                                            <%= page %>
+                                                        </a>
+                                                        <% } else { %>
+                                                            <a href="<%= paginationUrl(page) %>">
+                                                                <%= page %>
+                                                            </a>
+                                                            <% } %>
+
+                                                                <% previousPage=page; %>
+
+                                                                    <% }); %>
+
+                                                                        <!-- Next page -->
+                                                                        <% if (activePage < pageCount) { %>
+                                                                            <a href="<%= paginationUrl(activePage + 1) %>"
+                                                                                aria-label="Trang tiếp theo">
+                                                                                <i
+                                                                                    class="fa-solid fa-chevron-right"></i>
+                                                                            </a>
+                                                                            <% } else { %>
+                                                                                <span class="disabled"
+                                                                                    aria-disabled="true">
+                                                                                    <i
+                                                                                        class="fa-solid fa-chevron-right"></i>
+                                                                                </span>
+                                                                                <% } %>
+
+                    </nav>
+                    <% } %>
+
+            </section>
+        </section>
+
+        <script>
+            document.querySelectorAll('.explore-favorite').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const isFavorite = button.classList.toggle('is-favorite');
+
+                    button.setAttribute('aria-pressed', String(isFavorite));
+                    button.setAttribute(
+                        'aria-label',
+                        isFavorite ? 'Xóa khỏi yêu thích' : 'Thêm vào yêu thích'
+                    );
+
+                    button.innerHTML = isFavorite
+                        ? '<i class="fa-solid fa-heart"></i>'
+                        : '<i class="fa-regular fa-heart"></i>';
+                });
+            });
+        </script>

@@ -37,23 +37,43 @@
 
                         <section class="stats-grid">
                             <article class="stat-card">
-                                <div class="stat-top"><span class="stat-icon purple"><i
-                                            class="fa-solid fa-book-open"></i></span><span class="trend positive"><i
-                                            class="fa-solid fa-arrow-trend-up"></i> 12.8%</span></div>
+                                <div class="stat-top">
+                                    <span class="stat-icon purple">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </span>
+                                </div>
+
                                 <p>Tổng số truyện</p>
-                                <div class="stat-value">2,486</div><small>So với tháng trước</small>
+
+                                <div class="stat-value">
+                                    <%= totalMangas.toLocaleString('vi-VN') %>
+                                </div>
+
+                                <small>Tổng số truyện trong hệ thống</small>
+
                                 <div class="sparkline purple-line">
-                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span>
                                 </div>
                             </article>
                             <article class="stat-card">
-                                <div class="stat-top"><span class="stat-icon blue"><i
-                                            class="fa-solid fa-users"></i></span><span class="trend positive"><i
-                                            class="fa-solid fa-arrow-trend-up"></i> 8.4%</span></div>
+                                <div class="stat-top">
+                                    <span class="stat-icon blue">
+                                        <i class="fa-solid fa-users"></i>
+                                    </span>
+                                </div>
+
                                 <p>Người dùng</p>
-                                <div class="stat-value">48,291</div><small>+1,284 trong tháng này</small>
+
+                                <div class="stat-value">
+                                    <%= totalUsers.toLocaleString('vi-VN') %>
+                                </div>
+
+                                <small>Tổng số tài khoản đã đăng ký</small>
+
                                 <div class="sparkline blue-line">
-                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span>
                                 </div>
                             </article>
                             <article class="stat-card">
@@ -95,17 +115,26 @@
                                 <div class="panel-heading">
                                     <div>
                                         <h2>Phân bố thể loại</h2>
-                                        <p class="muted">Theo số lượng truyện</p>
-                                    </div><button class="more-btn" aria-label="Thêm tùy chọn"><i
-                                            class="fa-solid fa-ellipsis"></i></button>
+                                        <p class="muted">Theo số lượt gắn thể loại</p>
+                                    </div>
+
+                                    <button class="more-btn" aria-label="Thêm tùy chọn">
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
                                 </div>
-                                <div class="donut-wrap"><canvas id="genreChart"></canvas>
-                                    <div class="donut-center"><strong>2,486</strong><small>Tổng truyện</small></div>
+
+                                <div class="donut-wrap">
+                                    <canvas id="genreChart"></canvas>
+
+                                    <div class="donut-center">
+                                        <strong>
+                                            <%= totalMangas.toLocaleString('vi-VN') %>
+                                        </strong>
+                                        <small>Tổng truyện</small>
+                                    </div>
                                 </div>
-                                <div class="legend-list"><span><i class="dot dot-purple"></i> Hành động
-                                        <b>32%</b></span><span><i class="dot dot-blue"></i> Phiêu lưu
-                                        <b>24%</b></span><span><i class="dot dot-orange"></i> Lãng mạn
-                                        <b>18%</b></span><span><i class="dot dot-gray"></i> Khác <b>26%</b></span></div>
+
+                                <div class="legend-list" id="genreLegend"></div>
                             </article>
                         </section>
 
@@ -235,6 +264,8 @@
     </div>
     <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastText">Thao tác thành
             công</span></div>
+
+    <script type="application/json" id="genre-chart-data"><%- genreChartDataJson %></script>
     <script src="/admin/js/dashboard.js"></script>
 </body>
 

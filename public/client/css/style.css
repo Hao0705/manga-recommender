@@ -1,0 +1,1316 @@
+/* Manga Hub - Homepage UI */
+:root {
+    --primary: #5140d9;
+    --primary-dark: #30258f;
+    --primary-soft: #efedff;
+    --ink: #172554;
+    --muted: #7b87a6;
+    --line: #e7ebf5;
+    --surface: #ffffff;
+    --page: #f5f8ff;
+    --shadow: 0 8px 24px rgba(39, 63, 120, .06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 13px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app-shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: rgba(255, 255, 255, .96);
+    border-right: 1px solid var(--line);
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 15px 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px 30px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+}
+
+.brand b {
+    color: var(--primary);
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    color: white;
+    background: var(--primary);
+    border-radius: 9px;
+    box-shadow: 0 5px 12px #5140d933;
+}
+
+.nav-group {
+    display: grid;
+    gap: 5px;
+}
+
+.nav-item {
+    min-height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    color: #687694;
+    border-radius: 10px;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.nav-item i {
+    width: 15px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.nav-caption {
+    margin: 27px 12px 10px;
+    color: #9aa4bb;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-note {
+    display: flex;
+    gap: 10px;
+    padding: 13px 10px;
+    background: #f7f6ff;
+    border: 1px solid #efedff;
+    border-radius: 12px;
+}
+
+.note-icon {
+    flex: 0 0 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #e8e4ff;
+    color: var(--primary);
+}
+
+.sidebar-note b,
+.sidebar-note small {
+    display: block;
+}
+
+.sidebar-note b {
+    font-size: 10px;
+    margin: 2px 0 5px;
+}
+
+.sidebar-note small {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.sidebar-help {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 14px 7px 0;
+    color: #8994ad;
+    font-size: 10px;
+}
+
+.main-content {
+    margin-left: 220px;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 34px;
+    background: rgba(255, 255, 255, .8);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(14px);
+}
+
+.top-search {
+    height: 40px;
+    max-width: 590px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 14px;
+    background: #f6f8fc;
+    border: 1px solid #edf0f7;
+    border-radius: 12px;
+    color: #8c97af;
+}
+
+.top-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.top-search input::placeholder {
+    color: #a0a9bd;
+}
+
+.top-search kbd {
+    white-space: nowrap;
+    padding: 3px 6px;
+    border: 1px solid #e4e8f1;
+    border-radius: 5px;
+    font-size: 10px;
+    color: #a0a9bd;
+    background: white;
+}
+
+.top-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.icon-button {
+    position: relative;
+    width: 28px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    color: #4e5d80;
+    border: 0;
+    background: transparent;
+    font-size: 15px;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
+    background: #ff7a59;
+    border-radius: 50%;
+    border: 1px solid white;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    color: white;
+    font-weight: 700;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b5a5ff, #5140d9);
+    box-shadow: 0 0 0 1px #e7e9f4;
+}
+
+.mobile-menu {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 18px;
+}
+
+.page-content {
+    max-width: 1600px;
+    padding: 28px 34px 20px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 300px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+    isolation: isolate;
+    background: #1b2861;
+    box-shadow: var(--shadow);
+}
+
+.hero-image,
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-image {
+    z-index: -2;
+    object-fit: cover;
+    object-position: center 42%;
+}
+
+.hero-overlay {
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(13, 26, 79, .97) 0%, rgba(24, 37, 103, .87) 38%, rgba(24, 37, 103, .22) 75%, rgba(24, 37, 103, .04) 100%);
+}
+
+.hero-content {
+    width: min(540px, 65%);
+    padding: 34px 38px;
+    color: white;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 13px;
+    color: #d6d1ff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(25px, 2.6vw, 38px);
+    line-height: 1.17;
+    letter-spacing: -1.3px;
+    font-weight: 800;
+}
+
+.hero p {
+    max-width: 380px;
+    margin: 14px 0 22px;
+    color: #d6dcf7;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.hero-search {
+    height: 45px;
+    max-width: 490px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 6px 5px 14px;
+    border-radius: 11px;
+    background: white;
+    color: #8a96b0;
+    box-shadow: 0 6px 22px #101a5230;
+}
+
+.hero-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: var(--ink);
+    font-size: 11px;
+}
+
+.hero-search button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+}
+
+.hero-pagination {
+    position: absolute;
+    right: 22px;
+    bottom: 19px;
+    display: flex;
+    gap: 6px;
+}
+
+.hero-pagination span {
+    width: 5px;
+    height: 5px;
+    border-radius: 99px;
+    background: #ffffff8a;
+}
+
+.hero-pagination span.current {
+    width: 20px;
+    background: white;
+}
+
+.genre-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 31px;
+}
+
+.genre-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px 8px 9px;
+    border: 1px solid #e9edf7;
+    border-radius: 999px;
+    background: white;
+    color: #5e6c8a;
+    font-size: 11px;
+    font-weight: 500;
+    transition: .2s;
+}
+
+.genre-chip:hover {
+    border-color: #d8d2ff;
+    color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.genre-icon {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 11px;
+}
+
+.orange {
+    background: #fff1df;
+    color: #f39b28;
+}
+
+.coral {
+    background: #fff0eb;
+    color: #fa785c;
+}
+
+.purple {
+    background: #f0eaff;
+    color: #8c64e8;
+}
+
+.pink {
+    background: #ffedf5;
+    color: #e967a7;
+}
+
+.blue {
+    background: #e8f5ff;
+    color: #3d9fe5;
+}
+
+.amber {
+    background: #fff6df;
+    color: #e6a522;
+}
+
+.manga-section {
+    margin: 0 0 32px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -.5px;
+    font-weight: 750;
+}
+
+.section-heading p {
+    margin: 5px 0 0;
+    color: #909ab1;
+    font-size: 11px;
+}
+
+.see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.see-all i {
+    font-size: 10px;
+    transition: transform .2s;
+}
+
+.see-all:hover i {
+    transform: translateX(3px);
+}
+
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.manga-card {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #edf0f7;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(39, 63, 120, .025);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.manga-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(39, 63, 120, .09);
+}
+
+.cover-wrap {
+    position: relative;
+    display: block;
+    height: 180px;
+    overflow: hidden;
+    background: #e7eafa;
+}
+
+.cover-wrap img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .35s;
+}
+
+.manga-card:hover .cover-wrap img {
+    transform: scale(1.04);
+}
+
+.favorite-button {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffffa6;
+    border-radius: 50%;
+    color: #5c6684;
+    background: #ffffffed;
+    box-shadow: 0 2px 7px #16244b18;
+}
+
+.favorite-button.is-favorite {
+    color: #f05d84;
+}
+
+.manga-card-info {
+    padding: 11px 11px 12px;
+}
+
+.manga-title {
+    display: block;
+    overflow: hidden;
+    color: #26365c;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.manga-meta {
+    margin-top: 5px;
+    overflow: hidden;
+    color: #929db3;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.manga-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 10px;
+    color: #8c97af;
+    font-size: 9px;
+}
+
+.rating {
+    color: #ed9a24;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rating i {
+    margin-right: 3px;
+}
+
+.update-grid .cover-wrap {
+    height: 145px;
+}
+
+.updated-label {
+    color: #6c5ce7;
+    font-size: 9px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 0 5px;
+    border-top: 1px solid var(--line);
+    color: #9aa4ba;
+    font-size: 10px;
+}
+
+.footer div {
+    display: flex;
+    gap: 18px;
+}
+
+.footer a:hover {
+    color: var(--primary);
+}
+
+@media (min-width: 1500px) {
+    .cover-wrap {
+        height: 210px;
+    }
+
+    .update-grid .cover-wrap {
+        height: 165px;
+    }
+}
+
+@media (max-width: 1150px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        margin-left: 190px;
+    }
+
+    .page-content {
+        padding: 24px;
+    }
+
+    .topbar {
+        padding: 0 24px;
+    }
+
+    .cover-wrap {
+        height: 145px;
+    }
+
+    .manga-grid {
+        gap: 11px;
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s;
+        box-shadow: 15px 0 40px #1725541a;
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar {
+        height: 66px;
+        gap: 12px;
+        padding: 0 18px;
+    }
+
+    .top-search kbd {
+        display: none;
+    }
+
+    .page-content {
+        padding: 20px 18px;
+    }
+
+    .hero {
+        min-height: 280px;
+    }
+
+    .manga-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cover-wrap {
+        height: 190px;
+    }
+
+    .update-grid .cover-wrap {
+        height: 150px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .top-search {
+        height: 36px;
+        padding: 0 10px;
+    }
+
+    .top-search input {
+        font-size: 10px;
+    }
+
+    .top-actions {
+        gap: 5px;
+    }
+
+    .top-actions .icon-button {
+        width: 25px;
+    }
+
+    .avatar {
+        width: 29px;
+        height: 29px;
+    }
+
+    .page-content {
+        padding: 14px 12px;
+    }
+
+    .hero {
+        min-height: 320px;
+        align-items: flex-end;
+    }
+
+    .hero-image {
+        object-position: 62% center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(0deg, rgba(13, 26, 79, .98) 0%, rgba(24, 37, 103, .78) 58%, rgba(24, 37, 103, .08) 100%);
+    }
+
+    .hero-content {
+        width: 100%;
+        padding: 22px 18px 35px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 11px;
+        margin: 10px 0 16px;
+    }
+
+    .genre-strip {
+        gap: 7px;
+        margin: 14px 0 25px;
+    }
+
+    .genre-chip {
+        padding: 6px 9px 6px 6px;
+        font-size: 10px;
+    }
+
+    .genre-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .section-heading h2 {
+        font-size: 15px;
+    }
+
+    .section-heading p {
+        max-width: 230px;
+        line-height: 1.5;
+    }
+
+    .manga-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .cover-wrap {
+        height: 190px;
+    }
+
+    .update-grid .cover-wrap {
+        height: 150px;
+    }
+
+    .manga-card-info {
+        padding: 9px;
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ===== Manga chapters, comments and reviews ===== */
+
+.manga-community-section {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.community-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    overflow-x: auto;
+    border-bottom: 1px solid #e8eaf3;
+    margin-bottom: 22px;
+}
+
+.community-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 0 2px 14px;
+    border: 0;
+    background: transparent;
+    color: #7b829b;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.community-tab.active {
+    color: #5945d6;
+}
+
+.community-tab.active::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: #6552e8;
+    content: "";
+}
+
+.community-tab-count {
+    padding: 3px 7px;
+    border-radius: 12px;
+    background: #f0efff;
+    color: #6552d8;
+    font-size: 11px;
+}
+
+.community-panel[hidden] {
+    display: none !important;
+}
+
+.community-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.community-panel-heading h3,
+.community-list-heading h3 {
+    margin: 0;
+    color: #242b43;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.community-panel-heading p {
+    margin: 5px 0 0;
+    color: #8790a8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.community-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #777f98;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Chapter list */
+
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eceef6;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 16px;
+    border-bottom: 1px solid #edf0f7;
+    background: #fff;
+    transition: background 0.2s ease;
+}
+
+.chapter-item:last-child {
+    border-bottom: 0;
+}
+
+.chapter-item:hover {
+    background: #faf9ff;
+}
+
+.chapter-number {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.chapter-number-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f1efff;
+    color: #6552d8;
+}
+
+.chapter-number h4 {
+    margin: 0 0 5px;
+    color: #30364e;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.chapter-number > div > span {
+    color: #959bb0;
+    font-size: 11px;
+}
+
+.chapter-read-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 78px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: #6552e8;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.chapter-read-btn:hover {
+    background: #5140c8;
+    transform: translateY(-1px);
+}
+
+.community-demo-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 14px 0 0;
+    color: #8b92a8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Comment and review forms */
+
+.community-compose {
+    padding: 17px;
+    border: 1px solid #e9eaf5;
+    border-radius: 12px;
+    background: #fafaff;
+}
+
+.community-compose > label {
+    display: block;
+    margin-bottom: 9px;
+    color: #353b53;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.community-compose textarea {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 13px;
+    resize: vertical;
+    border: 1px solid #e1e4ef;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #30364e;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+.community-compose textarea:focus {
+    border-color: #8a7cf0;
+    box-shadow: 0 0 0 3px rgb(101 82 232 / 10%);
+}
+
+.community-compose textarea::placeholder {
+    color: #a3a9bb;
+}
+
+.community-compose-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.community-compose-footer > span {
+    color: #959bb0;
+    font-size: 11px;
+}
+
+.community-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #6552e8;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.community-submit-btn:hover {
+    background: #5140c8;
+}
+
+/* Comment and review lists */
+
+.community-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 0 13px;
+}
+
+.community-list-heading > span {
+    color: #9299ad;
+    font-size: 12px;
+}
+
+.community-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.community-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eceef5;
+}
+
+.community-avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #eeebff;
+    color: #5e4bd2;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.community-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.community-item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.community-user-name {
+    color: #30364e;
+    font-size: 13px;
+}
+
+.community-date {
+    color: #9ba1b4;
+    font-size: 11px;
+}
+
+.community-item-content {
+    margin: 9px 0;
+    color: #606980;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.community-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: #8b92a8;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.community-like-btn.liked {
+    color: #e65e82;
+}
+
+.like-count {
+    color: inherit;
+}
+
+/* Star picker and review scores */
+
+.review-star-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 18px;
+}
+
+.review-star-btn {
+    padding: 3px;
+    border: 0;
+    background: transparent;
+    color: #d5d8e3;
+    font-size: 23px;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.review-star-btn.active,
+.review-star-btn:hover {
+    color: #f5a623;
+}
+
+.review-star-btn:hover {
+    transform: scale(1.1);
+}
+
+#selected-rating-label {
+    margin-left: 8px;
+    color: #7f879e;
+    font-size: 12px;
+}
+
+.review-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #eceafc;
+    border-radius: 12px;
+    background: #faf9ff;
+}
+
+.review-summary-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 105px;
+}
+
+.review-summary-score > strong {
+    color: #30364e;
+    font-size: 31px;
+    line-height: 1.2;
+}
+
+.review-summary-stars {
+    display: flex;
+    gap: 3px;
+    color: #f5a623;
+    font-size: 12px;
+}
+
+.review-summary-score > span {
+    color: #9299ad;
+    font-size: 10px;
+    text-align: center;
+}
+
+.review-summary-note {
+    color: #838ba2;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.community-review-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    color: #f5a623;
+    font-size: 12px;
+}
+
+.community-review-stars .empty {
+    color: #d9dce6;
+}
+
+.community-review-stars strong {
+    margin-left: 5px;
+    color: #6d748b;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .community-tabs {
+        gap: 17px;
+    }
+
+    .community-tab {
+        font-size: 12px;
+    }
+
+    .chapter-item {
+        padding: 11px;
+    }
+
+    .chapter-read-btn {
+        min-width: 60px;
+        padding: 9px;
+    }
+
+    .community-compose {
+        padding: 12px;
+    }
+
+    .community-compose-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .review-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

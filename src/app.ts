@@ -2,6 +2,11 @@ import express from 'express';
 import dotenv from "dotenv";
 import path from 'path';
 import webRoutes from "src/routes/web";
+import configPassportLocal from "src/middleware/passport.local";
+import session from "express-session";
+import passport from "passport";
+import { PrismaSessionStore } from "@quixo3/prisma-session-store";
+import prisma from "src/config/prisma";
 
 dotenv.config()
 const app = express();
@@ -15,8 +20,41 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Cấu hình static files
+// config static files
 app.use(express.static(path.join(__dirname, '..', 'public')));
+
+// Cấu hình Passport Local Strategy
+configPassportLocal();
+
+// Cấu hình Session
+
+app.use(
+    session({
+        secret: process.env.SESSION_SECRET!,
+        resave: false,
+        saveUninitialized: false,
+
+        store: new PrismaSessionStore(
+            prisma,
+            {
+                checkPeriod: 2 * 60 * 1000,
+                dbRecordIdIsSessionId: true,
+            }
+        ),
+
+        cookie: {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+        },
+    })
+);
+
+// Khởi tạo Passport
+app.use(passport.initialize());
+
+// Kết nối Passport với Session
+app.use(passport.session());
 
 // Sử dụng các routes được khai báo trong web.ts
 webRoutes(app);

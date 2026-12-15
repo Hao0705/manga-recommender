@@ -1,0 +1,40 @@
+<section class="ranking-stats">
+
+    <article class="ranking-stat-card">
+        <div class="ranking-stat-icon icon-purple">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div>
+            <p>Tổng số truyện</p>
+            <h3>
+                <%= Number(totalManga).toLocaleString('vi-VN') %>
+            </h3>
+        </div>
+    </article>
+
+    <article class="ranking-stat-card">
+        <div class="ranking-stat-icon icon-orange">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div>
+            <p>Tổng lượt thành viên của các truyện</p>
+            <h3>
+                <%= BigInt(totalMembers).toLocaleString('vi-VN') %>
+            </h3>
+        </div>
+    </article>
+
+    <article class="ranking-stat-card">
+        <div class="ranking-stat-icon icon-yellow">
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <div>
+            <p>Điểm đánh giá trung bình</p>
+            <h3>
+                <%= averageScore==null ? 'Chưa có dữ liệu' : averageScore.toLocaleString('vi-VN', {
+                    minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+            </h3>
+        </div>
+    </article>
+
+</section>

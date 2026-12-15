@@ -1,0 +1,46 @@
+<aside class="ranking-chart-panel">
+    <h2 class="ranking-chart-title">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Top 5 theo độ phổ biến</span>
+    </h2>
+
+    <div class="popularity-list">
+        <% const maxMembers=Math.max( 1, ...chartManga.map(item=> Number(item.members))
+            ); %>
+
+            <% chartManga.forEach((manga, index)=> { %>
+                <% const memberCount=Number(manga.members); %>
+                    <% const percentage=Math.min( 100, memberCount / maxMembers * 100 ); %>
+
+                        <div class="popularity-item">
+                            <img class="popularity-cover" src="<%= manga.imageUrl %>" alt="<%= manga.title %>"
+                                loading="lazy">
+
+                            <div class="popularity-info">
+                                <div class="popularity-row">
+                                    <span class="popularity-name">
+                                        <%= manga.title %>
+                                    </span>
+
+                                    <div class="popularity-count">
+                                        <strong>
+                                            <%= BigInt(manga.members ?? 0) .toLocaleString('vi-VN') %>
+                                        </strong>
+                                        <small>thành viên</small>
+                                    </div>
+                                </div>
+
+                                <div class="popularity-track">
+                                    <div class="popularity-bar" style="--bar-width: <%= percentage %>%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <% }) %>
+
+                            <% if (chartManga.length===0) { %>
+                                <p class="popularity-empty">
+                                    Chưa có dữ liệu để hiển thị.
+                                </p>
+                                <% } %>
+    </div>
+</aside>

@@ -1,0 +1,52 @@
+<div class="ranking-table-scroll">
+    <table class="ranking-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Truyện</th>
+                <th>Điểm</th>
+                <th>Thành viên</th>
+                <th>Yêu thích</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% rankedManga.forEach((manga, index)=> { %>
+                <tr data-type="<%= manga.type || '' %>" data-genres="<%= manga.genres.join('|') %>"
+                    data-score="<%= manga.score ?? '' %>" data-members="<%= manga.members ?? '' %>">
+                    <td>
+                        <%= (currentPageNumber - 1) * pageSize + index + 1 %>
+                    </td>
+
+                    <td>
+                        <a class="ranking-manga-cell" href="/client/manga/<%= manga.malId %>">
+                            <img src="<%= manga.imageUrl %>" alt="<%= manga.title %>" loading="lazy">
+                            <span>
+                                <%= manga.title %>
+                            </span>
+                        </a>
+                    </td>
+
+                    <td>
+                        <i class="fa-solid fa-star score-star"></i>
+                        <%= manga.score==null ? 'N/A' : manga.score.toFixed(2) %>
+                    </td>
+
+                    <td>
+                        <%= manga.members==null ? '—' : BigInt(manga.members).toLocaleString('vi-VN') %>
+                    </td>
+
+                    <td>
+                        <%= manga.favorites==null ? '—' : BigInt(manga.favorites).toLocaleString('vi-VN') %>
+                    </td>
+                </tr>
+                <% }) %>
+
+                    <% if (rankedManga.length===0) { %>
+                        <tr>
+                            <td colspan="6">Không tìm thấy truyện phù hợp.</td>
+                        </tr>
+                        <% } %>
+        </tbody>
+    </table>
+</div>

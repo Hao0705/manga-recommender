@@ -184,34 +184,53 @@ if (readingCanvas && typeof Chart !== "undefined") {
 }
 
 
-// ==================================================
-// 4. BIỂU ĐỒ THỂ LOẠI TRUYỆN
-// ==================================================
+ // ==================================================
+ // 4. BIỂU ĐỒ THỂ LOẠI TRUYỆN
+ // ==================================================
 
 const genreCanvas = $("#genreChart");
+const genreLegend = $("#genreLegend");
 
-if (genreCanvas && typeof Chart !== "undefined") {
+const genreDataElement = document.getElementById("genre-chart-data");
+
+let genreData = null;
+
+if (genreDataElement) {
+    try {
+        genreData = JSON.parse(genreDataElement.textContent);
+    } catch (error) {
+        console.error("Không thể đọc dữ liệu biểu đồ thể loại:", error);
+    }
+}
+
+const genreColors = [
+    "#7968f8",
+    "#53a5fb",
+    "#ffae5c",
+    "#d6d9e3"
+];
+
+if (
+    genreCanvas &&
+    typeof Chart !== "undefined" &&
+    genreData &&
+    Array.isArray(genreData.labels) &&
+    Array.isArray(genreData.counts)
+) {
     new Chart(genreCanvas, {
         type: "doughnut",
 
         data: {
-            labels: [
-                "Hành động",
-                "Phiêu lưu",
-                "Lãng mạn",
-                "Khác"
-            ],
+            labels: genreData.labels,
 
             datasets: [
                 {
-                    data: [32, 24, 18, 26],
+                    data: genreData.counts,
 
-                    backgroundColor: [
-                        "#7968f8",
-                        "#53a5fb",
-                        "#ffae5c",
-                        "#d6d9e3"
-                    ],
+                    backgroundColor: genreData.labels.map(
+                        (_, index) =>
+                            genreColors[index % genreColors.length]
+                    ),
 
                     borderWidth: 0,
                     hoverOffset: 5
@@ -232,13 +251,44 @@ if (genreCanvas && typeof Chart !== "undefined") {
                 tooltip: {
                     callbacks: {
                         label: (context) => {
-                            return `${context.label}: ${context.parsed}%`;
+                            const index = context.dataIndex;
+                            const count = context.parsed;
+                            const percentage =
+                                genreData.percentages?.[index] ?? 0;
+
+                            return `${context.label}: ${
+                                count.toLocaleString("vi-VN")
+                            } lượt gán thể loại (${percentage}%)`;
                         }
                     }
                 }
             }
         }
     });
+
+    // Tạo chú giải thể loại từ dữ liệu backend
+    if (genreLegend) {
+        genreLegend.replaceChildren();
+
+        genreData.labels.forEach((name, index) => {
+            const item = document.createElement("span");
+            const dot = document.createElement("i");
+            const label = document.createElement("span");
+            const percentage = document.createElement("b");
+
+            dot.className = "dot";
+            dot.style.backgroundColor =
+                genreColors[index % genreColors.length];
+
+            label.textContent = name;
+
+            percentage.textContent =
+                `${genreData.percentages?.[index] ?? 0}%`;
+
+            item.append(dot, label, percentage);
+            genreLegend.appendChild(item);
+        });
+    }
 }
 
 

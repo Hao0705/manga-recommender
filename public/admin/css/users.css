@@ -97,7 +97,7 @@
     background: #fef2f2;
 }
 
-.users-stat-card > div:last-child {
+.users-stat-card>div:last-child {
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -164,7 +164,7 @@
     content: "";
 }
 
-.users-tab > span {
+.users-tab>span {
     padding: 2px 6px;
     border-radius: 4px;
     background: #eff6ff;
@@ -348,7 +348,7 @@
     color: #7e22ce;
 }
 
-.users-status > span {
+.users-status>span {
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -359,7 +359,7 @@
     color: #047857;
 }
 
-.users-status-active > span {
+.users-status-active>span {
     background: #10b981;
 }
 
@@ -368,7 +368,7 @@
     color: #b91c1c;
 }
 
-.users-status-banned > span {
+.users-status-banned>span {
     background: #ef4444;
 }
 
@@ -414,7 +414,7 @@
     text-align: center;
 }
 
-.users-empty > * {
+.users-empty>* {
     display: block;
     margin: 0 auto 10px;
 }
@@ -447,7 +447,7 @@
     border-top: 1px solid var(--border-color, #edf0f4);
 }
 
-.users-table-footer > span {
+.users-table-footer>span {
     color: var(--text-secondary, #718096);
     font-size: 12px;
 }
@@ -728,6 +728,7 @@ body.user-info-open {
         opacity: 0;
         transform: translateY(8px) scale(0.98);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -827,13 +828,13 @@ body.user-info-open {
     min-width: 0;
 }
 
-.edit-user-field > span {
+.edit-user-field>span {
     color: #334155;
     font-size: 13px;
     font-weight: 600;
 }
 
-.edit-user-field > span b {
+.edit-user-field>span b {
     color: #dc2626;
 }
 

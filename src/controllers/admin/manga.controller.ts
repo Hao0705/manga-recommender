@@ -1,8 +1,7 @@
 import { Request, Response } from "express";
-import prisma from "src/config/prisma";
-
 import * as mangaService from "src/services/manga.service";
 import { validateMangaInput } from "src/validators/manga.validator";
+
 // GET /admin/manga
 // Hiển thị danh sách manga, tìm kiếm, lọc, phân trang và thống kê.
 const showMangaList = async (
@@ -45,7 +44,7 @@ const showMangaList = async (
             : 20;
 
         // Gọi service để lấy danh sách và thống kê.
-        const result = await mangaService.getMangaList({
+        const result = await mangaService.getMangaListAdmin({
             search,
             status,
             type,
@@ -88,7 +87,7 @@ const showMangaList = async (
 // GET /admin/manga/:malId
 // Hiển thị chi tiết một manga.
 
-const showMangaDetail = async (req: Request, res: Response) => {
+const showAdminMangaDetail = async (req: Request, res: Response) => {
     try {
         const malId = req.params.malId;
 
@@ -437,12 +436,75 @@ const deleteManga = async (
     }
 };
 
+const showClientMangaDetail = async (
+    req: Request,
+    res: Response
+) => {
+    try {
+        const malId = req.params.malId;
+
+        if (
+            typeof malId !== "string" ||
+            !/^\d+$/.test(malId)
+        ) {
+            return res.status(400).send("MAL ID không hợp lệ.");
+        }
+
+        const manga = await mangaService.getMangaById(
+            BigInt(malId)
+        );
+
+        if (!manga) {
+            return res.status(404).send("Không tìm thấy manga.");
+        }
+
+        const serializedManga = {
+            ...manga,
+
+            // Chuyển các kiểu dữ liệu không phù hợp cho việc render EJS.
+            malId: manga.malId.toString(),
+            score: manga.score?.toString() ?? null,
+            scoredBy: manga.scoredBy?.toString() ?? null,
+            members: manga.members?.toString() ?? null,
+            favorites: manga.favorites?.toString() ?? null,
+
+            // Danh sách tên thể loại.
+            genres: manga.mangaGenres.map(
+                (item) => item.genre.name
+            ),
+
+            // Danh sách tên chủ đề.
+            themes: manga.mangaThemes.map(
+                (item) => item.theme.name
+            ),
+
+            // Không cần truyền dữ liệu quan hệ thô sang EJS.
+            mangaGenres: undefined,
+            mangaThemes: undefined,
+        };
+
+        return res.render("client/manga/show.ejs", {
+            title: serializedManga.title,
+            currentPage: "Khám phá",
+            manga: serializedManga,
+        });
+    } catch (error) {
+        console.error("showClientMangaDetail error:", error);
+
+        return res
+            .status(500)
+            .send("Không thể tải chi tiết manga.");
+    }
+};
+
 export {
     showMangaList,
-    showMangaDetail,
+    showAdminMangaDetail,
+    showClientMangaDetail,
     showMangaForm,
     createManga,
     updateManga,
     deleteManga,
     showCreateMangaForm
 };
+

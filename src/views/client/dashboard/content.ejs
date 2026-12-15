@@ -1,0 +1,128 @@
+<section class="hero">
+    <img class="hero-image" src="/images/home.png" alt="Minh họa phong cách anime">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> KHÔNG GIAN DÀNH CHO
+            BẠN</span>
+        <h1>Khám phá thế giới<br>truyện tranh theo<br>cách của bạn</h1>
+        <p>Hàng ngàn bộ truyện hấp dẫn, được gợi ý dựa trên sở thích và hành vi của bạn.</p>
+        <form class="hero-search" action="/manga" method="GET">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" name="search" placeholder="Tìm kiếm tên truyện, tác giả, thể loại..."
+                aria-label="Tìm kiếm truyện">
+            <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+    </div>
+    <div class="hero-pagination"><span class="current"></span><span></span><span></span><span></span>
+    </div>
+</section>
+
+<section class="genre-strip" aria-label="Thể loại nổi bật">
+    <a class="genre-chip" href="/client/manga?genre=all"><span class="genre-icon orange"><i
+                class="fa-solid fa-fire"></i></span>Tất cả</a>
+    <a class="genre-chip" href="/client/manga?genre=action"><span class="genre-icon coral"><i
+                class="fa-solid fa-bolt"></i></span>Hành động</a>
+    <a class="genre-chip" href="/client/manga?genre=adventure"><span class="genre-icon purple"><i
+                class="fa-solid fa-compass"></i></span>Phiêu lưu</a>
+    <a class="genre-chip" href="/client/manga?genre=romance"><span class="genre-icon pink"><i
+                class="fa-solid fa-heart"></i></span>Tình cảm</a>
+    <a class="genre-chip" href="/client/manga?genre=drama"><span class="genre-icon blue"><i
+                class="fa-solid fa-masks-theater"></i></span>Học đường</a>
+    <a class="genre-chip" href="/client/manga?genre=fantasy"><span class="genre-icon amber"><i
+                class="fa-solid fa-wand-sparkles"></i></span>Kỳ ảo</a>
+</section>
+
+<section class="manga-section">
+    <div class="section-heading">
+        <div>
+            <h2>Truyện đề xuất cho bạn</h2>
+            <p>Dựa trên những câu chuyện bạn có thể yêu thích</p>
+        </div>
+        <a class="see-all" href="/client/recommendations">Xem thêm <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="manga-grid">
+        <% const recommendedManga=[ { title: 'Bóng Tối Và Bình Minh' , chapter: '120' , genre: 'Hành động · Kỳ ảo' ,
+            score: '8.7' , image: 'photo-1578632767115-351590b8e6c2' }, { title: 'Hành Trình Vô Tận' , chapter: '86' ,
+            genre: 'Phiêu lưu · Drama' , score: '9.1' , image: 'photo-1614583225154-5fcapha1' }, {
+            title: 'Thế Giới Song Song' , chapter: '45' , genre: 'Kỳ ảo · Bí ẩn' , score: '8.5' ,
+            image: 'photo-1601850494422-3cf14624b0b3' }, { title: 'Lời Hứa Mùa Hạ' , chapter: '78' ,
+            genre: 'Tình cảm · Học đường' , score: '8.3' , image: 'photo-1518709268805-4e9042af9f23' }, {
+            title: 'Trận Động Tương Tác' , chapter: '32' , genre: 'Hành động · Kịch tính' , score: '8.9' ,
+            image: 'photo-1577083552431-6e5fd01aa342' } ]; %>
+            <% recommendedManga.forEach((manga, index)=> { %>
+                <article class="manga-card">
+                    <a class="cover-wrap" href="/client/manga/<%= index + 1 %>">
+                        <img src="https://images.unsplash.com/<%= manga.image %>?auto=format&fit=crop&w=500&q=80"
+                            alt="Bìa <%= manga.title %>" loading="lazy">
+                        <button class="favorite-button" type="button" aria-label="Thêm vào yêu thích"><i
+                                class="fa-regular fa-heart"></i></button>
+                    </a>
+                    <div class="manga-card-info">
+                        <a class="manga-title" href="/client/manga/<%= index + 1 %>">
+                            <%= manga.title %>
+                        </a>
+                        <div class="manga-meta"><span>
+                                <%= manga.genre %>
+                            </span></div>
+                        <div class="manga-bottom"><span>Chương <%= manga.chapter %></span><span class="rating"><i
+                                    class="fa-solid fa-star"></i>
+                                <%= manga.score %>
+                            </span></div>
+                    </div>
+                </article>
+                <% }); %>
+    </div>
+</section>
+
+<section class="manga-section">
+    <div class="section-heading">
+        <div>
+            <h2>Truyện phổ biến nhất</h2>
+            <p>Top 10 truyện được xếp hạng phổ biến trên MyAnimeList</p>
+        </div>
+
+        <a class="see-all" href="/client/explore">
+            Xem thêm
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="manga-grid update-grid">
+        <% if (mangas && mangas.length> 0) { %>
+            <% mangas.forEach((manga)=> { %>
+                <article class="manga-card update-card">
+                    <a class="cover-wrap" href="/client/manga/<%= manga.malId %>">
+                        <img src="<%= manga.imageUrl || '/images/manga-placeholder.png' %>" alt="Bìa <%= manga.title %>"
+                            loading="lazy">
+                    </a>
+
+                    <div class="manga-card-info">
+                        <a class="manga-title" href="/client/manga/<%= manga.malId %>">
+                            <%= manga.title %>
+                        </a>
+
+                        <div class="manga-meta">
+                            <%= manga.type || 'Manga' %>
+                                <% if (manga.authors) { %>
+                                    · <%= manga.authors %>
+                                        <% } %>
+                        </div>
+
+                        <div class="manga-bottom">
+                            <span>
+                                Chương <%= manga.chapters ?? '?' %>
+                            </span>
+
+                            <span class="rating">
+                                <i class="fa-solid fa-star"></i>
+                                <%= manga.score ?? 'N/A' %>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                <% }); %>
+                    <% } else { %>
+                        <p>Hiện chưa có truyện để hiển thị.</p>
+                        <% } %>
+    </div>
+</section>

@@ -1,7 +1,11 @@
 import express, { Express } from "express";
 import { getDashboardPage, getAdminUserPage, getAdminCommentPage, getAdminReportPage } from "src/controllers/admin/dashboard.controller";
 import { getAdminUserById, updateAdminUser, toggleAdminUserStatus, createAdminUser } from "src/controllers/admin/user.controller";
-import { showMangaList, showMangaDetail, showMangaForm, createManga, updateManga, deleteManga, showCreateMangaForm } from "src/controllers/admin/manga.controller";
+import { showMangaList, showAdminMangaDetail, showMangaForm, createManga, updateManga, deleteManga, showCreateMangaForm, showClientMangaDetail } from "src/controllers/admin/manga.controller";
+import { showDashboard, showMangaExplore } from "src/controllers/client/dashboard.controller";
+import { showMangaRanking } from "src/controllers/client/manga.ranking.controller";
+import { showAuthPage, register, login, logout } from "src/controllers/client/auth.controller";
+import { requireAuth } from "src/middleware/auth.middleware";
 
 const router = express.Router();
 
@@ -17,6 +21,7 @@ const webRoutes = (app: Express) => {
     router.patch("/admin/api/users/:id/status", toggleAdminUserStatus);
     router.post("/admin/api/users", createAdminUser);
 
+
     // Routes admin manga
 
     router.get("/admin/manga", showMangaList);
@@ -25,7 +30,19 @@ const webRoutes = (app: Express) => {
     router.get("/admin/manga/:malId/edit", showMangaForm);
     router.post("/admin/manga/:malId", updateManga);
     router.delete("/admin/manga/:malId", deleteManga);
-    router.get("/admin/manga/:malId", showMangaDetail);
+    router.get("/admin/manga/:malId", showAdminMangaDetail);
+
+    //client routes
+    router.get("/client", requireAuth, showDashboard);
+    router.get("/client/explore", showMangaExplore);
+    router.get("/client/manga/:malId", showClientMangaDetail);
+    router.get("/client/ranking", showMangaRanking);
+
+    // auth routes
+    router.get("/", showAuthPage);
+    router.post("/register", register);
+    router.post("/login", login);
+    router.post("/logout", logout);
 
     app.use("/", router);
 };

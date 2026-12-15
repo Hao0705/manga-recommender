@@ -1,0 +1,474 @@
+/* ===== Explore Page ===== */
+.explore-page {
+    color: #172554;
+    padding-bottom: 28px;
+}
+
+.explore-heading {
+    margin-bottom: 20px;
+}
+
+.explore-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #8b91ad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.explore-heading h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -.6px;
+}
+
+.explore-heading p {
+    margin: 7px 0 0;
+    color: #8792ad;
+    font-size: 12px;
+}
+
+/* Search */
+.explore-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 47px;
+    margin-bottom: 20px;
+    padding: 5px 6px 5px 15px;
+    background: #fff;
+    border: 1px solid #e4e9f5;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px #273f7808;
+}
+
+.explore-search>i {
+    color: #7f8ba9;
+}
+
+.explore-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #172554;
+    font-size: 12px;
+}
+
+.explore-search input::placeholder {
+    color: #a0a9bd;
+}
+
+.explore-search button,
+.apply-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #5140d9;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.explore-search button:hover,
+.apply-filter-btn:hover {
+    background: #3e30b7;
+}
+
+/* Filters */
+.explore-filter-panel {
+    display: grid;
+    grid-template-columns: 1.7fr .9fr .9fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.filter-group {
+    min-width: 0;
+    padding: 15px 13px;
+    background: #fff;
+    border: 1px solid #e5eaf5;
+    border-radius: 11px;
+}
+
+.filter-group h3 {
+    margin: 0 0 13px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.genre-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 7px;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: #71809f;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.filter-option input {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #5140d9;
+    cursor: pointer;
+}
+
+.filter-option span {
+    line-height: 1.4;
+}
+
+.filter-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.setting-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.setting-field label {
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.setting-field select {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid #e4e9f4;
+    border-radius: 7px;
+    outline-color: #a59bff;
+    background: #fff;
+    color: #63708e;
+    font-size: 10px;
+}
+
+.apply-filter-btn {
+    width: 100%;
+    min-height: 36px;
+    margin-top: auto;
+}
+
+/* Results */
+.explore-results {
+    min-width: 0;
+}
+
+.explore-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.explore-results-heading>div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.explore-results-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.results-count {
+    color: #8994ad;
+    font-size: 11px;
+}
+
+.clear-filter-btn {
+    padding: 7px 9px;
+    border: 0;
+    background: transparent;
+    color: #7e6ce7;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* Manga cards */
+.explore-manga-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.explore-manga-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e8edf6;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 4px 14px #243e7807;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.explore-manga-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px #243e7815;
+}
+
+.explore-cover {
+    position: relative;
+    display: block;
+    height: 155px;
+    overflow: hidden;
+    background: #edf0fa;
+}
+
+.explore-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s;
+}
+
+.explore-manga-card:hover .explore-cover img {
+    transform: scale(1.04);
+}
+
+.cover-type {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: #ffffffeb;
+    color: #5140d9;
+    font-size: 9px;
+    font-weight: 650;
+}
+
+.explore-favorite {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border: 1px solid #e9eaf2;
+    border-radius: 50%;
+    background: #ffffffed;
+    color: #f06591;
+    cursor: pointer;
+}
+
+.explore-favorite.is-favorite {
+    color: #ef477d;
+}
+
+.explore-card-info {
+    padding: 11px 10px;
+}
+
+.explore-manga-title {
+    display: -webkit-box;
+    overflow: hidden;
+    min-height: 30px;
+    color: #29385d;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.explore-manga-title:hover {
+    color: #5140d9;
+}
+
+.explore-manga-genres {
+    overflow: hidden;
+    margin: 7px 0 10px;
+    color: #8b96ae;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.explore-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    padding-top: 9px;
+    border-top: 1px solid #f0f2f8;
+    font-size: 9px;
+}
+
+.explore-score {
+    color: #ed9a24;
+    font-weight: 700;
+}
+
+.explore-score i {
+    margin-right: 3px;
+}
+
+.explore-votes {
+    color: #8994ad;
+}
+
+.explore-votes i {
+    margin-right: 3px;
+}
+
+/* Pagination */
+.explore-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 26px;
+}
+
+.explore-pagination button {
+    display: grid;
+    place-items: center;
+    min-width: 31px;
+    height: 31px;
+    padding: 0 8px;
+    border: 1px solid #e6eaf4;
+    border-radius: 7px;
+    background: #fff;
+    color: #74809b;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.explore-pagination button.active {
+    border-color: #5140d9;
+    background: #5140d9;
+    color: #fff;
+}
+
+.explore-pagination button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.explore-pagination>span {
+    color: #8994ad;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .explore-filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .explore-manga-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .explore-cover {
+        height: 170px;
+    }
+}
+
+@media (max-width: 650px) {
+    .explore-heading h1 {
+        font-size: 20px;
+    }
+
+    .explore-filter-panel {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .filter-group {
+        padding: 12px 10px;
+    }
+
+    .explore-manga-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .explore-cover {
+        height: 165px;
+    }
+
+    .explore-search button {
+        padding: 0 11px;
+    }
+
+    .clear-filter-btn {
+        font-size: 0;
+    }
+
+    .clear-filter-btn i {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .explore-filter-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-cover {
+        height: 145px;
+    }
+}
+
+.explore-pagination a {
+    display: grid;
+    place-items: center;
+    min-width: 31px;
+    height: 31px;
+    padding: 0 8px;
+    border: 1px solid #e6eaf4;
+    border-radius: 7px;
+    background: #fff;
+    color: #74809b;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.explore-pagination a.active {
+    border-color: #5140d9;
+    background: #5140d9;
+    color: #fff;
+}
+
+.explore-pagination a.disabled {
+    opacity: .4;
+    pointer-events: none;
+}

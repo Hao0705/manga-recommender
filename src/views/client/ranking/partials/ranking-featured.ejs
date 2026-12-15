@@ -1,0 +1,35 @@
+<section class="ranking-featured">
+    <% featuredManga.forEach((manga, index)=> { %>
+        <!-- Nội dung thẻ manga -->
+        <article class="featured-card featured-<%= index + 1 %>">
+            <span class="featured-position">
+                <%= index + 1 %>
+            </span>
+
+            <img src="<%= manga.imageUrl %>" alt="<%= manga.title %>" loading="lazy">
+
+            <div class="featured-info">
+                <h3>
+                    <%= manga.title %>
+                </h3>
+
+                <p>
+                    <%= manga.type || 'Chưa phân loại' %>
+                        ·
+                        <%= manga.status || 'Chưa cập nhật' %>
+                </p>
+
+                <div class="featured-score">
+                    <i class="fa-solid fa-star"></i>
+                    <%= manga.score==null ? 'N/A' : manga.score.toFixed(2) %>/10
+                </div>
+
+                <span class="featured-members">
+                    <i class="fa-solid fa-users"></i>
+                    <%= manga.members==null ? 'Chưa có dữ liệu' : BigInt(manga.members).toLocaleString('vi-VN') %>
+                        thành viên
+                </span>
+            </div>
+        </article>
+        <% }) %>
+</section>

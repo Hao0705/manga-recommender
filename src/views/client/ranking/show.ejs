@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manga Hub | Trang chủ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/client/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/client/css/ranking.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- dashboard -->
+        <%- include('../layout/sidenav.ejs') %>
+
+            <main class="main-content">
+                <!-- header -->
+                <%- include('../layout/header.ejs')%>
+
+                    <div class="page-content">
+                        <!-- content -->
+                        <section class="ranking-heading">
+                            <h1>Bảng xếp hạng manga</h1>
+                            <p>
+                                Khám phá những bộ truyện nổi bật nhất
+                                theo độ phổ biến và điểm đánh giá.
+                            </p>
+                        </section>
+
+                        <%- include('./partials/ranking-stats') %>
+                            <%- include('./partials/ranking-tabs') %>
+                                <%- include('./partials/ranking-featured') %>
+
+                                    <section class="ranking-content-grid">
+                                        <aside class="ranking-chart-panel">
+                                            <div class="ranking-content">
+                                                <%- include('./partials/ranking-filters') %>
+                                                    <%- include('./partials/ranking-table') %>
+                                            </div>
+                                        </aside>
+                                        <%- include('./partials/ranking-chart') %>
+                                    </section>
+
+                                    <!-- footer -->
+                                    <%- include('../layout/footer.ejs') %>
+                    </div>
+            </main>
+    </div>
+    <script src="/client/js/dashboard.js"></script>
+    <script src="/client/js/ranking.js" defer></script>
+</body>
+
+</html>

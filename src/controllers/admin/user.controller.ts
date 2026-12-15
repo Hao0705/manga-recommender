@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { Prisma } from "src/generated/prisma/client";
-import { getAdminUserByIdService, updateAdminUserService, toggleAdminUserStatusService, createAdminUserService } from "src/services/user.service";
+import { getAdminUserByIdService, updateAdminUserService, toggleAdminUserStatusService, 
+        createAdminUserService } from "src/services/user.service";
 
 // GET /admin/api/users/:id
 const getAdminUserById = async (req: Request, res: Response) => {

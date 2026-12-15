@@ -112,9 +112,25 @@ const createAdminUserService = async (data: {
     });
 };
 
+const getAllUsers = async () => {
+    try {
+        const results = await prisma.user.findMany({
+            orderBy: {
+                createdAt: "desc"
+            }
+        });
+
+        return results;
+    } catch (error) {
+        console.error("Error fetching users:", error);
+        return [];
+    }
+};
+
 export {
     getAdminUserByIdService,
     updateAdminUserService,
     toggleAdminUserStatusService,
-    createAdminUserService
+    createAdminUserService,
+    getAllUsers
 };

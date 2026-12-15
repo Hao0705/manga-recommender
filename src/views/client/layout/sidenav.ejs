@@ -1,0 +1,39 @@
+<aside class="sidebar">
+    <a class="brand" href="/client">
+        <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
+        <span>Manga <b>Hub</b></span>
+    </a>
+
+    <nav class="nav-group" aria-label="Điều hướng chính">
+        <a class="nav-item <%= currentPage === 'Trang chủ' ? 'active' : '' %>" href="/client"><i
+                class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+        <a class="nav-item <%= currentPage === 'Khám phá' ? 'active' : '' %>" href="/client/explore"><i
+                class="fa-solid fa-compass"></i><span>Khám phá</span></a>
+        <a class="nav-item <%= currentPage === 'Bảng xếp hạng' ? 'active' : '' %>" href="/client/ranking"><i
+                class="fa-solid fa-chart-simple"></i><span>Bảng xếp
+                hạng</span></a>
+        <a class="nav-item <%= currentPage === 'Gợi ý cho bạn' ? 'active' : '' %>" href="/client/recommendations"><i
+                class="fa-solid fa-wand-magic-sparkles"></i><span>Gợi ý
+                cho bạn</span></a>
+    </nav>
+
+    <div class="nav-caption">Cá nhân</div>
+    <nav class="nav-group" aria-label="Khu vực cá nhân">
+        <a class="nav-item <%= currentPage === 'Yêu thích' ? 'active' : '' %>" href="/client/favorites"><i
+                class="fa-regular fa-heart"></i><span>Yêu thích</span></a>
+        <a class="nav-item <%= currentPage === 'Lịch sử đọc' ? 'active' : '' %>" href="/client/history"><i
+                class="fa-solid fa-clock-rotate-left"></i><span>Lịch sử
+                đọc</span></a>
+        <a class="nav-item <%= currentPage === 'Hồ sơ' ? 'active' : '' %>" href="/client/profile"><i
+                class="fa-regular fa-user"></i><span>Hồ sơ</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-note">
+            <span class="note-icon"><i class="fa-solid fa-bookmark"></i></span>
+            <div><b>Thế giới truyện của bạn</b><small>Lưu lại những câu chuyện yêu thích.</small></div>
+        </div>
+        <a class="sidebar-help" href="/login"><i class="fa-regular fa-circle-question"></i> Đăng nhập để cá nhân
+            hóa</a>
+    </div>
+</aside>
