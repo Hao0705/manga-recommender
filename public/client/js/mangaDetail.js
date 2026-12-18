@@ -249,6 +249,34 @@
         });
     }
 
+    readMangaButton?.addEventListener("click", async () => {
+        const mangaId = readMangaButton.dataset.mangaId;
+
+        try {
+            const response = await fetch(
+                `/client/manga/${mangaId}/interaction`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        eventType: "VIEW"
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                console.error("Không thể ghi nhận hành vi:", result.message);
+            }
+
+        } catch (error) {
+            console.error("Lỗi khi ghi nhận hành vi:", error);
+        }
+    });
+
     // ---------- Favorite manga ----------
     const favoriteButton = document.getElementById('manga-favorite-btn');
 

@@ -109,10 +109,15 @@
 
                                     <!-- Actions -->
                                     <div class="manga-detail-actions">
-                                        <a class="manga-action-btn manga-action-primary" id="read-manga-btn" href="#manga-chapters">
-                                            <i class="fa-solid fa-book-open"></i>
-                                            Xem truyện
-                                        </a>
+<a
+    class="manga-action-btn manga-action-primary"
+    id="read-manga-btn"
+    data-manga-id="<%= manga.malId %>"
+    href="#manga-chapters"
+>
+    <i class="fa-solid fa-book-open"></i>
+    Xem truyện
+</a>
 
                                         <button type="button"
                                             class="manga-action-btn manga-action-secondary <%= isFavorite ? 'is-favorite' : '' %>"

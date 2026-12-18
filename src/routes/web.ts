@@ -8,6 +8,7 @@ import { showLoginRegisterPage, register, login, logout } from "src/controllers/
 import { requireAuth, requireAuthApi } from "src/middleware/auth.middleware";
 import { showProfilePage } from "src/controllers/client/dashboard.controller";
 import { toggleFavorite } from "src/controllers/client/favorite.controller";
+import { createInteraction } from "src/controllers/client/interaction.controller";
 
 const router = express.Router();
 
@@ -43,6 +44,7 @@ const webRoutes = (app: Express) => {
     router.get("/client/profile", requireAuth, showProfilePage);
     router.post("/client/favorites/:mangaId/toggle", requireAuthApi, toggleFavorite);
     router.get("/client/favorites/", requireAuthApi, showMangaFavorites);
+    router.post("/client/manga/:mangaId/interaction", requireAuthApi, createInteraction);
 
     // auth routes
     router.get("/auth", showLoginRegisterPage);
