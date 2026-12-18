@@ -22,7 +22,6 @@ model User {
 
     roleId             BigInt                 @default(1) @map("role_id")
     role               Role                   @relation(fields: [roleId], references: [id], onDelete: Restrict)
-    sessions           UserSession[]
     genrePreferences   UserGenrePreference[]
     interactions       UserMangaInteraction[]
     favorites          UserFavorite[]
@@ -43,24 +42,6 @@ model Role {
     @@map("roles")
 }
 
-// =========================
-// 2. USER SESSIONS
-// =========================
-
-model UserSession {
-    id             Int       @id @default(autoincrement())
-    userId         Int       @map("user_id")
-    startedAt      DateTime  @default(now()) @map("started_at") @db.DateTime(3)
-    endedAt        DateTime? @map("ended_at") @db.DateTime(3)
-    lastActivityAt DateTime  @default(now()) @map("last_activity_at") @db.DateTime(3)
-
-    user               User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
-    interactions       UserMangaInteraction[]
-    recommendationRuns RecommendationRun[]
-
-    @@index([userId])
-    @@map("user_sessions")
-}
 
 // =========================
 // 3. MANGA
@@ -182,18 +163,15 @@ model UserMangaInteraction {
     id        BigInt   @id @default(autoincrement())
     userId    Int      @map("user_id")
     mangaId   BigInt   @map("manga_id")
-    sessionId Int?     @map("session_id")
     eventType String   @map("event_type") @db.VarChar(40)
     createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
     metadata  Json?
 
     user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
     manga   Manga        @relation(fields: [mangaId], references: [malId], onDelete: Cascade)
-    session UserSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
 
     @@index([userId])
     @@index([mangaId])
-    @@index([sessionId])
     @@index([userId, eventType, createdAt])
     @@map("user_manga_interactions")
 }
@@ -263,17 +241,14 @@ model MangaComment {
 model RecommendationRun {
     id            Int      @id @default(autoincrement())
     userId        Int      @map("user_id")
-    sessionId     Int?     @map("session_id")
     triggerType   String   @map("trigger_type") @db.VarChar(40)
     createdAt     DateTime @default(now()) @map("created_at") @db.DateTime(3)
     inputSnapshot Json     @map("input_snapshot")
 
     user    User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-    session UserSession?         @relation(fields: [sessionId], references: [id], onDelete: SetNull)
     items   RecommendationItem[]
 
     @@index([userId, createdAt])
-    @@index([sessionId])
     @@map("recommendation_runs")
 }
 
