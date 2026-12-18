@@ -1,0 +1,141 @@
+
+<%
+    const favoriteList = Array.isArray(favorites) ? favorites : [];
+%>
+
+<section class="favorite-section">
+
+    <!-- Heading -->
+    <div class="favorite-heading">
+        <h2>
+            Truyện yêu thích
+            <span class="favorite-total">(<%= favoriteList.length %>)</span>
+        </h2>
+    </div>
+
+    <% if (favoriteList.length > 0) { %>
+
+        <!-- Favorite manga grid -->
+        <div class="favorite-grid">
+
+            <% favoriteList.forEach((favorite) => {
+                const manga = favorite.manga;
+
+                const genres = manga.genreNames || [];
+                const genreLabel = genres.length > 0
+                    ? genres.slice(0, 2).join(' · ')
+                    : (manga.type || 'Chưa phân loại');
+
+                const chapterLabel = manga.chapters != null
+                    ? `Chương ${manga.chapters}`
+                    : 'Chưa cập nhật chương';
+
+                const scoreLabel = manga.score != null
+                    ? Number(manga.score).toFixed(1)
+                    : 'Chưa có điểm';
+
+                const mangaId = String(manga.malId);
+            %>
+
+                <article class="favorite-card">
+
+                    <!-- Manga image -->
+                    <div class="favorite-card-image">
+
+                        <a
+                            href="/client/manga/<%= mangaId %>"
+                            class="favorite-image-link"
+                            aria-label="Xem chi tiết <%= manga.title %>"
+                        >
+                            <img
+                                src="<%= manga.imageUrl %>"
+                                alt="<%= manga.title %>"
+                                loading="lazy"
+                            >
+                        </a>
+
+                        <!-- Remove favorite -->
+                        <button
+                            type="button"
+                            class="favorite-button is-favorite"
+                            data-manga-id="<%= mangaId %>"
+                            aria-label="Xóa khỏi yêu thích"
+                            title="Bỏ yêu thích"
+                        >
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Manga information -->
+                    <div class="favorite-card-content">
+
+                        <a
+                            href="/client/manga/<%= mangaId %>"
+                            class="favorite-card-title"
+                            title="<%= manga.title %>"
+                        >
+                            <%= manga.title %>
+                        </a>
+
+                        <div class="favorite-card-meta">
+
+                            <span class="favorite-chapters">
+                                <%= chapterLabel %>
+                            </span>
+
+                            <span class="favorite-meta-divider">·</span>
+
+                            <span class="favorite-genres" title="<%= genreLabel %>">
+                                <%= genreLabel %>
+                            </span>
+
+                        </div>
+
+                        <!-- Manga score -->
+                        <div class="favorite-card-score">
+
+                            <% if (manga.score != null) { %>
+                                <i class="fa-solid fa-star"></i>
+                                <span><%= scoreLabel %></span>
+                            <% } else { %>
+                                <i class="fa-regular fa-star"></i>
+                                <span><%= scoreLabel %></span>
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            <% }); %>
+
+        </div>
+
+    <% } else { %>
+
+        <!-- Empty state -->
+        <div class="favorite-empty">
+
+            <div class="favorite-empty-icon">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+            <h3>Chưa có truyện yêu thích</h3>
+
+            <p>
+                Bạn chưa thêm bộ truyện nào vào danh sách yêu thích.
+                Hãy khám phá và lưu lại những bộ truyện mà bạn quan tâm nhé!
+            </p>
+
+            <a href="/client/explore" class="favorite-explore-btn">
+                <i class="fa-solid fa-compass"></i>
+                Khám phá truyện
+            </a>
+
+        </div>
+
+    <% } %>
+
+</section>

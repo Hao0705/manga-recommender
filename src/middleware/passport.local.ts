@@ -1,8 +1,7 @@
-
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { loginService } from "src/services/auth.service";
-import prisma from "src/config/prisma";
+import { getAdminUserByIdService } from "src/services/user.service";
 
 // Cấu hình Passport Local Strategy
 const configPassportLocal = () => {
@@ -54,23 +53,11 @@ const configPassportLocal = () => {
         done(null, user.id);
     });
 
-    // Khôi phục thông tin user từ session
+    // Khôi phục thông tin user từ session, luu thong tin nguoi dung vao req.user
     passport.deserializeUser(async (id: number, done) => {
 
         try {
-            const user = await prisma.user.findUnique({
-                where: {
-                    id
-                },
-                select: {
-                    id: true,
-                    username: true,
-                    email: true,
-                    displayName: true,
-                    roleId: true,
-                    isActive: true
-                }
-            });
+            const user = await getAdminUserByIdService(id);
 
             // Tài khoản không tồn tại hoặc đã bị khóa
             if (!user || !user.isActive) {

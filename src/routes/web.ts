@@ -1,11 +1,13 @@
 import express, { Express } from "express";
 import { getDashboardPage, getAdminUserPage, getAdminCommentPage, getAdminReportPage } from "src/controllers/admin/dashboard.controller";
 import { getAdminUserById, updateAdminUser, toggleAdminUserStatus, createAdminUser } from "src/controllers/admin/user.controller";
-import { showMangaList, showAdminMangaDetail, showMangaForm, createManga, updateManga, deleteManga, showCreateMangaForm, showClientMangaDetail } from "src/controllers/admin/manga.controller";
+import { showMangaList, showAdminMangaDetail, showMangaForm, createManga, updateManga, deleteManga, showCreateMangaForm, showClientMangaDetail, showMangaFavorites } from "src/controllers/admin/manga.controller";
 import { showDashboard, showMangaExplore } from "src/controllers/client/dashboard.controller";
 import { showMangaRanking } from "src/controllers/client/manga.ranking.controller";
-import { showAuthPage, register, login, logout } from "src/controllers/client/auth.controller";
-import { requireAuth } from "src/middleware/auth.middleware";
+import { showLoginRegisterPage, register, login, logout } from "src/controllers/client/auth.controller";
+import { requireAuth, requireAuthApi } from "src/middleware/auth.middleware";
+import { showProfilePage } from "src/controllers/client/dashboard.controller";
+import { toggleFavorite } from "src/controllers/client/favorite.controller";
 
 const router = express.Router();
 
@@ -33,13 +35,17 @@ const webRoutes = (app: Express) => {
     router.get("/admin/manga/:malId", showAdminMangaDetail);
 
     //client routes
+    router.get("/", showDashboard);
     router.get("/client", requireAuth, showDashboard);
     router.get("/client/explore", showMangaExplore);
     router.get("/client/manga/:malId", showClientMangaDetail);
     router.get("/client/ranking", showMangaRanking);
+    router.get("/client/profile", requireAuth, showProfilePage);
+    router.post("/client/favorites/:mangaId/toggle", requireAuthApi, toggleFavorite);
+    router.get("/client/favorites/", requireAuthApi, showMangaFavorites);
 
     // auth routes
-    router.get("/", showAuthPage);
+    router.get("/auth", showLoginRegisterPage);
     router.post("/register", register);
     router.post("/login", login);
     router.post("/logout", logout);

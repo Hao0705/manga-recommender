@@ -1,6 +1,8 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import * as mangaService from "src/services/manga.service";
 import { validateMangaInput } from "src/validators/manga.validator";
+import { prepareMangaDetailData, formatNumber } from "src/helpers/mangaDetail.helper";
+import { getFavoriteListService } from "src/services/favorite.service";
 
 // GET /admin/manga
 // Hiển thị danh sách manga, tìm kiếm, lọc, phân trang và thống kê.
@@ -436,6 +438,7 @@ const deleteManga = async (
     }
 };
 
+
 const showClientMangaDetail = async (
     req: Request,
     res: Response
@@ -456,6 +459,15 @@ const showClientMangaDetail = async (
 
         if (!manga) {
             return res.status(404).send("Không tìm thấy manga.");
+        }
+
+        // Kiểm tra xem người dùng đã đăng nhập và có yêu thích manga này không.
+        let isFavorite = false;
+        if (req.user) {
+            isFavorite = await mangaService.checkUserFavorite(
+                req.user.id,
+                manga.malId
+            );
         }
 
         const serializedManga = {
@@ -483,10 +495,19 @@ const showClientMangaDetail = async (
             mangaThemes: undefined,
         };
 
+        // Chuẩn bị dữ liệu hiển thị cho View
+        const viewData = prepareMangaDetailData(serializedManga);
+
+        // Render giao diện
         return res.render("client/manga/show.ejs", {
             title: serializedManga.title,
             currentPage: "Khám phá",
+
+            ...viewData,
+
             manga: serializedManga,
+            formatNumber,
+            isFavorite,
         });
     } catch (error) {
         console.error("showClientMangaDetail error:", error);
@@ -494,6 +515,27 @@ const showClientMangaDetail = async (
         return res
             .status(500)
             .send("Không thể tải chi tiết manga.");
+    }
+};
+
+const showMangaFavorites = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const userId = req.user!.id;
+
+        // Lấy danh sách truyện yêu thích
+        const favorites = await getFavoriteListService(userId);
+
+        return res.render('client/favorites/show', {
+            favorites,
+            currentPage: 'Truyện yêu thích'
+        });
+
+    } catch (error) {
+        next(error);
     }
 };
 
@@ -505,6 +547,7 @@ export {
     createManga,
     updateManga,
     deleteManga,
-    showCreateMangaForm
+    showCreateMangaForm,
+    showMangaFavorites,
 };
 

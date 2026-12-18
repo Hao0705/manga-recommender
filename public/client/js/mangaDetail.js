@@ -236,35 +236,79 @@
         });
     });
 
-        // ---------- Favorite manga ----------
+    // ---------- Scroll to manga community ----------
+    const readMangaButton = document.getElementById('read-manga-btn');
+    const mangaCommunity = document.getElementById('manga-community');
+
+    if (readMangaButton && mangaCommunity) {
+        readMangaButton.addEventListener('click', () => {
+            mangaCommunity.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+    }
+
+    // ---------- Favorite manga ----------
     const favoriteButton = document.getElementById('manga-favorite-btn');
 
     if (favoriteButton) {
-        favoriteButton.addEventListener('click', () => {
-            const isFavorite =
-                favoriteButton.getAttribute('aria-pressed') === 'true';
+        favoriteButton.addEventListener('click', async () => {
 
-            const nextFavoriteState = !isFavorite;
+            const mangaId = favoriteButton.dataset.mangaId;
+            if (!mangaId) return;
 
-            favoriteButton.setAttribute(
-                'aria-pressed',
-                String(nextFavoriteState)
-            );
+            try {
+                favoriteButton.disabled = true;
 
-            favoriteButton.classList.toggle(
-                'is-favorite',
-                nextFavoriteState
-            );
+                const response = await fetch(
+                    `/client/favorites/${mangaId}/toggle`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    }
+                );
 
-            favoriteButton.innerHTML = nextFavoriteState
-                ? '<i class="fa-solid fa-heart"></i><span>Đã yêu thích</span>'
-                : '<i class="fa-regular fa-heart"></i><span>Yêu thích</span>';
+                const result = await response.json();
+
+                console.log('HTTP Status:', response.status);
+                console.log('Response OK:', response.ok);
+                console.log('Server result:', result);
+                console.log('Result success:', result.success);
+                if (!response.ok || !result.success) {
+                    alert(result.message || 'Không thể cập nhật yêu thích.');
+                    return;
+                }
+
+                const isFavorite = result.isFavorite;
+
+                favoriteButton.setAttribute(
+                    'aria-pressed',
+                    String(isFavorite)
+                );
+
+                favoriteButton.classList.toggle(
+                    'is-favorite',
+                    isFavorite
+                );
+
+                favoriteButton.innerHTML = isFavorite
+                    ? '<i class="fa-solid fa-heart"></i><span>Đã yêu thích</span>'
+                    : '<i class="fa-regular fa-heart"></i><span>Yêu thích</span>';
+
+            } catch (error) {
+                console.error('Favorite error:', error);
+                alert('Đã xảy ra lỗi khi cập nhật yêu thích. 1');
+            } finally {
+                favoriteButton.disabled = false;
+            }
         });
     }
 
     // ---------- Share manga ----------
     const shareButton = document.getElementById('manga-share-btn');
-
     if (shareButton) {
         shareButton.addEventListener('click', async () => {
             try {

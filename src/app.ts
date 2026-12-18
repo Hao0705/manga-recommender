@@ -1,3 +1,4 @@
+
 import express from 'express';
 import dotenv from "dotenv";
 import path from 'path';
@@ -7,33 +8,35 @@ import session from "express-session";
 import passport from "passport";
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 import prisma from "src/config/prisma";
+import { setFormatDateLocals, setUserLocals, setAvatarLocals } from 'src/middleware/auth.middleware';
 
-dotenv.config()
+dotenv.config();
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Cấu hình EJS
+// 1. Cấu hình EJS
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// config req.body
+// 2. Cấu hình request body
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// config static files
+// 3. Cấu hình static files
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// Cấu hình Passport Local Strategy
+// 4. Cấu hình Passport Local Strategy
 configPassportLocal();
 
-// Cấu hình Session
-
+// 5. Cấu hình Session
 app.use(
     session({
         secret: process.env.SESSION_SECRET!,
         resave: false,
         saveUninitialized: false,
 
+        // Lưu session vào MySQL thông qua Prisma
         store: new PrismaSessionStore(
             prisma,
             {
@@ -42,6 +45,7 @@ app.use(
             }
         ),
 
+        // Cấu hình cookie
         cookie: {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
@@ -50,16 +54,21 @@ app.use(
     })
 );
 
-// Khởi tạo Passport
+// 6. Khởi tạo Passport
 app.use(passport.initialize());
 
-// Kết nối Passport với Session
+// 7. Kết nối Passport với Session
 app.use(passport.session());
 
-// Sử dụng các routes được khai báo trong web.ts
+// 8. Thiết lập các biến locals
+app.use(setFormatDateLocals);
+app.use(setAvatarLocals);
+app.use(setUserLocals);
+
+// 9. Khai báo các routes
 webRoutes(app);
 
+// 10. Khởi chạy server
 app.listen(PORT, () => {
-    console.log(`Server is running on port 123 ${PORT}`);
+    console.log(`Server is running on port ${PORT}`);
 });
-

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getMangaListAdmin, getMangaListUser } from "src/services/manga.service";
+import { getMangaListAdmin, getMangaListUser, getFavoriteMangaIdsService } from "src/services/manga.service";
 
 const showDashboard = async (req: Request, res: Response) => {
     try {
@@ -11,11 +11,16 @@ const showDashboard = async (req: Request, res: Response) => {
             page: 1,
             limit: 10,
         });
+        const userId = req.user?.id;
 
+        const favoriteMangaIds = userId
+            ? await getFavoriteMangaIdsService(userId)
+            : [];
         res.render('client/dashboard/show', {
             title: 'Dashboard',
             mangas: mangas.mangas,
             currentPage: 'Trang chủ',
+            favoriteMangaIds,
         });
     } catch (error) {
         console.error("showDashboard error:", error);
@@ -60,6 +65,12 @@ const showMangaExplore = async (req: Request, res: Response) => {
             limit: 15,
         });
 
+                const userId = req.user?.id;
+
+        const favoriteMangaIds = userId
+            ? await getFavoriteMangaIdsService(userId)
+            : [];
+
         res.render("client/explore/show", {
             title: "Khám phá truyện",
             currentPage: "Khám phá",
@@ -74,11 +85,18 @@ const showMangaExplore = async (req: Request, res: Response) => {
             total: result.total,
             totalPages: result.totalPages,
             currentResultPage: result.page,
+            favoriteMangaIds,
         });
     } catch (error) {
         console.error("showExplore error:", error);
         res.status(500).send("Không thể tải danh sách truyện.");
     }
 };
+const showProfilePage = (req: Request, res: Response) => {
+    res.render("client/profile/show", {
+        title: "Trang cá nhân",
+        currentPage: "Trang cá nhân",
+    });
+}
 
-export { showDashboard, showMangaExplore};
+export { showDashboard, showMangaExplore, showProfilePage };

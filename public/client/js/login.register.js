@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const tabs = document.querySelectorAll("[data-tab]");
     const loginForm = document.getElementById("loginForm");
@@ -191,4 +190,5 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 1200);
         }
     });
+
 });

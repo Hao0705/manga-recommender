@@ -4,8 +4,8 @@ import passport from "passport";
 import { registerSchema, loginSchema } from "src/validators/auth.validator";
 import { registerService } from "src/services/auth.service";
 
-// Render giao diện đăng nhập / đăng ký
-export const showAuthPage = (req: Request, res: Response) => {
+// Render giao diện đăng nhập và đăng ký
+export const showLoginRegisterPage = (req: Request, res: Response) => {
     return res.render("client/auth/login.register.ejs");
 };
 
@@ -97,7 +97,9 @@ export const login = (
                 if (loginError) {
                     return next(loginError);
                 }
-
+                const redirect = user.roleId === 2n
+                    ? "/admin"
+                    : "/client";
                 const rememberMe = result.data.rememberMe;
 
                 req.session.cookie.maxAge = rememberMe
@@ -107,7 +109,7 @@ export const login = (
                 return res.status(200).json({
                     success: true,
                     message: "Đăng nhập thành công!",
-                    redirect: "/client",
+                    redirect: redirect,
                     data: {
                         id: user.id,
                         username: user.username,
@@ -147,7 +149,7 @@ export const logout = (
             return res.status(200).json({
                 success: true,
                 message: "Đăng xuất thành công!",
-                redirect: "/"
+                redirect: "/auth"
             });
         });
     });

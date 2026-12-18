@@ -1,99 +1,55 @@
+<% const selectedSearch=typeof search !=='undefined' ? search : '' ; const statusValue=typeof selectedStatus
+    !=='undefined' ? selectedStatus : '' ; const typeValue=typeof selectedType !=='undefined' ? selectedType : '' ;
+    const sortValue=typeof selectedSort !=='undefined' ? selectedSort : 'popularity' ; const chaptersValue=typeof
+    selectedChapters !=='undefined' ? selectedChapters : '' ; const genresValue=Array.isArray(selectedGenres) ?
+    selectedGenres : []; const mangaList=Array.isArray(mangas) ? mangas : []; const resultTotal=Number(total) || 0;
+    const pageCount=Number(totalPages) || 0; const activePage=Number(currentResultPage) || 1; const genres=[ {
+    value: 'Action' , label: 'Hành động' }, { value: 'Adventure' , label: 'Phiêu lưu' }, { value: 'Avant Garde' ,
+    label: 'Tiên phong nghệ thuật' }, { value: 'Comedy' , label: 'Hài hước' }, { value: 'Drama' , label: 'Chính kịch' },
+    { value: 'Fantasy' , label: 'Kỳ ảo' }, { value: 'Girls Love' , label: 'Bách hợp' }, { value: 'Gourmet' ,
+    label: 'Ẩm thực' }, { value: 'Horror' , label: 'Kinh dị' }, { value: 'Mystery' , label: 'Bí ẩn' }, {
+    value: 'Romance' , label: 'Lãng mạn' }, { value: 'Sci-Fi' , label: 'Khoa học viễn tưởng' }, { value: 'Slice of Life'
+    , label: 'Đời thường' }, { value: 'Sports' , label: 'Thể thao' }, ]; const statuses=[ { value: '' , label: 'Tất cả'
+    }, { value: 'Publishing' , label: 'Đang phát hành' }, { value: 'Finished' , label: 'Đã hoàn thành' }, {
+    value: 'On Hiatus' , label: 'Tạm ngừng' }, { value: 'Discontinued' , label: 'Đã ngừng' } ]; const
+    types=['Manga', 'Manhwa' , 'Manhua' , 'Novel' , 'One-shot' ]; const sortOptions=[ { value: 'popularity' ,
+    label: 'Phổ biến nhất' }, { value: 'score' , label: 'Điểm đánh giá cao' }, { value: 'title' , label: 'Tên A-Z' }, {
+    value: 'newest' , label: 'Mới nhất' }, { value: 'rank' , label: 'Xếp hạng cao' } ]; const chapterOptions=[ {
+    value: '' , label: 'Tất cả' }, { value: '1-50' , label: '1-50 chương' }, { value: '51-100' , label: '51-100 chương'
+    }, { value: '101-200' , label: '101-200 chương' }, { value: '200+' , label: 'Trên 200 chương' } ]; const
+    paginationUrl=(page)=> {
+    const params = new URLSearchParams();
 
-<%
-    const selectedSearch = typeof search !== 'undefined' ? search : '';
-    const statusValue = typeof selectedStatus !== 'undefined' ? selectedStatus : '';
-    const typeValue = typeof selectedType !== 'undefined' ? selectedType : '';
-    const sortValue = typeof selectedSort !== 'undefined' ? selectedSort : 'popularity';
-    const chaptersValue = typeof selectedChapters !== 'undefined' ? selectedChapters : '';
+    if (selectedSearch) params.set('search', selectedSearch);
+    if (statusValue) params.set('status', statusValue);
+    if (typeValue) params.set('type', typeValue);
+    if (sortValue) params.set('sort', sortValue);
+    if (chaptersValue) params.set('chapters', chaptersValue);
 
-    const genresValue = Array.isArray(selectedGenres) ? selectedGenres : [];
-    const mangaList = Array.isArray(mangas) ? mangas : [];
+    genresValue.forEach((genre) => {
+    params.append('genre', genre);
+    });
 
-    const resultTotal = Number(total) || 0;
-    const pageCount = Number(totalPages) || 0;
-    const activePage = Number(currentResultPage) || 1;
+    params.set('page', String(page));
 
-    const genres = [
-        { value: 'Action', label: 'Hành động' },
-        { value: 'Adventure', label: 'Phiêu lưu' },
-        { value: 'Avant Garde', label: 'Tiên phong nghệ thuật' },
-        { value: 'Comedy', label: 'Hài hước' },
-        { value: 'Drama', label: 'Chính kịch' },
-        { value: 'Fantasy', label: 'Kỳ ảo' },
-        { value: 'Girls Love', label: 'Bách hợp' },
-        { value: 'Gourmet', label: 'Ẩm thực' },
-
-        { value: 'Horror', label: 'Kinh dị' },
-        { value: 'Mystery', label: 'Bí ẩn' },
-        { value: 'Romance', label: 'Lãng mạn' },
-        { value: 'Sci-Fi', label: 'Khoa học viễn tưởng' },
-        { value: 'Slice of Life', label: 'Đời thường' },
-        { value: 'Sports', label: 'Thể thao' },
-    ];
-
-    const statuses = [
-        { value: '', label: 'Tất cả' },
-        { value: 'Publishing', label: 'Đang phát hành' },
-        { value: 'Finished', label: 'Đã hoàn thành' },
-        { value: 'On Hiatus', label: 'Tạm ngừng' },
-        { value: 'Discontinued', label: 'Đã ngừng' }
-    ];
-
-    const types = ['Manga', 'Manhwa', 'Manhua', 'Novel', 'One-shot'];
-
-    const sortOptions = [
-        { value: 'popularity', label: 'Phổ biến nhất' },
-        { value: 'score', label: 'Điểm đánh giá cao' },
-        { value: 'title', label: 'Tên A-Z' },
-        { value: 'newest', label: 'Mới nhất' },
-        { value: 'rank', label: 'Xếp hạng cao' }
-    ];
-
-    const chapterOptions = [
-        { value: '', label: 'Tất cả' },
-        { value: '1-50', label: '1-50 chương' },
-        { value: '51-100', label: '51-100 chương' },
-        { value: '101-200', label: '101-200 chương' },
-        { value: '200+', label: 'Trên 200 chương' }
-    ];
-
-    const paginationUrl = (page) => {
-        const params = new URLSearchParams();
-
-        if (selectedSearch) params.set('search', selectedSearch);
-        if (statusValue) params.set('status', statusValue);
-        if (typeValue) params.set('type', typeValue);
-        if (sortValue) params.set('sort', sortValue);
-        if (chaptersValue) params.set('chapters', chaptersValue);
-
-        genresValue.forEach((genre) => {
-            params.append('genre', genre);
-        });
-
-        params.set('page', String(page));
-
-        return '/client/explore?' + params.toString();
+    return '/client/explore?' + params.toString();
     };
 
     const paginationPages = [];
 
     if (pageCount > 0) {
-        paginationPages.push(1);
+    paginationPages.push(1);
 
-        const startPage = Math.max(2, activePage - 2);
-        const endPage = Math.min(pageCount - 1, activePage + 2);
+    const startPage = Math.max(2, activePage - 2);
+    const endPage = Math.min(pageCount - 1, activePage + 2);
 
-        for (let page = startPage; page <= endPage; page++) {
-            paginationPages.push(page);
+    for (let page = startPage; page <= endPage; page++) { paginationPages.push(page); } if (pageCount> 1) {
+        paginationPages.push(pageCount);
+        }
         }
 
-        if (pageCount > 1) {
-            paginationPages.push(pageCount);
-        }
-    }
-
-    const uniquePages = [...new Set(paginationPages)];
-%>
+        const uniquePages = [...new Set(paginationPages)];
+        %>
         <section class="explore-page">
 
             <!-- Page heading -->
@@ -260,9 +216,12 @@
                                         </span>
                                     </a>
 
-                                    <button type="button" class="explore-favorite" aria-label="Thêm vào yêu thích"
-                                        aria-pressed="false">
-                                        <i class="fa-regular fa-heart"></i>
+                                    <button
+                                        class="favorite-button <%= (favoriteMangaIds || []).includes(String(manga.malId)) ? 'is-favorite' : '' %>"
+                                        type="button" data-manga-id="<%= manga.malId %>"
+                                        aria-label="Thêm vào yêu thích">
+                                        <i
+                                            class="<%= (favoriteMangaIds || []).includes(String(manga.malId))? 'fa-solid fa-heart': 'fa-regular fa-heart' %>"></i>
                                     </button>
 
                                     <div class="explore-card-info">

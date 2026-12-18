@@ -54,9 +54,13 @@
                     <a class="cover-wrap" href="/client/manga/<%= index + 1 %>">
                         <img src="https://images.unsplash.com/<%= manga.image %>?auto=format&fit=crop&w=500&q=80"
                             alt="Bìa <%= manga.title %>" loading="lazy">
-                        <button class="favorite-button" type="button" aria-label="Thêm vào yêu thích"><i
-                                class="fa-regular fa-heart"></i></button>
                     </a>
+                    <button
+                        class="favorite-button <%= (favoriteMangaIds || []).includes(String(manga.malId)) ? 'is-favorite' : '' %>"
+                        type="button" data-manga-id="<%= manga.malId %>" aria-label="Thêm vào yêu thích">
+                        <i
+                            class="<%= (favoriteMangaIds || []).includes(String(manga.malId))? 'fa-solid fa-heart': 'fa-regular fa-heart' %>"></i>
+                    </button>
                     <div class="manga-card-info">
                         <a class="manga-title" href="/client/manga/<%= index + 1 %>">
                             <%= manga.title %>
@@ -95,6 +99,13 @@
                         <img src="<%= manga.imageUrl || '/images/manga-placeholder.png' %>" alt="Bìa <%= manga.title %>"
                             loading="lazy">
                     </a>
+
+                    <button
+                        class="favorite-button <%= (favoriteMangaIds || []).includes(String(manga.malId)) ? 'is-favorite' : '' %>"
+                        type="button" data-manga-id="<%= manga.malId %>" aria-label="Thêm vào yêu thích">
+                        <i
+                            class="<%= (favoriteMangaIds || []).includes(String(manga.malId))? 'fa-solid fa-heart': 'fa-regular fa-heart' %>"></i>
+                    </button>
 
                     <div class="manga-card-info">
                         <a class="manga-title" href="/client/manga/<%= manga.malId %>">

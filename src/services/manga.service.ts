@@ -442,3 +442,38 @@ export const deleteManga = async (malId: bigint) => {
         where: { malId },
     });
 };
+
+// Lấy danh sách ID truyện người dùng đã yêu thích
+export const getFavoriteMangaIdsService = async (
+    userId: number
+): Promise<string[]> => {
+
+    const favorites = await prisma.userFavorite.findMany({
+        where: {
+            userId
+        },
+        select: {
+            mangaId: true
+        }
+    });
+
+    // Chuyển BigInt thành String để sử dụng trong EJS
+    return favorites.map(favorite => favorite.mangaId.toString());
+};
+// Kiểm tra xem người dùng đã yêu thích truyện chưa
+export const checkUserFavorite = async (
+    userId: number,
+    mangaId: bigint
+): Promise<boolean> => {
+    const favorite = await prisma.userFavorite.findUnique({
+        where: {
+            userId_mangaId: {
+                userId,
+                mangaId
+            }
+        }
+    });
+
+    return Boolean(favorite);
+};
+
