@@ -1155,12 +1155,15 @@ button {
 }
 
 .community-item-content {
+    display: block;
+    width: 100%;
     margin: 9px 0;
     color: #606980;
     font-size: 13px;
     line-height: 1.8;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+    text-align: left;
 }
 
 .community-like-btn {
@@ -1353,4 +1356,16 @@ button {
     background: linear-gradient(90deg, #654bd0, #5039bb);
     color: #fff;
     cursor: pointer;
+}
+
+#comment-list .community-item .community-item-body {
+    flex: 1;
+    min-width: 0;
+    text-align: left !important;
+}
+
+#comment-list .community-item .community-item-content {
+    display: block;
+    width: 100%;
+    text-align: left !important;
 }

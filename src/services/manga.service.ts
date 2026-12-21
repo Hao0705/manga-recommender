@@ -1,5 +1,6 @@
 import prisma from "src/config/prisma";
 
+// Lấy danh sách truyện cho admin với các bộ lọc và phân trang
 export const getMangaListAdmin = async ({
     search,
     status,
@@ -97,7 +98,7 @@ export const getMangaListAdmin = async ({
     };
 };
 
-
+// Lấy danh sách truyện cho người dùng với các bộ lọc và phân trang
 export const getMangaListUser = async ({
     search = "",
     status = "",
@@ -243,8 +244,7 @@ export const getMangaListUser = async ({
     };
 };
 
-
-
+// Lấy thông tin manga và các Genre, Theme đang liên kết
 export const getMangaById = async (malId: bigint) => {
     return prisma.manga.findUnique({
         where: { malId },
@@ -272,7 +272,6 @@ export const getMangaById = async (malId: bigint) => {
         },
     });
 };
-
 
 // Lấy thông tin manga và các Genre, Theme đang liên kết
 export const getMangaForEdit = async (malId: bigint) => {
@@ -329,6 +328,7 @@ export const getAllThemes = async () => {
     });
 };
 
+// Tạo truyện mới
 export const createManga = async (data: UpdateMangaData) => {
     const {
         genreIds,
@@ -386,6 +386,7 @@ type UpdateMangaData = {
     themeIds: bigint[];
 };
 
+// Cập nhật thông tin truyện
 export const updateManga = async (
     malId: bigint,
     data: UpdateMangaData
@@ -437,6 +438,7 @@ export const updateManga = async (
     });
 };
 
+// Xóa truyện
 export const deleteManga = async (malId: bigint) => {
     return prisma.manga.delete({
         where: { malId },
@@ -460,6 +462,7 @@ export const getFavoriteMangaIdsService = async (
     // Chuyển BigInt thành String để sử dụng trong EJS
     return favorites.map(favorite => favorite.mangaId.toString());
 };
+
 // Kiểm tra xem người dùng đã yêu thích truyện chưa
 export const checkUserFavorite = async (
     userId: number,
@@ -476,4 +479,3 @@ export const checkUserFavorite = async (
 
     return Boolean(favorite);
 };
-

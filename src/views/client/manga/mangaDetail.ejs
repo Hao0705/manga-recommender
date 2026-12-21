@@ -109,15 +109,11 @@
 
                                     <!-- Actions -->
                                     <div class="manga-detail-actions">
-<a
-    class="manga-action-btn manga-action-primary"
-    id="read-manga-btn"
-    data-manga-id="<%= manga.malId %>"
-    href="#manga-chapters"
->
-    <i class="fa-solid fa-book-open"></i>
-    Xem truyện
-</a>
+                                        <a class="manga-action-btn manga-action-primary" id="read-manga-btn"
+                                            data-manga-id="<%= manga.malId %>" href="#manga-chapters">
+                                            <i class="fa-solid fa-book-open"></i>
+                                            Xem truyện
+                                        </a>
 
                                         <button type="button"
                                             class="manga-action-btn manga-action-secondary <%= isFavorite ? 'is-favorite' : '' %>"
@@ -252,73 +248,36 @@
 
                         </div>
                     </section>
-
-                    <!-- Chapters -->
-
-
 <%
     // Dữ liệu chương minh họa
     const demoChapters = [
-        { number: 128, date: '12/05/2025' },
-        { number: 127, date: '06/05/2025' },
-        { number: 126, date: '29/04/2025' },
-        { number: 125, date: '22/04/2025' },
-        { number: 124, date: '15/04/2025' },
-        { number: 123, date: '08/04/2025' }
-    ];
-
-    // Dữ liệu bình luận minh họa
-    const demoComments = [
         {
-            name: 'Nguyễn Minh Anh',
-            initial: 'A',
-            date: '2 giờ trước',
-            content: 'Cốt truyện rất cuốn hút, cách xây dựng nhân vật cũng rất tốt!',
-            likes: 12
+            number: 128,
+            date: '12/05/2025'
         },
         {
-            name: 'Manga Lover',
-            initial: 'M',
-            date: '1 ngày trước',
-            content: 'Mình thích nhất phần phát triển tâm lý nhân vật. Mong chờ chương tiếp theo.',
-            likes: 8
+            number: 127,
+            date: '06/05/2025'
         },
         {
-            name: 'Hana',
-            initial: 'H',
-            date: '3 ngày trước',
-            content: 'Nét vẽ đẹp, nội dung có chiều sâu. Rất đáng để đọc thử.',
-            likes: 5
-        }
-    ];
-
-    // Dữ liệu đánh giá minh họa
-    const demoReviews = [
-        {
-            name: 'Minh Anh',
-            initial: 'A',
-            stars: 5,
-            date: '2 ngày trước',
-            content: 'Một tác phẩm tuyệt vời, nội dung hấp dẫn và nhân vật được phát triển tốt.'
+            number: 126,
+            date: '29/04/2025'
         },
         {
-            name: 'Kaito',
-            initial: 'K',
-            stars: 4,
-            date: '5 ngày trước',
-            content: 'Cốt truyện hay, đôi chỗ hơi chậm nhưng vẫn rất đáng đọc.'
+            number: 125,
+            date: '22/04/2025'
         },
         {
-            name: 'Yuki',
-            initial: 'Y',
-            stars: 5,
-            date: '1 tuần trước',
-            content: 'Mình thực sự yêu thích bộ truyện này!'
+            number: 124,
+            date: '15/04/2025'
+        },
+        {
+            number: 123,
+            date: '08/04/2025'
         }
     ];
 %>
-
-
+                        <!-- Chapters -->
                         <section class="manga-detail-section manga-community-section" id="manga-community">
 
                             <!-- Tabs -->
@@ -337,7 +296,7 @@
                                     <i class="fa-regular fa-comments"></i>
                                     Bình luận
                                     <span class="community-tab-count" id="comment-count">
-                                        <%= demoComments.length %>
+                                        <%= comments.length %>
                                     </span>
                                 </button>
 
@@ -346,7 +305,7 @@
                                     <i class="fa-solid fa-star"></i>
                                     Đánh giá
                                     <span class="community-tab-count" id="review-count">
-                                        <%= demoReviews.length %>
+                                        <%= ratings.length %>
                                     </span>
                                 </button>
                             </div>
@@ -411,59 +370,75 @@
                                     </div>
                                 </div>
 
-                                <form id="comment-form" class="community-compose">
+                                <form id="comment-form" class="community-compose"
+                                    data-manga-id="<%= currentManga.malId %>">
                                     <label for="comment-input">Viết bình luận</label>
+
                                     <textarea id="comment-input" name="comment" rows="3" maxlength="1000"
                                         placeholder="Bạn nghĩ gì về bộ truyện này?" required></textarea>
 
                                     <div class="community-compose-footer">
                                         <span>Tối đa 1000 ký tự</span>
+
                                         <button type="submit" class="community-submit-btn">
                                             <i class="fa-solid fa-paper-plane"></i>
                                             Đăng bình luận
                                         </button>
                                     </div>
+
+                                    <p id="comment-message" aria-live="polite"></p>
                                 </form>
 
                                 <div class="community-list-heading">
                                     <h3>Bình luận gần đây</h3>
                                     <span id="comment-list-count">
-                                        <%= demoComments.length %> bình luận
+                                        <%= comments.length %> bình luận
                                     </span>
                                 </div>
 
-                                <div class="community-list" id="comment-list">
-                                    <% demoComments.forEach((comment)=> { %>
-                                        <article class="community-item">
-                                            <div class="community-avatar">
-                                                <%= comment.initial %>
-                                            </div>
 
-                                            <div class="community-item-body">
-                                                <div class="community-item-top">
-                                                    <strong class="community-user-name">
-                                                        <%= comment.name %>
-                                                    </strong>
-                                                    <span class="community-date">
-                                                        <%= comment.date %>
-                                                    </span>
+                                <div class="community-list" id="comment-list">
+
+                                    <% if (comments.length> 0) { %>
+
+                                        <% comments.forEach((comment)=> { %>
+
+                                            <article class="community-item">
+
+                                                <div class="community-avatar">
+                                                    <%= (comment.user.displayName ||
+                                                        comment.user.username).charAt(0).toUpperCase() %>
                                                 </div>
 
-                                                <p class="community-item-content">
-                                                    <%= comment.content %>
-                                                </p>
+                                                <div class="community-item-body">
 
-                                                <button type="button" class="community-like-btn">
-                                                    <i class="fa-regular fa-heart"></i>
-                                                    <span>Thích</span>
-                                                    <span class="like-count">
-                                                        <%= comment.likes %>
-                                                    </span>
-                                                </button>
-                                            </div>
-                                        </article>
-                                        <% }); %>
+                                                    <div class="community-item-top">
+
+                                                        <strong class="community-user-name">
+                                                            <%= comment.user.displayName || comment.user.username %>
+                                                        </strong>
+
+                                                        <span class="community-date">
+                                                            <%= new Date(comment.createdAt).toLocaleString('vi-VN') %>
+                                                        </span>
+                                                    </div>
+                                                    <p class="community-item-content"><%= comment.content %></p>
+                                                </div>
+
+                                            </article>
+
+                                            <% }); %>
+
+                                                <% } else { %>
+
+                                                    <p class="manga-muted" id="comment-empty">
+                                                        Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nhận!
+                                                    </p>
+
+                                                    <% } %>
+
                                 </div>
+
                             </div>
 
                             <!-- ==================== REVIEWS ==================== -->
@@ -508,66 +483,95 @@
 
                                 <div class="review-summary">
                                     <div class="review-summary-score">
-                                        <strong id="average-rating">4.7</strong>
-                                        <div class="review-summary-stars" aria-label="Điểm trung bình minh họa">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star-half-stroke"></i>
+                                        <strong id="average-rating">
+                                            <%= manga.score %>
+                                        </strong>
+
+                                        <div class="review-summary-stars">
+                                            <% const average=manga.score !=null ? Number(manga.score) / 2 : 0; %>
+
+                                                <% for (let star=1; star <=5; star++) { %>
+                                                    <i
+                                                        class="fa-solid fa-star <%= star <= Math.round(average) ? 'filled' : 'empty' %>"></i>
+                                                    <% } %>
                                         </div>
+
                                         <span id="review-summary-count">
-                                            <%= demoReviews.length %> đánh giá mẫu
+                                            <%= manga.scoredBy %> đánh giá
                                         </span>
                                     </div>
 
                                     <div class="review-summary-note">
-                                        Điểm và số lượng đánh giá ở trên chỉ dùng để minh họa giao diện,
-                                        chưa phải dữ liệu thống kê từ cơ sở dữ liệu.
+                                        Điểm trung bình được tính từ đánh giá của người dùng.
                                     </div>
                                 </div>
-
                                 <div class="community-list-heading">
                                     <h3>Nhận xét từ độc giả</h3>
                                     <span id="review-list-count">
-                                        <%= demoReviews.length %> đánh giá
+                                        <%= ratings.length %> đánh giá
                                     </span>
                                 </div>
 
                                 <div class="community-list" id="review-list">
-                                    <% demoReviews.forEach((review)=> { %>
-                                        <article class="community-item review-item">
-                                            <div class="community-avatar">
-                                                <%= review.initial %>
-                                            </div>
 
-                                            <div class="community-item-body">
-                                                <div class="community-item-top">
-                                                    <strong class="community-user-name">
-                                                        <%= review.name %>
-                                                    </strong>
-                                                    <span class="community-date">
-                                                        <%= review.date %>
-                                                    </span>
+                                    <% if (ratings.length> 0) { %>
+
+                                        <% ratings.forEach((review)=> { %>
+
+                                            <article class="community-item review-item">
+
+                                                <div class="community-avatar">
+                                                    <%= (review.user.displayName ||
+                                                        review.user.username).charAt(0).toUpperCase() %>
                                                 </div>
 
-                                                <div class="community-review-stars"
-                                                    aria-label="<%= review.stars %> trên 5 sao">
-                                                    <% for (let star=1; star <=5; star++) { %>
-                                                        <i
-                                                            class="fa-solid fa-star <%= star <= review.stars ? 'filled' : 'empty' %>"></i>
+                                                <div class="community-item-body">
+
+                                                    <div class="community-item-top">
+
+                                                        <strong class="community-user-name">
+                                                            <%= review.user.displayName || review.user.username %>
+                                                        </strong>
+
+                                                        <span class="community-date">
+                                                            <%= new Date(review.updatedAt).toLocaleString('vi-VN') %>
+                                                        </span>
+
+                                                    </div>
+
+                                                    <div class="community-review-stars"
+                                                        aria-label="<%= review.rating %> trên 5 sao">
+
+                                                        <% for (let star=1; star <=5; star++) { %>
+                                                            <i
+                                                                class="fa-solid fa-star <%= star <= review.rating ? 'filled' : 'empty' %>"></i>
+                                                            <% } %>
+
+                                                                <strong>
+                                                                    <%= review.rating %>/5
+                                                                </strong>
+
+                                                    </div>
+
+                                                    <% if (review.content) { %>
+                                                        <p class="community-item-content"><%= review.content %></p>
                                                         <% } %>
-                                                            <strong>
-                                                                <%= review.stars %>/5
-                                                            </strong>
+
                                                 </div>
 
-                                                <p class="community-item-content">
-                                                    <%= review.content %>
-                                                </p>
-                                            </div>
-                                        </article>
-                                        <% }); %>
+                                            </article>
+
+                                            <% }); %>
+
+                                                <% } else { %>
+
+                                                    <p class="manga-muted" id="review-empty">
+                                                        Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá bộ truyện
+                                                        này!
+                                                    </p>
+
+                                                    <% } %>
+
                                 </div>
                             </div>
                         </section>
@@ -621,4 +625,18 @@
 
             </div>
         </section>
+        <!-- Modal yêu cầu đăng nhập -->
+<div class="auth-modal" id="authModal">
+    <div class="auth-modal-content">
+        <p id="authModalMessage">
+            Vui lòng đăng nhập để sử dụng chức năng này.
+        </p>
+
+        <div class="auth-modal-actions">
+            <button type="button" id="authModalConfirm">
+                Đăng nhập
+            </button>
+        </div>
+    </div>
+</div>
         <% } %>

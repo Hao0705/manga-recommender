@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from "express";
 import passport from "passport";
-
 import { registerSchema, loginSchema } from "src/validators/auth.validator";
 import { registerService } from "src/services/auth.service";
+import { hasUserGenrePreferences } from "src/services/genrePreferenceService";
 
 // Render giao diện đăng nhập và đăng ký
 export const showLoginRegisterPage = (req: Request, res: Response) => {
@@ -93,31 +93,56 @@ export const login = (
             }
 
             // 3. Đăng nhập và tạo Session
-            req.logIn(user, (loginError) => {
+            req.logIn(user, async (loginError) => {
+
                 if (loginError) {
                     return next(loginError);
                 }
-                const redirect = user.roleId === 2n
-                    ? "/admin"
-                    : "/client";
-                const rememberMe = result.data.rememberMe;
 
-                req.session.cookie.maxAge = rememberMe
-                    ? 30 * 24 * 60 * 60 * 1000
-                    : undefined;
+                try {
 
-                return res.status(200).json({
-                    success: true,
-                    message: "Đăng nhập thành công!",
-                    redirect: redirect,
-                    data: {
-                        id: user.id,
-                        username: user.username,
-                        email: user.email,
-                        displayName: user.displayName,
-                        roleId: user.roleId.toString()
+                    let redirect: string;
+
+                    // Nếu là Admin
+                    if (user.roleId === 2n) {
+                        redirect = "/admin";
                     }
-                });
+
+                    // Nếu là người dùng thông thường
+                    else {
+
+                        // Kiểm tra người dùng đã có sở thích thể loại chưa
+                        const hasPreferences = await hasUserGenrePreferences(user.id);
+
+                        // Chưa có -> Chuyển đến form khảo sát
+                        // Đã có -> Chuyển đến trang chủ
+                        redirect = hasPreferences
+                            ? "/client"
+                            : "/client/genre-preferences";
+                    }
+
+                    const rememberMe = result.data.rememberMe;
+
+                    req.session.cookie.maxAge = rememberMe
+                        ? 30 * 24 * 60 * 60 * 1000
+                        : undefined;
+
+                    return res.status(200).json({
+                        success: true,
+                        message: "Đăng nhập thành công!",
+                        redirect,
+                        data: {
+                            id: user.id,
+                            username: user.username,
+                            email: user.email,
+                            displayName: user.displayName,
+                            roleId: user.roleId.toString()
+                        }
+                    });
+
+                } catch (error) {
+                    return next(error);
+                }
             });
         }
     )(req, res, next);

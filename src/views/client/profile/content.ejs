@@ -1,150 +1,138 @@
-<% const currentUser=user || null; const formatDate=(date)=> {
-    if (!date) return "Chưa cập nhật";
 
-    return new Date(date).toLocaleDateString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric"
-    });
-    };
+<div class="profile-page">
 
-    // Dữ liệu mẫu, sẽ thay bằng sở thích lấy từ database
-    const favoriteGenres = [
-    "Hành động",
-    "Phiêu lưu",
-    "Fantasy",
-    "Romance",
-    "Shounen",
-    "Seinen",
-    "Kỳ ảo",
-    "Học đường"
-    ];
+    <!-- Profile Banner -->
+    <section class="profile-banner">
+        <div class="banner-overlay"></div>
+    </section>
 
-    const username = currentUser?.username || "Người dùng";
+    <!-- Profile Main -->
+    <section class="profile-container">
 
-    %>
+        <!-- Profile Header -->
+        <div class="profile-header">
 
-    <div class="profile-page">
+            <div class="profile-identity">
 
-        <!-- Profile Banner -->
-        <section class="profile-banner">
-            <div class="banner-overlay"></div>
-        </section>
+                <div class="profile-avatar">
+                    <span>
+                        <%= profile.avatarLetter %>
+                    </span>
+                </div>
 
-        <!-- Profile Main -->
-        <section class="profile-container">
+                <div class="profile-basic">
+                    <h2>
+                        <%= profile.username %>
+                        <i class="fa-solid fa-circle-check verified-icon"></i>
+                    </h2>
 
-            <!-- Profile Header -->
-            <div class="profile-header">
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        Thành viên từ <%= profile.createdAt %>
+                    </p>
+                </div>
 
-                <div class="profile-identity">
+            </div>
 
-                    <div class="profile-avatar">
-                        <span>
-                            <%= avatarLetter %>
+            <div class="profile-actions">
+
+                <button type="button" class="btn-edit-profile">
+                    <i class="fa-regular fa-pen-to-square"></i>
+                    Chỉnh sửa hồ sơ
+                </button>
+
+                <button type="button" class="btn-logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Đăng xuất
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+
+            <!-- Personal Information -->
+            <div class="profile-card personal-info">
+
+                <div class="card-heading">
+                    <i class="fa-regular fa-id-card"></i>
+                    <h3>Thông tin cá nhân</h3>
+                </div>
+
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <span class="info-label">
+                            Tên người dùng
+                        </span>
+
+                        <span class="info-value">
+                            <%= profile.username %>
                         </span>
                     </div>
 
-                    <div class="profile-basic">
-                        <h2>
-                            <%= username %>
-                                <i class="fa-solid fa-circle-check verified-icon"></i>
-                        </h2>
+                    <div class="info-item">
+                        <span class="info-label">
+                            Email
+                        </span>
 
-                        <p>
-                            <i class="fa-regular fa-calendar"></i>
-                            Thành viên từ <%= formatDate(currentUser?.createdAt) %>
-                        </p>
+                        <span class="info-value">
+                            <%= profile.email %>
+                        </span>
                     </div>
 
-                </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            Ngày tham gia
+                        </span>
 
-                <div class="profile-actions">
-                    <button type="button" class="btn-edit-profile">
-                        <i class="fa-regular fa-pen-to-square"></i>
-                        Chỉnh sửa hồ sơ
-                    </button>
-
-                    <button type="button" class="btn-logout">
-                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                        Đăng xuất
-                    </button>
+                        <span class="info-value">
+                            <%= profile.createdAt %>
+                        </span>
+                    </div>
 
                 </div>
 
             </div>
 
-            <!-- Profile Content -->
-            <div class="profile-content">
+            <!-- Favorite Genres -->
+            <div class="profile-card genre-card">
 
-                <!-- Personal Information -->
-                <div class="profile-card personal-info">
-
-                    <div class="card-heading">
-                        <i class="fa-regular fa-id-card"></i>
-                        <h3>Thông tin cá nhân</h3>
-                    </div>
-
-                    <div class="info-list">
-
-                        <div class="info-item">
-                            <span class="info-label">
-                                Tên người dùng
-                            </span>
-
-                            <span class="info-value">
-                                <%= currentUser?.username || "Chưa cập nhật" %>
-                            </span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">
-                                Email
-                            </span>
-
-                            <span class="info-value">
-                                <%= currentUser?.email || "Chưa cập nhật" %>
-                            </span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">
-                                Ngày tham gia
-                            </span>
-
-                            <span class="info-value">
-                                <%= formatDate(currentUser?.createdAt) %>
-                            </span>
-                        </div>
-
-                    </div>
-
+                <div class="card-heading">
+                    <i class="fa-solid fa-heart"></i>
+                    <h3>Sở thích thể loại</h3>
                 </div>
 
-                <!-- Favorite Genres -->
-                <div class="profile-card genre-card">
+                <div class="genre-list">
 
-                    <div class="card-heading">
-                        <i class="fa-solid fa-heart"></i>
-                        <h3>Sở thích thể loại</h3>
-                    </div>
+                    <% if (profile.favoriteGenres.length > 0) { %>
 
-                    <div class="genre-list">
-                        <% favoriteGenres.forEach(genre=> { %>
+                        <% profile.favoriteGenres.forEach((genre) => { %>
                             <span class="genre-tag">
                                 <%= genre %>
                             </span>
-                            <% }) %>
-                    </div>
+                        <% }) %>
 
-                    <p class="genre-description">
-                        Những thể loại truyện tranh bạn yêu thích.
-                    </p>
+                    <% } else { %>
+
+                        <span class="genre-empty">
+                            Bạn chưa thiết lập sở thích thể loại.
+                        </span>
+
+                    <% } %>
 
                 </div>
 
+                <p class="genre-description">
+                    Những thể loại truyện tranh bạn yêu thích.
+                </p>
+
             </div>
 
-        </section>
+        </div>
 
-    </div>
+    </section>
+
+</div>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <link rel="stylesheet" href="/client/css/genrePreference.css">
+    <link rel="stylesheet" href="/client/css/style.css">
+</head>
+
+<body>
+
+    <main class="genre-preference-container">
+
+        <section class="genre-preference-header">
+
+            <span class="welcome-label">
+                CHÀO MỪNG ĐẾN VỚI MANGA HUB
+            </span>
+
+            <h1>Khám phá thế giới truyện của bạn!</h1>
+
+            <p>
+                Hãy chọn những thể loại truyện mà bạn yêu thích.
+                Chúng tôi sẽ dựa vào lựa chọn này để đề xuất
+                những bộ truyện phù hợp với sở thích của bạn.
+            </p>
+
+        </section>
+
+        <form id="genre-preference-form">
+
+            <div class="genre-selection-header">
+
+                <div>
+                    <h2>Bạn yêu thích thể loại nào?</h2>
+
+                    <p>
+                        Có thể lựa chọn nhiều thể loại.
+                    </p>
+                </div>
+
+                <span id="selected-count">
+                    Đã chọn: 0
+                </span>
+
+            </div>
+
+            <div class="genre-grid">
+
+                <% genres.forEach((genre)=> { %>
+
+                    <label class="genre-card" for="genre-<%= genre.id %>">
+
+                        <input type="checkbox" name="genreIds" id="genre-<%= genre.id %>" value="<%= genre.id %>">
+
+                        <span class="genre-check">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+
+                        <span class="genre-name">
+                            <%= genre.displayName %>
+                        </span>
+
+                    </label>
+
+                    <% }) %>
+
+            </div>
+
+            <p id="genre-error" class="genre-error"></p>
+
+            <div class="genre-submit">
+
+                <button type="submit" id="submit-genre">
+                    Xác nhận sở thích
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p>
+                    Bạn có thể thay đổi sở thích trong tương lai.
+                </p>
+
+            </div>
+
+        </form>
+        <!-- Modal yêu cầu đăng nhập -->
+        <div class="auth-modal" id="authModal">
+            <div class="auth-modal-content">
+                <p id="authModalMessage">
+                    Vui lòng đăng nhập để sử dụng chức năng này.
+                </p>
+
+                <div class="auth-modal-actions">
+                    <button type="button" id="authModalConfirm">
+                        Tiếp tục
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="/client/js/genrePreference.js" defer></script>
+</body>
+
+</html>

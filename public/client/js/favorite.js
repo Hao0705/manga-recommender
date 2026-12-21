@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 button.disabled = true;
 
+                // Bước 1: Cập nhật trạng thái yêu thích
                 const response = await fetch(
                     `/client/favorites/${mangaId}/toggle`,
                     {
@@ -48,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                // Cập nhật trạng thái nút
+                // Bước 2: Cập nhật trạng thái nút
                 button.classList.toggle(
                     'is-favorite',
                     result.isFavorite
@@ -64,6 +65,42 @@ document.addEventListener('DOMContentLoaded', () => {
                         ? 'Xóa khỏi yêu thích'
                         : 'Thêm vào yêu thích'
                 );
+
+                // Bước 3: Ghi nhận lịch sử tương tác
+                try {
+                    const interactionResponse = await fetch(
+                        `/client/manga/${mangaId}/interaction`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                eventType: result.isFavorite
+                                    ? 'FAVORITE'
+                                    : 'UNFAVORITE'
+                            })
+                        }
+                    );
+
+                    const interactionResult = await interactionResponse.json();
+
+                    if (
+                        !interactionResponse.ok ||
+                        !interactionResult.success
+                    ) {
+                        console.error(
+                            'Không thể ghi nhận lịch sử tương tác:',
+                            interactionResult.message
+                        );
+                    }
+
+                } catch (error) {
+                    console.error(
+                        'Lỗi khi ghi nhận lịch sử tương tác:',
+                        error
+                    );
+                }
 
             } catch (error) {
                 console.error(error);

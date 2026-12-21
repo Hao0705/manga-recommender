@@ -42,11 +42,9 @@ model Role {
     @@map("roles")
 }
 
-
 // =========================
 // 3. MANGA
 // =========================
-
 model Manga {
     malId         BigInt    @id @default(autoincrement()) @map("mal_id")
     title         String    @db.Text
@@ -81,7 +79,6 @@ model Manga {
 // =========================
 // 4. GENRES
 // =========================
-
 model Genre {
     id   BigInt @id @default(autoincrement())
     name String @unique @db.VarChar(100)
@@ -95,7 +92,6 @@ model Genre {
 // =========================
 // 5. MANGA GENRES
 // =========================
-
 model MangaGenre {
     mangaId BigInt @map("manga_id")
     genreId BigInt @map("genre_id")
@@ -111,7 +107,6 @@ model MangaGenre {
 // =========================
 // 6. THEMES
 // =========================
-
 model Theme {
     id   BigInt @id @default(autoincrement())
     name String @unique @db.VarChar(100)
@@ -124,7 +119,6 @@ model Theme {
 // =========================
 // 7. MANGA THEMES
 // =========================
-
 model MangaTheme {
     mangaId BigInt @map("manga_id")
     themeId BigInt @map("theme_id")
@@ -140,7 +134,6 @@ model MangaTheme {
 // =========================
 // 8. USER GENRE PREFERENCES
 // =========================
-
 model UserGenrePreference {
     userId           Int      @map("user_id")
     genreId          BigInt   @map("genre_id")
@@ -210,8 +203,9 @@ model MangaRating {
     userId    Int      @map("user_id")
     mangaId   BigInt   @map("manga_id")
     rating    Int      @db.SmallInt
+    content   String?  @db.Text
     createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
-    updatedAt DateTime @default(now()) @map("updated_at") @db.DateTime(3)
+    updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
 
     user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
     manga Manga @relation(fields: [mangaId], references: [malId], onDelete: Cascade)

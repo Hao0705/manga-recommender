@@ -1,5 +1,8 @@
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 import { getMangaListAdmin, getMangaListUser, getFavoriteMangaIdsService } from "src/services/manga.service";
+import { getUserProfile } from "src/services/profileService";
+import { translateGenre, } from "src/utils/genreTranslator";
+import { formatDate } from "src/utils/formatDate";
 
 const showDashboard = async (req: Request, res: Response) => {
     try {
@@ -65,7 +68,7 @@ const showMangaExplore = async (req: Request, res: Response) => {
             limit: 15,
         });
 
-                const userId = req.user?.id;
+        const userId = req.user?.id;
 
         const favoriteMangaIds = userId
             ? await getFavoriteMangaIdsService(userId)
@@ -92,11 +95,56 @@ const showMangaExplore = async (req: Request, res: Response) => {
         res.status(500).send("Không thể tải danh sách truyện.");
     }
 };
-const showProfilePage = (req: Request, res: Response) => {
-    res.render("client/profile/show", {
-        title: "Trang cá nhân",
-        currentPage: "Trang cá nhân",
-    });
-}
+
+const showProfilePage = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        // Lấy ID người dùng đang đăng nhập
+        const userId = req.user!.id;
+
+        // Lấy thông tin hồ sơ từ Database
+        const userProfile = await getUserProfile(userId);
+
+        // Kiểm tra người dùng có tồn tại không
+        if (!userProfile) {
+            return res.status(404).render("errors/404", {
+                title: "Không tìm thấy người dùng"
+            });
+        }
+
+        // Lấy tên thể loại và dịch sang tiếng Việt
+        const favoriteGenres = userProfile.genrePreferences.map(
+            (preference) => translateGenre(preference.genre.name)
+        );
+
+        // Lấy chữ cái đầu tiên làm Avatar
+        const avatarLetter = (
+            userProfile.displayName ||
+            userProfile.username ||
+            "U"
+        ).charAt(0).toUpperCase();
+
+        // Chuẩn bị dữ liệu cho View
+        return res.render("client/profile/show", {
+            title: "Trang cá nhân",
+            currentPage: "Trang cá nhân",
+
+            profile: {
+                username: userProfile.username,
+                email: userProfile.email,
+                displayName: userProfile.displayName,
+                createdAt: formatDate(userProfile.createdAt),
+                avatarLetter,
+                favoriteGenres
+            }
+        });
+
+    } catch (error) {
+        return next(error);
+    }
+};
 
 export { showDashboard, showMangaExplore, showProfilePage };

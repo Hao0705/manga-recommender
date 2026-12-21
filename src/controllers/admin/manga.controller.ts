@@ -1,8 +1,7 @@
-import { NextFunction, Request, Response } from "express";
+import { Request, Response } from "express";
 import * as mangaService from "src/services/manga.service";
 import { validateMangaInput } from "src/validators/manga.validator";
-import { prepareMangaDetailData, formatNumber } from "src/helpers/mangaDetail.helper";
-import { getFavoriteListService } from "src/services/favorite.service";
+
 
 // GET /admin/manga
 // Hiển thị danh sách manga, tìm kiếm, lọc, phân trang và thống kê.
@@ -88,7 +87,6 @@ const showMangaList = async (
 
 // GET /admin/manga/:malId
 // Hiển thị chi tiết một manga.
-
 const showAdminMangaDetail = async (req: Request, res: Response) => {
     try {
         const malId = req.params.malId;
@@ -149,7 +147,6 @@ const showAdminMangaDetail = async (req: Request, res: Response) => {
             .send("Không thể tải chi tiết manga.");
     }
 };
-
 
 // GET /admin/manga/:malId/edit
 // Hiển thị form chỉnh sửa manga
@@ -438,116 +435,13 @@ const deleteManga = async (
     }
 };
 
-
-const showClientMangaDetail = async (
-    req: Request,
-    res: Response
-) => {
-    try {
-        const malId = req.params.malId;
-
-        if (
-            typeof malId !== "string" ||
-            !/^\d+$/.test(malId)
-        ) {
-            return res.status(400).send("MAL ID không hợp lệ.");
-        }
-
-        const manga = await mangaService.getMangaById(
-            BigInt(malId)
-        );
-
-        if (!manga) {
-            return res.status(404).send("Không tìm thấy manga.");
-        }
-
-        // Kiểm tra xem người dùng đã đăng nhập và có yêu thích manga này không.
-        let isFavorite = false;
-        if (req.user) {
-            isFavorite = await mangaService.checkUserFavorite(
-                req.user.id,
-                manga.malId
-            );
-        }
-
-        const serializedManga = {
-            ...manga,
-
-            // Chuyển các kiểu dữ liệu không phù hợp cho việc render EJS.
-            malId: manga.malId.toString(),
-            score: manga.score?.toString() ?? null,
-            scoredBy: manga.scoredBy?.toString() ?? null,
-            members: manga.members?.toString() ?? null,
-            favorites: manga.favorites?.toString() ?? null,
-
-            // Danh sách tên thể loại.
-            genres: manga.mangaGenres.map(
-                (item) => item.genre.name
-            ),
-
-            // Danh sách tên chủ đề.
-            themes: manga.mangaThemes.map(
-                (item) => item.theme.name
-            ),
-
-            // Không cần truyền dữ liệu quan hệ thô sang EJS.
-            mangaGenres: undefined,
-            mangaThemes: undefined,
-        };
-
-        // Chuẩn bị dữ liệu hiển thị cho View
-        const viewData = prepareMangaDetailData(serializedManga);
-
-        // Render giao diện
-        return res.render("client/manga/show.ejs", {
-            title: serializedManga.title,
-            currentPage: "Khám phá",
-
-            ...viewData,
-
-            manga: serializedManga,
-            formatNumber,
-            isFavorite,
-        });
-    } catch (error) {
-        console.error("showClientMangaDetail error:", error);
-
-        return res
-            .status(500)
-            .send("Không thể tải chi tiết manga.");
-    }
-};
-
-const showMangaFavorites = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
-    try {
-        const userId = req.user!.id;
-
-        // Lấy danh sách truyện yêu thích
-        const favorites = await getFavoriteListService(userId);
-
-        return res.render('client/favorites/show', {
-            favorites,
-            currentPage: 'Truyện yêu thích'
-        });
-
-    } catch (error) {
-        next(error);
-    }
-};
-
 export {
     showMangaList,
     showAdminMangaDetail,
-    showClientMangaDetail,
     showMangaForm,
     createManga,
     updateManga,
     deleteManga,
     showCreateMangaForm,
-    showMangaFavorites,
 };
 

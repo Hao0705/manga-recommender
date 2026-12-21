@@ -1,7 +1,8 @@
 import express, { Express } from "express";
 import { getDashboardPage, getAdminUserPage, getAdminCommentPage, getAdminReportPage } from "src/controllers/admin/dashboard.controller";
 import { getAdminUserById, updateAdminUser, toggleAdminUserStatus, createAdminUser } from "src/controllers/admin/user.controller";
-import { showMangaList, showAdminMangaDetail, showMangaForm, createManga, updateManga, deleteManga, showCreateMangaForm, showClientMangaDetail, showMangaFavorites } from "src/controllers/admin/manga.controller";
+import { showMangaList, showAdminMangaDetail, showMangaForm, createManga, updateManga, deleteManga, showCreateMangaForm } from "src/controllers/admin/manga.controller";
+import { showClientMangaDetail, showMangaFavorites } from "src/controllers/client/manga.controller";
 import { showDashboard, showMangaExplore } from "src/controllers/client/dashboard.controller";
 import { showMangaRanking } from "src/controllers/client/manga.ranking.controller";
 import { showLoginRegisterPage, register, login, logout } from "src/controllers/client/auth.controller";
@@ -9,9 +10,11 @@ import { requireAuth, requireAuthApi } from "src/middleware/auth.middleware";
 import { showProfilePage } from "src/controllers/client/dashboard.controller";
 import { toggleFavorite } from "src/controllers/client/favorite.controller";
 import { createInteraction } from "src/controllers/client/interaction.controller";
+import { getMangaComments, createMangaComment } from "src/controllers/client/mangaCommentController";
+import { getMangaRatings, saveMangaRating } from "src/controllers/client/mangaRatingController";
+import { showGenrePreferenceForm, saveGenrePreference } from "src/controllers/client/genrePreferenceController";
 
 const router = express.Router();
-
 const webRoutes = (app: Express) => {
     // admin routes
     // Routes admin user
@@ -26,7 +29,6 @@ const webRoutes = (app: Express) => {
 
 
     // Routes admin manga
-
     router.get("/admin/manga", showMangaList);
     router.get("/admin/manga/create", showCreateMangaForm);
     router.post("/admin/manga", createManga);
@@ -43,8 +45,14 @@ const webRoutes = (app: Express) => {
     router.get("/client/ranking", showMangaRanking);
     router.get("/client/profile", requireAuth, showProfilePage);
     router.post("/client/favorites/:mangaId/toggle", requireAuthApi, toggleFavorite);
-    router.get("/client/favorites/", requireAuthApi, showMangaFavorites);
+    router.get("/client/favorites/", requireAuth, showMangaFavorites);
     router.post("/client/manga/:mangaId/interaction", requireAuthApi, createInteraction);
+    router.get("/client/manga/:mangaId/comments", requireAuthApi, getMangaComments);
+    router.post("/client/manga/:mangaId/comments", requireAuthApi, createMangaComment);
+    router.get("/client/manga/:mangaId/ratings", getMangaRatings);
+    router.post("/client/manga/:mangaId/ratings", requireAuthApi, saveMangaRating);
+    router.get("/client/genre-preferences", requireAuth, showGenrePreferenceForm);
+    router.post("/client/genre-preferences", requireAuth, saveGenrePreference);
 
     // auth routes
     router.get("/auth", showLoginRegisterPage);
